@@ -61,7 +61,7 @@
                         </a>
 
                         <!-- Tombol Hapus (Memanggil Modal) -->
-                        <button type="button" onclick="openDeleteModal('/admin/data-admin/{{ $admin->id_admin }}')" class="text-red-500 hover:text-red-700">
+                        <button type="button" onclick="openDeleteModal('/admin/data-admin/{{ $admin->id_admin }}')" class="text-red-500 hover:text-red-700 cursor-pointer">
                             🗑️
                         </button>
                     </td>
