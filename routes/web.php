@@ -22,11 +22,19 @@ Route::middleware('auth:admin')->group(function () {
     Route::get('/admin/data-admin/{id}/edit', [App\Http\Controllers\DataAdminController::class, 'edit']);
     Route::put('/admin/data-admin/{id}', [App\Http\Controllers\DataAdminController::class, 'update']);
     Route::delete('/admin/data-admin/{id}', [App\Http\Controllers\DataAdminController::class, 'destroy']);
+
+    // Rute Data Unit Usaha
+    Route::get('/admin/data-unit', [App\Http\Controllers\UnitUsahaController::class, 'index']);
+    Route::get('/admin/data-unit/create', [App\Http\Controllers\UnitUsahaController::class, 'create']);
+    Route::post('/admin/data-unit', [App\Http\Controllers\UnitUsahaController::class, 'store']);
+    Route::get('/admin/data-unit/{id}/edit', [App\Http\Controllers\UnitUsahaController::class, 'edit']);
+    Route::put('/admin/data-unit/{id}', [App\Http\Controllers\UnitUsahaController::class, 'update']);
+    Route::delete('/admin/data-unit/{id}', [App\Http\Controllers\UnitUsahaController::class, 'destroy']);
 });
 
 Route::middleware('auth:unit')->group(function () {
     Route::get('/unit/dashboard', function () {
-        return "Halo Unit Usaha! Ini halaman Dashboard Unit Usaha.";
+        return view('unit.dashboard');
     });
 });
 
