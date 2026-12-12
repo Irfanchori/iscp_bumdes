@@ -7,7 +7,7 @@
         <p class="text-gray-500 text-sm">Kelola data admin yang memiliki akses terhadap sistem.</p>
     </div>
 
-    <!-- 2. LANGKAH 5: Pesan Sukses Ditambahkan Di Sini -->
+    <!-- 2. Pesan Sukses -->
     @if(session('success'))
         <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
             {{ session('success') }}
@@ -21,7 +21,6 @@
                 <input type="text" placeholder="Cari admin..." class="w-full bg-gray-50 border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 text-sm">
             </div>
             
-            <!-- 3. LANGKAH 4: Tombol <button> diganti menjadi <a> (Link) -->
             <a href="/admin/data-admin/create" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium transition duration-200">
                 + Tambah Data
             </a>
@@ -53,20 +52,18 @@
                     <td class="py-3 px-4 text-sm text-gray-600">{{ $admin->username }}</td>
                     <td class="py-3 px-4 text-sm text-gray-600">{{ $admin->email }}</td>
                     <td class="py-3 px-4 text-sm text-gray-600">{{ $admin->no_tlpn }}</td>
+                    
+                    <!-- Kolom Aksi (Hanya ada satu td yang benar) -->
                     <td class="py-3 px-4 text-sm text-center flex justify-center items-center space-x-3">
                         <!-- Tombol Edit -->
                         <a href="/admin/data-admin/{{ $admin->id_admin }}/edit" class="text-blue-500 hover:text-blue-700">
                             ✏️
                         </a>
 
-                        <!-- Tombol Hapus (Harus pakai Form karena method DELETE) -->
-                        <form action="/admin/data-admin/{{ $admin->id_admin }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus admin ini?');">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="text-red-500 hover:text-red-700">
-                                🗑️
-                            </button>
-                        </form>
+                        <!-- Tombol Hapus (Memanggil Modal) -->
+                        <button type="button" onclick="openDeleteModal('/admin/data-admin/{{ $admin->id_admin }}')" class="text-red-500 hover:text-red-700">
+                            🗑️
+                        </button>
                     </td>
                 </tr>
                 @empty
@@ -82,4 +79,47 @@
             Menampilkan {{ $admins->count() }} data
         </div>
     </div>
+
+    <!-- MODAL KONFIRMASI HAPUS (Versi Blur & Elegan) -->
+    <div id="deleteModal" class="hidden fixed inset-0 bg-gray-900/30 backdrop-blur-md flex items-center justify-center z-50 transition-opacity duration-300">
+        <!-- Kotak Modal (Sudut lebih membulat & bayangan lebih halus) -->
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 shadow-2xl transform transition-all">
+            <div class="text-center">
+                <!-- Ikon Peringatan -->
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-50 mb-5">
+                    <span class="text-3xl">⚠️</span>
+                </div>
+                
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Konfirmasi Hapus</h3>
+                <p class="text-sm text-gray-500 mb-8 leading-relaxed">Apakah Anda yakin ingin menghapus data ini? Tindakan ini tidak dapat dibatalkan.</p>
+            </div>
+            
+            <!-- Form Hapus Tersembunyi -->
+            <form id="deleteForm" method="POST" class="flex justify-center space-x-3">
+                @csrf
+                @method('DELETE')
+                <button type="button" onclick="closeDeleteModal()" class="px-4 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition w-full font-medium">
+                    Batal
+                </button>
+                <button type="submit" class="px-4 py-2.5 bg-red-500 text-white rounded-lg hover:bg-red-600 transition w-full font-medium shadow-sm">
+                    Ya, Hapus
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script untuk Modal -->
+    <script>
+        function openDeleteModal(actionUrl) {
+            // Mengatur URL action form secara dinamis
+            document.getElementById('deleteForm').action = actionUrl;
+            // Menampilkan modal
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            // Menyembunyikan modal
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+    </script>
 @endsection
