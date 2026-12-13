@@ -47,7 +47,7 @@
                     </td>
                     <td class="py-3 px-4 text-sm text-center">
                         <!-- Tombol menuju detail transaksi (kita buat di langkah selanjutnya) -->
-                        <a href="#" class="bg-blue-100 text-blue-700 hover:bg-blue-200 px-3 py-1 rounded text-xs font-medium transition">Lihat Data</a>
+                        <a href="/unit/pencatatan/{{ $periode->id_periode }}" class="bg-blue-100 text-blue-700 hover:bg-blue-200 px-3 py-1 rounded text-xs font-medium transition cursor-pointer">Lihat Data</a>
                     </td>
                 </tr>
                 @empty
