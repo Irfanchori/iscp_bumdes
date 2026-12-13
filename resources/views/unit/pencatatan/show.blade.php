@@ -32,6 +32,30 @@
         @endif
     </div>
 
+    <!-- KOTAK CATATAN VERIFIKASI ADMIN -->
+    @if($periode->verifikasi && $periode->verifikasi->status_verifikasi == 'Ditolak')
+        <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded-r-lg shadow-sm">
+            <div class="flex items-start">
+                <div class="flex-shrink-0 text-red-500 text-2xl mr-3">⚠️</div>
+                <div>
+                    <h3 class="text-sm font-bold text-red-800">Laporan Ditolak - Perlu Revisi</h3>
+                    <p class="text-sm text-red-700 mt-1"><strong>Catatan Admin:</strong> {{ $periode->verifikasi->catatan_verifikasi ?? 'Tidak ada catatan spesifik.' }}</p>
+                    <p class="text-xs text-red-600 mt-2 font-medium">*Silakan periksa kembali transaksi Anda. Anda dapat menambah, mengubah, atau menghapus transaksi di bawah ini, lalu ajukan ulang ke Admin.</p>
+                </div>
+            </div>
+        </div>
+    @elseif($periode->verifikasi && $periode->verifikasi->status_verifikasi == 'Disetujui')
+        <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-6 rounded-r-lg shadow-sm">
+            <div class="flex items-start">
+                <div class="flex-shrink-0 text-green-500 text-2xl mr-3">✅</div>
+                <div>
+                    <h3 class="text-sm font-bold text-green-800">Laporan Disetujui</h3>
+                    <p class="text-sm text-green-700 mt-1"><strong>Catatan Admin:</strong> {{ $periode->verifikasi->catatan_verifikasi ?? 'Data telah sesuai.' }}</p>
+                </div>
+            </div>
+        </div>
+    @endif
+
     <!-- Ringkasan Saldo -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div class="bg-green-50 p-4 rounded-lg border border-green-100">
@@ -59,6 +83,10 @@
                     <th class="py-3 px-4 font-medium text-right">PEMASUKAN</th>
                     <th class="py-3 px-4 font-medium text-right">PENGELUARAN</th>
                     <th class="py-3 px-4 font-medium text-right">SALDO</th>
+                    
+                    @if(!$periode->verifikasi || $periode->verifikasi->status_verifikasi != 'Disetujui')
+                        <th class="py-3 px-4 font-medium text-center">AKSI</th>
+                    @endif
                 </tr>
             </thead>
             <tbody>
@@ -76,10 +104,20 @@
                     <td class="py-3 px-4 text-right font-bold text-gray-800">
                         Rp {{ number_format($trx->saldo, 0, ',', '.') }}
                     </td>
+                    
+                    <!-- KOLOM AKSI (DIPERBAIKI) -->
+                    @if(!$periode->verifikasi || $periode->verifikasi->status_verifikasi != 'Disetujui')
+                        <td class="py-3 px-4 text-center space-x-2">
+                            <a href="/unit/pencatatan/{{ $periode->id_periode }}/edit-transaksi/{{ $trx->id_keuangan }}" class="text-blue-500 hover:text-blue-700 cursor-pointer text-lg" title="Edit">✏️</a>
+                            
+                            <button type="button" onclick="openDeleteModal('/unit/pencatatan/{{ $periode->id_periode }}/destroy-transaksi/{{ $trx->id_keuangan }}')" class="text-red-500 hover:text-red-700 cursor-pointer text-lg" title="Hapus">🗑️</button>
+                        </td>
+                    @endif
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="6" class="text-center py-6 text-gray-500">
+                    <!-- Colspan disesuaikan menjadi 7 jika ada aksi, atau 6 jika tidak -->
+                    <td colspan="7" class="text-center py-6 text-gray-500">
                         Belum ada transaksi di periode ini. Silakan klik "+ Tambah Transaksi".
                     </td>
                 </tr>
@@ -87,4 +125,33 @@
             </tbody>
         </table>
     </div>
+
+    <!-- MODAL KONFIRMASI HAPUS -->
+    <div id="deleteModal" class="hidden fixed inset-0 bg-gray-900/30 backdrop-blur-md flex items-center justify-center z-50 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 shadow-2xl transform transition-all">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-50 mb-5">
+                    <span class="text-3xl">⚠️</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Konfirmasi Hapus</h3>
+                <p class="text-sm text-gray-500 mb-8 leading-relaxed">Apakah Anda yakin ingin menghapus transaksi ini? Saldo akan dihitung ulang secara otomatis.</p>
+            </div>
+            <form id="deleteForm" method="POST" class="flex justify-center space-x-3">
+                @csrf
+                @method('DELETE')
+                <button type="button" onclick="closeDeleteModal()" class="px-4 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition w-full font-medium cursor-pointer">Batal</button>
+                <button type="submit" class="px-4 py-2.5 bg-red-500 text-white rounded-lg hover:bg-red-600 transition w-full font-medium shadow-sm cursor-pointer">Ya, Hapus</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openDeleteModal(actionUrl) {
+            document.getElementById('deleteForm').action = actionUrl;
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+    </script>
 @endsection

@@ -142,4 +142,55 @@ class UnitPencatatanController extends Controller
             $trx->save();
         }
     }
+
+        // 8. Menampilkan form edit transaksi
+    public function editTransaksi($id_periode, $id_keuangan)
+    {
+        $periode = Periode::findOrFail($id_periode);
+        $transaksi = Keuangan::where('id_periode', $id_periode)->findOrFail($id_keuangan);
+        
+        return view('unit.pencatatan.edit-transaksi', compact('periode', 'transaksi'));
+    }
+
+    // 9. Menyimpan perubahan transaksi & hitung ulang saldo
+    public function updateTransaksi(Request $request, $id_periode, $id_keuangan)
+    {
+        $request->validate([
+            'tanggal' => 'required|date',
+            'no_bukti' => 'required|string|max:20',
+            'uraian' => 'required|string',
+            'jenis_transaksi' => 'required|in:Pemasukan,Pengeluaran',
+            'nominal' => 'required|numeric|min:1',
+        ]);
+
+        $transaksi = Keuangan::where('id_periode', $id_periode)->findOrFail($id_keuangan);
+
+        $pemasukan = $request->jenis_transaksi == 'Pemasukan' ? $request->nominal : 0;
+        $pengeluaran = $request->jenis_transaksi == 'Pengeluaran' ? $request->nominal : 0;
+
+        $transaksi->update([
+            'tanggal' => $request->tanggal,
+            'no_bukti' => $request->no_bukti,
+            'uraian' => $request->uraian,
+            'pemasukan' => $pemasukan,
+            'pengeluaran' => $pengeluaran,
+        ]);
+
+        // WAJIB: Hitung ulang saldo setelah diubah
+        $this->recalculateSaldo($id_periode);
+
+        return redirect('/unit/pencatatan/' . $id_periode)->with('success', 'Transaksi berhasil diperbarui!');
+    }
+
+    // 10. Menghapus transaksi & hitung ulang saldo
+    public function destroyTransaksi($id_periode, $id_keuangan)
+    {
+        $transaksi = Keuangan::where('id_periode', $id_periode)->findOrFail($id_keuangan);
+        $transaksi->delete();
+
+        // WAJIB: Hitung ulang saldo setelah dihapus
+        $this->recalculateSaldo($id_periode);
+
+        return redirect('/unit/pencatatan/' . $id_periode)->with('success', 'Transaksi berhasil dihapus!');
+    }
 }

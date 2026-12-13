@@ -30,6 +30,11 @@ Route::middleware('auth:admin')->group(function () {
     Route::get('/admin/data-unit/{id}/edit', [App\Http\Controllers\UnitUsahaController::class, 'edit']);
     Route::put('/admin/data-unit/{id}', [App\Http\Controllers\UnitUsahaController::class, 'update']);
     Route::delete('/admin/data-unit/{id}', [App\Http\Controllers\UnitUsahaController::class, 'destroy']);
+
+        // Rute Verifikasi Keuangan
+    Route::get('/admin/verifikasi', [App\Http\Controllers\AdminVerifikasiController::class, 'index']);
+    Route::get('/admin/verifikasi/{id}/show', [App\Http\Controllers\AdminVerifikasiController::class, 'show']);
+    Route::post('/admin/verifikasi/{id}/process', [App\Http\Controllers\AdminVerifikasiController::class, 'process']);
 });
 
 Route::middleware('auth:unit')->group(function () {
@@ -46,6 +51,9 @@ Route::middleware('auth:unit')->group(function () {
     Route::get('/unit/pencatatan/{id}', [App\Http\Controllers\UnitPencatatanController::class, 'show']);
     Route::get('/unit/pencatatan/{id}/create-transaksi', [App\Http\Controllers\UnitPencatatanController::class, 'createTransaksi']);
     Route::post('/unit/pencatatan/{id}/store-transaksi', [App\Http\Controllers\UnitPencatatanController::class, 'storeTransaksi']);
+    Route::get('/unit/pencatatan/{id_periode}/edit-transaksi/{id_keuangan}', [App\Http\Controllers\UnitPencatatanController::class, 'editTransaksi']);
+    Route::put('/unit/pencatatan/{id_periode}/update-transaksi/{id_keuangan}', [App\Http\Controllers\UnitPencatatanController::class, 'updateTransaksi']);
+    Route::delete('/unit/pencatatan/{id_periode}/destroy-transaksi/{id_keuangan}', [App\Http\Controllers\UnitPencatatanController::class, 'destroyTransaksi']);
 });
 
 Route::middleware('auth:admin')->group(function () {

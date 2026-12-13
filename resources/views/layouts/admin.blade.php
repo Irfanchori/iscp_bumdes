@@ -35,7 +35,7 @@
                 <a href="#" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-100 px-4 py-2 rounded-md">
                     <span>📝</span><span>Pencatatan Keuangan</span>
                 </a>
-                <a href="#" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-100 px-4 py-2 rounded-md">
+                <a href="/admin/verifikasi" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-100 px-4 py-2 rounded-md">
                     <span>✅</span><span>Verifikasi Keuangan</span>
                 </a>
 
