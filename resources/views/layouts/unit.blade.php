@@ -22,7 +22,7 @@
                 </a>
                 
                 <p class="text-xs font-semibold text-gray-400 mt-6 mb-2 px-4 uppercase">Transaksi</p>
-                <a href="#" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-100 px-4 py-2 rounded-md">
+                <a href="/unit/pencatatan" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-100 px-4 py-2 rounded-md">
                     <span>📝</span><span>Pencatatan Keuangan</span>
                 </a>
 

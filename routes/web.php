@@ -36,6 +36,11 @@ Route::middleware('auth:unit')->group(function () {
     Route::get('/unit/dashboard', function () {
         return view('unit.dashboard');
     });
+    
+    // TAMBAHKAN TIGA BARIS INI:
+    Route::get('/unit/pencatatan', [App\Http\Controllers\UnitPencatatanController::class, 'index']);
+    Route::get('/unit/pencatatan/create', [App\Http\Controllers\UnitPencatatanController::class, 'create']);
+    Route::post('/unit/pencatatan', [App\Http\Controllers\UnitPencatatanController::class, 'store']);
 });
 
 Route::middleware('auth:admin')->group(function () {
