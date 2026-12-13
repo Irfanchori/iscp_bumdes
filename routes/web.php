@@ -31,10 +31,17 @@ Route::middleware('auth:admin')->group(function () {
     Route::put('/admin/data-unit/{id}', [App\Http\Controllers\UnitUsahaController::class, 'update']);
     Route::delete('/admin/data-unit/{id}', [App\Http\Controllers\UnitUsahaController::class, 'destroy']);
 
-        // Rute Verifikasi Keuangan
+    // Rute Verifikasi Keuangan
     Route::get('/admin/verifikasi', [App\Http\Controllers\AdminVerifikasiController::class, 'index']);
     Route::get('/admin/verifikasi/{id}/show', [App\Http\Controllers\AdminVerifikasiController::class, 'show']);
     Route::post('/admin/verifikasi/{id}/process', [App\Http\Controllers\AdminVerifikasiController::class, 'process']);
+
+    // Rute Laporan Admin
+    Route::get('/admin/laporan-pencatatan', [App\Http\Controllers\LaporanController::class, 'indexPencatatan']);
+    Route::get('/admin/laporan-pencatatan/{id}/cetak', [App\Http\Controllers\LaporanController::class, 'cetakPencatatan']);
+    
+    Route::get('/admin/laporan-verifikasi', [App\Http\Controllers\LaporanController::class, 'indexVerifikasi']);
+    Route::get('/admin/laporan-verifikasi/cetak', [App\Http\Controllers\LaporanController::class, 'cetakVerifikasi']);
 });
 
 Route::middleware('auth:unit')->group(function () {
