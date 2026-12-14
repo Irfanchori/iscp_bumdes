@@ -6,34 +6,41 @@
         <p class="text-gray-500 text-sm">Ringkasan Sistem Informasi Pencatatan dan Verifikasi Keuangan BUMDes.</p>
     </div>
 
-    <!-- Statistik Cards (Sekarang Dinamis) -->
+    <!-- Statistik Cards (Interaktif & Clickable) -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex justify-between items-center">
+        
+        <!-- Card 1: Total Unit Usaha -> ke Data Unit Usaha -->
+        <a href="/admin/data-unit" 
+           class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:border-green-300 hover:shadow-md transition-all duration-200 flex justify-between items-center cursor-pointer group">
             <div>
-                <p class="text-sm text-gray-500 font-medium">TOTAL UNIT USAHA</p>
+                <p class="text-sm text-gray-500 font-medium group-hover:text-green-700 transition">TOTAL UNIT USAHA</p>
                 <h3 class="text-3xl font-bold text-gray-800 mt-2">{{ $totalUnit }} Unit</h3>
             </div>
-            <div class="text-3xl">🏢</div>
-        </div>
+            <div class="text-3xl bg-slate-50 p-3 rounded-lg group-hover:bg-green-50 transition">🏢</div>
+        </a>
 
-        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex justify-between items-center">
+        <!-- Card 2: Total Data Keuangan -> ke Pencatatan Keuangan -->
+        <a href="/admin/pencatatan" 
+           class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:border-green-300 hover:shadow-md transition-all duration-200 flex justify-between items-center cursor-pointer group">
             <div>
-                <p class="text-sm text-gray-500 font-medium">TOTAL DATA KEUANGAN</p>
+                <p class="text-sm text-gray-500 font-medium group-hover:text-green-700 transition">TOTAL DATA KEUANGAN</p>
                 <h3 class="text-3xl font-bold text-gray-800 mt-2">{{ $totalKeuangan }} Data</h3>
             </div>
-            <div class="text-3xl">💵</div>
-        </div>
+            <div class="text-3xl bg-slate-50 p-3 rounded-lg group-hover:bg-green-50 transition">💵</div>
+        </a>
 
-        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex justify-between items-center">
+        <!-- Card 3: Verifikasi Menunggu -> ke Verifikasi Keuangan -->
+        <a href="/admin/verifikasi" 
+           class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 hover:border-orange-300 hover:shadow-md transition-all duration-200 flex justify-between items-center cursor-pointer group">
             <div>
-                <p class="text-sm text-gray-500 font-medium">VERIFIKASI MENUNGGU</p>
+                <p class="text-sm text-gray-500 font-medium group-hover:text-orange-600 transition">VERIFIKASI MENUNGGU</p>
                 <h3 class="text-3xl font-bold text-orange-600 mt-2">{{ $verifikasiMenunggu }} Data</h3>
             </div>
-            <div class="text-3xl">⏳</div>
-        </div>
+            <div class="text-3xl bg-slate-50 p-3 rounded-lg group-hover:bg-orange-50 transition">⏳</div>
+        </a>
     </div>
 
-    <!-- Tabel Aktivitas Terkini (Sekarang Dinamis) -->
+    <!-- Tabel Aktivitas Terkini -->
     <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6">
         <div class="flex justify-between items-center mb-4">
             <h3 class="text-lg font-bold text-gray-800">Aktivitas Terkini</h3>
