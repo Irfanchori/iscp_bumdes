@@ -25,7 +25,7 @@ class UnitUsahaController extends Controller
             'nama_unit_usaha' => 'required|string|max:100',
             'alamat_unit_usaha' => 'required|string',
             'username' => 'required|string|max:50|unique:unit_usaha,username',
-            'password' => 'required|string|min:6',
+            'password' => 'required|string|min:8', // Diperbarui sesuai Analisis Gap: minimal 8 karakter
             'email' => 'required|email|max:100|unique:unit_usaha,email',
             'no_tlpn' => 'required|string|max:15',
         ]);
@@ -56,6 +56,7 @@ class UnitUsahaController extends Controller
             'nama_unit_usaha' => 'required|string|max:100',
             'alamat_unit_usaha' => 'required|string',
             'username' => 'required|string|max:50|unique:unit_usaha,username,' . $id . ',id_unit_usaha',
+            'password' => 'nullable|string|min:8', // Validasi jika password baru diisi saat edit
             'email' => 'required|email|max:100|unique:unit_usaha,email,' . $id . ',id_unit_usaha',
             'no_tlpn' => 'required|string|max:15',
         ]);
