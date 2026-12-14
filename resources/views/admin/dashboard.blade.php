@@ -6,12 +6,12 @@
         <p class="text-gray-500 text-sm">Ringkasan Sistem Informasi Pencatatan dan Verifikasi Keuangan BUMDes.</p>
     </div>
 
-    <!-- Statistik Cards -->
+    <!-- Statistik Cards (Sekarang Dinamis) -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex justify-between items-center">
             <div>
                 <p class="text-sm text-gray-500 font-medium">TOTAL UNIT USAHA</p>
-                <h3 class="text-3xl font-bold text-gray-800 mt-2">7 Unit</h3>
+                <h3 class="text-3xl font-bold text-gray-800 mt-2">{{ $totalUnit }} Unit</h3>
             </div>
             <div class="text-3xl">🏢</div>
         </div>
@@ -19,7 +19,7 @@
         <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex justify-between items-center">
             <div>
                 <p class="text-sm text-gray-500 font-medium">TOTAL DATA KEUANGAN</p>
-                <h3 class="text-3xl font-bold text-gray-800 mt-2">0 Data</h3>
+                <h3 class="text-3xl font-bold text-gray-800 mt-2">{{ $totalKeuangan }} Data</h3>
             </div>
             <div class="text-3xl">💵</div>
         </div>
@@ -27,17 +27,17 @@
         <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex justify-between items-center">
             <div>
                 <p class="text-sm text-gray-500 font-medium">VERIFIKASI MENUNGGU</p>
-                <h3 class="text-3xl font-bold text-gray-800 mt-2">0 Data</h3>
+                <h3 class="text-3xl font-bold text-orange-600 mt-2">{{ $verifikasiMenunggu }} Data</h3>
             </div>
             <div class="text-3xl">⏳</div>
         </div>
     </div>
 
-    <!-- Tabel Aktivitas -->
+    <!-- Tabel Aktivitas Terkini (Sekarang Dinamis) -->
     <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6">
         <div class="flex justify-between items-center mb-4">
             <h3 class="text-lg font-bold text-gray-800">Aktivitas Terkini</h3>
-            <a href="#" class="text-sm text-blue-600 hover:underline">Lihat Semua</a>
+            <a href="/admin/verifikasi" class="text-sm text-blue-600 hover:underline">Lihat Semua</a>
         </div>
         <table class="w-full text-left border-collapse">
             <thead>
@@ -49,12 +49,28 @@
                 </tr>
             </thead>
             <tbody>
-                <tr class="border-b border-gray-100">
-                    <td class="py-4 text-sm text-gray-600">-</td>
-                    <td class="py-4 text-sm font-medium text-gray-800">Belum ada aktivitas</td>
-                    <td class="py-4 text-sm text-gray-600">-</td>
-                    <td class="py-4 text-sm text-gray-600">-</td>
+                @forelse($aktivitas as $act)
+                <tr class="border-b border-gray-100 hover:bg-gray-50">
+                    <td class="py-4 text-sm text-gray-600">
+                        {{ $act->tanggal_verifikasi ? \Carbon\Carbon::parse($act->tanggal_verifikasi)->format('d-m-Y') : \Carbon\Carbon::parse($act->created_at)->format('d-m-Y') }}
+                    </td>
+                    <td class="py-4 text-sm font-medium text-gray-800">{{ $act->periode->unitUsaha->nama_unit_usaha }}</td>
+                    <td class="py-4 text-sm text-gray-600">Pencatatan Periode {{ $act->periode->bulan }} {{ $act->periode->tahun }}</td>
+                    <td class="py-4 text-sm">
+                        @if($act->status_verifikasi == 'Menunggu')
+                            <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs font-semibold">Menunggu</span>
+                        @elseif($act->status_verifikasi == 'Disetujui')
+                            <span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-semibold">Disetujui</span>
+                        @elseif($act->status_verifikasi == 'Ditolak')
+                            <span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-semibold">Ditolak</span>
+                        @endif
+                    </td>
                 </tr>
+                @empty
+                <tr>
+                    <td colspan="4" class="py-6 text-center text-sm text-gray-500">Belum ada aktivitas terkini.</td>
+                </tr>
+                @endforelse
             </tbody>
         </table>
     </div>

@@ -9,9 +9,11 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth:admin')->group(function () {
-    // ... rute dashboard ...
+    Route::get('/admin/dashboard', function () {
+        return view('admin.dashboard'); 
+    });
     
-    // Rute untuk menampilkan tabel
+        // Rute untuk menampilkan tabel
     Route::get('/admin/data-admin', [App\Http\Controllers\DataAdminController::class, 'index']);
     
     // TAMBAHKAN DUA BARIS INI:
@@ -42,6 +44,9 @@ Route::middleware('auth:admin')->group(function () {
     
     Route::get('/admin/laporan-verifikasi', [App\Http\Controllers\LaporanController::class, 'indexVerifikasi']);
     Route::get('/admin/laporan-verifikasi/cetak', [App\Http\Controllers\LaporanController::class, 'cetakVerifikasi']);
+
+    // Tambahkan baris ini
+    Route::get('/admin/dashboard', [App\Http\Controllers\AdminDashboardController::class, 'index']);
 });
 
 Route::middleware('auth:unit')->group(function () {
@@ -61,13 +66,4 @@ Route::middleware('auth:unit')->group(function () {
     Route::get('/unit/pencatatan/{id_periode}/edit-transaksi/{id_keuangan}', [App\Http\Controllers\UnitPencatatanController::class, 'editTransaksi']);
     Route::put('/unit/pencatatan/{id_periode}/update-transaksi/{id_keuangan}', [App\Http\Controllers\UnitPencatatanController::class, 'updateTransaksi']);
     Route::delete('/unit/pencatatan/{id_periode}/destroy-transaksi/{id_keuangan}', [App\Http\Controllers\UnitPencatatanController::class, 'destroyTransaksi']);
-});
-
-Route::middleware('auth:admin')->group(function () {
-    Route::get('/admin/dashboard', function () {
-        return view('admin.dashboard'); 
-    });
-    
-    // Tambahkan baris ini
-    Route::get('/admin/data-admin', [App\Http\Controllers\DataAdminController::class, 'index']);
 });
