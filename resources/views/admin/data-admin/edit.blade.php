@@ -6,7 +6,7 @@
         <p class="text-gray-500 text-sm">Perbarui data admin yang memiliki akses terhadap sistem.</p>
     </div>
 
-    <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-8 max-w-2xl">
+    <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-8 max-w-2xl mx-auto">
         <!-- Perhatikan action-nya mengarah ke URL update dan method-nya PUT -->
         <form action="/admin/data-admin/{{ $admin->id_admin }}" method="POST" class="space-y-5">
             @csrf
