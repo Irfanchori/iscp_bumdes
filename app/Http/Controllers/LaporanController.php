@@ -5,14 +5,17 @@ namespace App\Http\Controllers;
 use App\Models\Verifikasi;
 use App\Models\Keuangan;
 use Illuminate\Http\Request;
-use Barryvdh\DomPDF\Facade\Pdf; // Import library PDF
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class LaporanController extends Controller
 {
-    // 1. Menampilkan halaman Laporan Pencatatan Keuangan
+    // ==========================================
+    // LAPORAN PENCATATAN KEUANGAN (3 TAHAP)
+    // ==========================================
+
+    // Tahap 1: Daftar Laporan Pencatatan Keuangan (Index)
     public function indexPencatatan()
     {
-        // Ambil semua data verifikasi yang sudah diproses (Disetujui/Ditolak)
         $laporans = Verifikasi::with(['periode.unitUsaha', 'admin'])
                     ->whereIn('status_verifikasi', ['Disetujui', 'Ditolak'])
                     ->orderBy('id_verifikasi', 'desc')
@@ -21,29 +24,45 @@ class LaporanController extends Controller
         return view('admin.laporan.pencatatan', compact('laporans'));
     }
 
-    // 2. Mencetak PDF Laporan Pencatatan
-    public function cetakPencatatan($id_verifikasi)
+    // Tahap 2: Preview Laporan Pencatatan Keuangan (HTML Pratinjau)
+    public function previewPencatatan($id_verifikasi)
     {
-        $verifikasi = Verifikasi::with(['periode.unitUsaha'])->findOrFail($id_verifikasi);
+        $verifikasi = Verifikasi::with(['periode.unitUsaha', 'admin'])->findOrFail($id_verifikasi);
         
         $transaksis = Keuangan::where('id_periode', $verifikasi->id_periode)
                         ->orderBy('tanggal', 'asc')
+                        ->orderBy('id_keuangan', 'asc')
                         ->get();
 
         $totalPemasukan = $transaksis->sum('pemasukan');
         $totalPengeluaran = $transaksis->sum('pengeluaran');
 
-        // Load view khusus PDF
-        $pdf = Pdf::loadView('admin.laporan.pdf-pencatatan', compact('verifikasi', 'transaksis', 'totalPemasukan', 'totalPengeluaran'));
-        
-        // Atur ukuran kertas (A4, Landscape)
-        $pdf->setPaper('A4', 'landscape');
-
-        // Download atau stream
-        return $pdf->stream('Laporan_Pencatatan_' . $verifikasi->periode->unitUsaha->nama_unit_usaha . '.pdf');
+        return view('admin.laporan.preview-pencatatan', compact('verifikasi', 'transaksis', 'totalPemasukan', 'totalPengeluaran'));
     }
 
-    // 3. Menampilkan halaman Laporan Verifikasi
+    // Tahap 3: Cetak PDF Laporan Pencatatan
+    public function cetakPencatatan($id_verifikasi)
+    {
+        $verifikasi = Verifikasi::with(['periode.unitUsaha', 'admin'])->findOrFail($id_verifikasi);
+        
+        $transaksis = Keuangan::where('id_periode', $verifikasi->id_periode)
+                        ->orderBy('tanggal', 'asc')
+                        ->orderBy('id_keuangan', 'asc')
+                        ->get();
+
+        $totalPemasukan = $transaksis->sum('pemasukan');
+        $totalPengeluaran = $transaksis->sum('pengeluaran');
+
+        $pdf = Pdf::loadView('admin.laporan.pdf-pencatatan', compact('verifikasi', 'transaksis', 'totalPemasukan', 'totalPengeluaran'));
+        $pdf->setPaper('A4', 'landscape');
+
+        return $pdf->stream('Laporan_Pencatatan_' . $verifikasi->periode->unitUsaha->nama_unit_usaha . '_' . $verifikasi->periode->bulan . '_' . $verifikasi->periode->tahun . '.pdf');
+    }
+
+    // ==========================================
+    // LAPORAN VERIFIKASI KEUANGAN (SEMENTARA)
+    // ==========================================
+
     public function indexVerifikasi()
     {
         $laporans = Verifikasi::with(['periode.unitUsaha', 'admin'])
@@ -54,10 +73,8 @@ class LaporanController extends Controller
         return view('admin.laporan.verifikasi', compact('laporans'));
     }
 
-    // 4. Mencetak PDF Laporan Verifikasi
     public function cetakVerifikasi()
     {
-        // Ambil semua riwayat verifikasi
         $laporans = Verifikasi::with(['periode.unitUsaha', 'admin'])
                     ->whereIn('status_verifikasi', ['Disetujui', 'Ditolak'])
                     ->orderBy('id_verifikasi', 'desc')
