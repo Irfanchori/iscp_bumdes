@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 
 class UnitPencatatanController extends Controller
 {
-    // 1. Menampilkan daftar periode milik unit usaha yang login
+    // 1. Daftar Periode milik Unit Usaha
     public function index()
     {
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
@@ -24,13 +24,13 @@ class UnitPencatatanController extends Controller
         return view('unit.pencatatan.index', compact('periodes'));
     }
 
-    // 2. Menampilkan form tambah periode
+    // 2. Form Tambah Periode
     public function create()
     {
         return view('unit.pencatatan.create');
     }
 
-    // 3. Menyimpan periode baru
+    // 3. Simpan Periode Baru
     public function store(Request $request)
     {
         $request->validate([
@@ -40,7 +40,6 @@ class UnitPencatatanController extends Controller
 
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
 
-        // Cek apakah periode ini sudah pernah dibuat
         $exists = Periode::where('id_unit_usaha', $unitId)
                     ->where('bulan', $request->bulan)
                     ->where('tahun', $request->tahun)
@@ -50,7 +49,6 @@ class UnitPencatatanController extends Controller
             return back()->withErrors(['bulan' => 'Periode ini sudah Anda buat sebelumnya.'])->withInput();
         }
 
-        // Buat Periode
         $periode = Periode::create([
             'id_unit_usaha' => $unitId,
             'bulan' => $request->bulan,
@@ -58,44 +56,58 @@ class UnitPencatatanController extends Controller
             'tanggal_pengajuan' => now(),
         ]);
 
-        // Buatkan entri Verifikasi awal dengan status 'Menunggu'
         Verifikasi::create([
             'id_periode' => $periode->id_periode,
             'status_verifikasi' => 'Menunggu'
         ]);
 
-        return redirect('/unit/pencatatan')->with('success', 'Periode berhasil dibuat. Silakan mulai input transaksi.');
+        return redirect('/unit/pencatatan/' . $periode->id_periode)
+            ->with('success', 'Periode berhasil dibuat. Silakan mulai input transaksi.');
     }
 
-    // 4. Menampilkan detail transaksi per periode
+    // 4. Detail Catatan Keuangan (Pemisahan dari Status Verifikasi Admin)
     public function show($id)
     {
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
         
-        $periode = Periode::with('verifikasi')
-                    ->where('id_unit_usaha', $unitId)
+        $periode = Periode::where('id_unit_usaha', $unitId)
                     ->where('id_periode', $id)
                     ->firstOrFail();
 
         $transaksis = Keuangan::where('id_periode', $id)
-                        ->orderBy('tanggal', 'asc')
                         ->orderBy('id_keuangan', 'asc')
                         ->get();
 
         $totalPemasukan = $transaksis->sum('pemasukan');
         $totalPengeluaran = $transaksis->sum('pengeluaran');
 
-        return view('unit.pencatatan.show', compact('periode', 'transaksis', 'totalPemasukan', 'totalPengeluaran'));
+        // Data transaksi terakhir yang baru disimpan untuk panel "Pembaruan Saldo Terakhir" & badge BARU
+        $lastTransaksi = null;
+        $saldoSebelum = 0;
+        if (session('last_transaksi_id')) {
+            $lastTransaksi = Keuangan::where('id_periode', $id)
+                            ->where('id_keuangan', session('last_transaksi_id'))
+                            ->first();
+            if ($lastTransaksi) {
+                $delta = $lastTransaksi->pemasukan - $lastTransaksi->pengeluaran;
+                $saldoSebelum = $lastTransaksi->saldo - $delta;
+            }
+        }
+
+        return view('unit.pencatatan.show', compact(
+            'periode', 'transaksis', 'totalPemasukan', 'totalPengeluaran', 'lastTransaksi', 'saldoSebelum'
+        ));
     }
 
-    // 5. Menampilkan form tambah transaksi
+    // 5. Form Tambah Transaksi
     public function createTransaksi($id_periode)
     {
-        $periode = Periode::findOrFail($id_periode);
+        $unitId = Auth::guard('unit')->user()->id_unit_usaha;
+        $periode = Periode::where('id_unit_usaha', $unitId)->findOrFail($id_periode);
         return view('unit.pencatatan.create-transaksi', compact('periode'));
     }
 
-    // 6. Menyimpan transaksi baru dan memanggil recalculate
+    // 6. Simpan Transaksi Baru & Hitung Ulang Saldo
     public function storeTransaksi(Request $request, $id_periode)
     {
         $request->validate([
@@ -109,7 +121,7 @@ class UnitPencatatanController extends Controller
         $pemasukan = $request->jenis_transaksi == 'Pemasukan' ? $request->nominal : 0;
         $pengeluaran = $request->jenis_transaksi == 'Pengeluaran' ? $request->nominal : 0;
 
-        Keuangan::create([
+        $transaksi = Keuangan::create([
             'id_periode' => $id_periode,
             'tanggal' => $request->tanggal,
             'no_bukti' => $request->no_bukti,
@@ -121,38 +133,22 @@ class UnitPencatatanController extends Controller
 
         $this->recalculateSaldo($id_periode);
 
-        return redirect('/unit/pencatatan/' . $id_periode)->with('success', 'Transaksi berhasil ditambahkan!');
+        return redirect('/unit/pencatatan/' . $id_periode)
+            ->with('success', 'Data transaksi berhasil disimpan!')
+            ->with('last_transaksi_id', $transaksi->id_keuangan);
     }
 
-    // 7. Fungsi Menghitung Ulang Saldo Berjalan (Running Balance)
-    private function recalculateSaldo($id_periode)
-    {
-        $transaksis = Keuangan::where('id_periode', $id_periode)
-                        ->orderBy('tanggal', 'asc')
-                        ->orderBy('id_keuangan', 'asc')
-                        ->get();
-
-        $saldoBerjalan = 0;
-
-        foreach ($transaksis as $trx) {
-            $saldoBerjalan += $trx->pemasukan;
-            $saldoBerjalan -= $trx->pengeluaran;
-
-            $trx->saldo = $saldoBerjalan;
-            $trx->save();
-        }
-    }
-
-        // 8. Menampilkan form edit transaksi
+    // 7. Form Edit Transaksi
     public function editTransaksi($id_periode, $id_keuangan)
     {
-        $periode = Periode::findOrFail($id_periode);
+        $unitId = Auth::guard('unit')->user()->id_unit_usaha;
+        $periode = Periode::where('id_unit_usaha', $unitId)->findOrFail($id_periode);
         $transaksi = Keuangan::where('id_periode', $id_periode)->findOrFail($id_keuangan);
         
         return view('unit.pencatatan.edit-transaksi', compact('periode', 'transaksi'));
     }
 
-    // 9. Menyimpan perubahan transaksi & hitung ulang saldo
+    // 8. Update Transaksi & Hitung Ulang Saldo
     public function updateTransaksi(Request $request, $id_periode, $id_keuangan)
     {
         $request->validate([
@@ -176,21 +172,81 @@ class UnitPencatatanController extends Controller
             'pengeluaran' => $pengeluaran,
         ]);
 
-        // WAJIB: Hitung ulang saldo setelah diubah
         $this->recalculateSaldo($id_periode);
 
-        return redirect('/unit/pencatatan/' . $id_periode)->with('success', 'Transaksi berhasil diperbarui!');
+        return redirect('/unit/pencatatan/' . $id_periode)
+            ->with('success', 'Transaksi berhasil diperbarui!')
+            ->with('last_transaksi_id', $transaksi->id_keuangan);
     }
 
-    // 10. Menghapus transaksi & hitung ulang saldo
+    // 9. Hapus Transaksi & Hitung Ulang Saldo
     public function destroyTransaksi($id_periode, $id_keuangan)
     {
         $transaksi = Keuangan::where('id_periode', $id_periode)->findOrFail($id_keuangan);
         $transaksi->delete();
 
-        // WAJIB: Hitung ulang saldo setelah dihapus
         $this->recalculateSaldo($id_periode);
 
         return redirect('/unit/pencatatan/' . $id_periode)->with('success', 'Transaksi berhasil dihapus!');
+    }
+
+    // 10. Kirim Data Keuangan ke Admin untuk Verifikasi (AJAX/Pop-up)
+    public function kirim(Request $request, $id_periode)
+    {
+        $unitId = Auth::guard('unit')->user()->id_unit_usaha;
+        $periode = Periode::where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+
+        $jumlahTransaksi = Keuangan::where('id_periode', $id_periode)->count();
+        if ($jumlahTransaksi === 0) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Belum ada transaksi yang dicatat pada periode ini.'
+            ], 422);
+        }
+
+        $verifikasi = Verifikasi::where('id_periode', $id_periode)->first();
+        if ($verifikasi) {
+            if ($verifikasi->status_verifikasi === 'Disetujui') {
+                return response()->json([
+                    'status' => 'info',
+                    'message' => 'Laporan periode ini sudah disetujui oleh Admin.'
+                ]);
+            }
+            $verifikasi->update([
+                'status_verifikasi' => 'Menunggu',
+                'tanggal_pengajuan' => now(),
+            ]);
+        } else {
+            Verifikasi::create([
+                'id_periode' => $id_periode,
+                'status_verifikasi' => 'Menunggu'
+            ]);
+        }
+
+        // Perbarui tanggal pengajuan periode
+        $periode->update(['tanggal_pengajuan' => now()]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Notifikasi Verifikasi Telah Terkirim'
+        ]);
+    }
+
+    // 11. Recalculate Saldo Berjalan
+    private function recalculateSaldo($id_periode)
+    {
+        $transaksis = Keuangan::where('id_periode', $id_periode)
+                        ->orderBy('id_keuangan', 'asc')
+                        ->get();
+
+        $saldoBerjalan = 0;
+
+        foreach ($transaksis as $trx) {
+            $saldoBerjalan += $trx->pemasukan;
+            $saldoBerjalan -= $trx->pengeluaran;
+
+            $trx->saldo = $saldoBerjalan;
+            $trx->save();
+        }
     }
 }

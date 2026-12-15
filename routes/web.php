@@ -71,6 +71,7 @@ Route::middleware('auth:unit')->group(function () {
     Route::get('/unit/pencatatan', [UnitPencatatanController::class, 'index']);
     Route::get('/unit/pencatatan/create', [UnitPencatatanController::class, 'create']);
     Route::post('/unit/pencatatan', [UnitPencatatanController::class, 'store']);
+    Route::post('/unit/pencatatan/{id}/kirim', [App\Http\Controllers\UnitPencatatanController::class, 'kirim']);
     Route::get('/unit/pencatatan/{id}', [UnitPencatatanController::class, 'show']);
     Route::get('/unit/pencatatan/{id}/create-transaksi', [UnitPencatatanController::class, 'createTransaksi']);
     Route::post('/unit/pencatatan/{id}/store-transaksi', [UnitPencatatanController::class, 'storeTransaksi']);
