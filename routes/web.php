@@ -56,6 +56,7 @@ Route::middleware('auth:admin')->group(function () {
     Route::get('/admin/laporan-pencatatan/{id}/cetak', [App\Http\Controllers\LaporanController::class, 'cetakPencatatan']);
     
     Route::get('/admin/laporan-verifikasi', [App\Http\Controllers\LaporanController::class, 'indexVerifikasi']);
+    Route::get('/admin/laporan-verifikasi/preview', [App\Http\Controllers\LaporanController::class, 'previewVerifikasi']);
     Route::get('/admin/laporan-verifikasi/cetak', [App\Http\Controllers\LaporanController::class, 'cetakVerifikasi']);
 });
 
