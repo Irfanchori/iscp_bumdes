@@ -65,9 +65,7 @@ Route::middleware('auth:admin')->group(function () {
 // ==========================================
 Route::middleware('auth:unit')->group(function () {
     
-    Route::get('/unit/dashboard', function () {
-        return view('unit.dashboard');
-    });
+    Route::get('/unit/dashboard', [App\Http\Controllers\UnitDashboardController::class, 'index']);
     
     // Pencatatan Keuangan Unit
     Route::get('/unit/pencatatan', [UnitPencatatanController::class, 'index']);
