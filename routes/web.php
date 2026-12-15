@@ -44,10 +44,11 @@ Route::middleware('auth:admin')->group(function () {
     Route::get('/admin/pencatatan/unit/{id_unit}', [App\Http\Controllers\AdminPencatatanController::class, 'showUnit']);
     Route::get('/admin/pencatatan/periode/{id_periode}', [App\Http\Controllers\AdminPencatatanController::class, 'detailPeriode']);
 
-    // Verifikasi Keuangan
-    Route::get('/admin/verifikasi', [AdminVerifikasiController::class, 'index']);
-    Route::get('/admin/verifikasi/{id}/show', [AdminVerifikasiController::class, 'show']);
-    Route::post('/admin/verifikasi/{id}/process', [AdminVerifikasiController::class, 'process']);
+    // Rute Verifikasi Keuangan
+    Route::get('/admin/verifikasi', [App\Http\Controllers\AdminVerifikasiController::class, 'index']);
+    Route::get('/admin/verifikasi/riwayat', [App\Http\Controllers\AdminVerifikasiController::class, 'riwayat']);
+    Route::get('/admin/verifikasi/{id}/show', [App\Http\Controllers\AdminVerifikasiController::class, 'show']);
+    Route::post('/admin/verifikasi/{id}/process', [App\Http\Controllers\AdminVerifikasiController::class, 'process']);
 
     // Laporan Admin
     Route::get('/admin/laporan-pencatatan', [LaporanController::class, 'indexPencatatan']);

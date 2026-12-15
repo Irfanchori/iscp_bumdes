@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class AdminVerifikasiController extends Controller
 {
-    // 1. Menampilkan daftar pengajuan yang menunggu verifikasi
+    // 1. Daftar pengajuan yang menunggu verifikasi
     public function index()
     {
         $verifikasis = Verifikasi::with(['periode.unitUsaha'])
@@ -20,7 +20,19 @@ class AdminVerifikasiController extends Controller
         return view('admin.verifikasi.index', compact('verifikasis'));
     }
 
-    // 2. Menampilkan detail transaksi yang akan diverifikasi
+    // 2. Halaman Riwayat Verifikasi Keuangan (Disetujui & Ditolak)
+    public function riwayat()
+    {
+        $riwayats = Verifikasi::with(['periode.unitUsaha', 'admin'])
+                        ->whereIn('status_verifikasi', ['Disetujui', 'Ditolak'])
+                        ->orderBy('tanggal_verifikasi', 'desc')
+                        ->orderBy('id_verifikasi', 'desc')
+                        ->get();
+
+        return view('admin.verifikasi.riwayat', compact('riwayats'));
+    }
+
+    // 3. Detail transaksi yang akan diverifikasi
     public function show($id_verifikasi)
     {
         $verifikasi = Verifikasi::with(['periode.unitUsaha'])->findOrFail($id_verifikasi);
@@ -36,7 +48,7 @@ class AdminVerifikasiController extends Controller
         return view('admin.verifikasi.show', compact('verifikasi', 'transaksis', 'totalPemasukan', 'totalPengeluaran'));
     }
 
-    // 3. Memproses verifikasi (Setujui / Tolak)
+    // 4. Proses verifikasi (Setujui / Tolak)
     public function process(Request $request, $id_verifikasi)
     {
         $request->validate([
@@ -53,7 +65,9 @@ class AdminVerifikasiController extends Controller
             'catatan_verifikasi' => $request->catatan_verifikasi,
         ]);
 
-        $pesan = $request->status_verifikasi == 'Disetujui' ? 'Laporan berhasil disetujui!' : 'Laporan telah ditolak dan dikembalikan ke unit usaha.';
+        $pesan = $request->status_verifikasi == 'Disetujui' 
+            ? 'Laporan berhasil disetujui!' 
+            : 'Laporan telah ditolak dan dikembalikan ke unit usaha.';
         
         return redirect('/admin/verifikasi')->with('success', $pesan);
     }

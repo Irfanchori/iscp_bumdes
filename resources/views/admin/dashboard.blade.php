@@ -44,7 +44,7 @@
     <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6">
         <div class="flex justify-between items-center mb-4">
             <h3 class="text-lg font-bold text-gray-800">Aktivitas Terkini</h3>
-            <a href="/admin/verifikasi" class="text-sm text-blue-600 hover:underline">Lihat Semua</a>
+            <a href="/admin/verifikasi/riwayat" class="text-sm text-green-700 hover:underline font-semibold">Lihat Semua</a>
         </div>
         <table class="w-full text-left border-collapse">
             <thead>
