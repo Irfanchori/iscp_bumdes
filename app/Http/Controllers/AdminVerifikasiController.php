@@ -32,13 +32,12 @@ class AdminVerifikasiController extends Controller
         return view('admin.verifikasi.riwayat', compact('riwayats'));
     }
 
-    // 3. Detail transaksi yang akan diverifikasi
+    // 3. Detail transaksi yang akan diverifikasi (SINKRON DENGAN id_keuangan ASC)
     public function show($id_verifikasi)
     {
         $verifikasi = Verifikasi::with(['periode.unitUsaha'])->findOrFail($id_verifikasi);
         
         $transaksis = Keuangan::where('id_periode', $verifikasi->id_periode)
-                        ->orderBy('tanggal', 'asc')
                         ->orderBy('id_keuangan', 'asc')
                         ->get();
 

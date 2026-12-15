@@ -30,13 +30,12 @@ class AdminPencatatanController extends Controller
         return view('admin.pencatatan.unit', compact('unit', 'periodes'));
     }
 
-    // Level 3: Rincian Buku Kas per Periode
+    // Level 3: Rincian Buku Kas per Periode (SINKRON DENGAN id_keuangan ASC)
     public function detailPeriode($id_periode)
     {
         $periode = Periode::with(['unitUsaha', 'verifikasi'])->findOrFail($id_periode);
 
         $transaksis = Keuangan::where('id_periode', $id_periode)
-                        ->orderBy('tanggal', 'asc')
                         ->orderBy('id_keuangan', 'asc')
                         ->get();
 
