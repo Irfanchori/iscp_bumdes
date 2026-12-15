@@ -33,8 +33,8 @@
                 </a>
 
                 <p class="text-xs font-semibold text-gray-400 mt-6 mb-2 px-4 uppercase">Laporan</p>
-                <a href="#" 
-                   class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/laporan*') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
+                <a href="/unit/laporan" 
+                class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/laporan*') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
                     <span>📄</span><span>Laporan Saya</span>
                 </a>
             </nav>

@@ -79,4 +79,9 @@ Route::middleware('auth:unit')->group(function () {
     Route::put('/unit/pencatatan/{id_periode}/update-transaksi/{id_keuangan}', [UnitPencatatanController::class, 'updateTransaksi']);
     Route::delete('/unit/pencatatan/{id_periode}/destroy-transaksi/{id_keuangan}', [UnitPencatatanController::class, 'destroyTransaksi']);
     Route::get('/unit/riwayat', [App\Http\Controllers\UnitRiwayatController::class, 'index']);
+
+    // Rute Laporan Saya (Unit Usaha)
+    Route::get('/unit/laporan', [App\Http\Controllers\UnitLaporanController::class, 'index']);
+    Route::get('/unit/laporan/{id_periode}/preview', [App\Http\Controllers\UnitLaporanController::class, 'preview']);
+    Route::get('/unit/laporan/{id_periode}/cetak', [App\Http\Controllers\UnitLaporanController::class, 'cetak']);
 });
