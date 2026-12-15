@@ -53,7 +53,7 @@ class AppServiceProvider extends ServiceProvider
                                         'judul' => 'Periode ' . $v->periode->bulan . ' ' . $v->periode->tahun,
                                         'pesan' => $v->catatan_verifikasi ?? ($v->status_verifikasi == 'Disetujui' ? 'Laporan telah disetujui admin.' : 'Laporan ditolak, mohon periksa kembali.'),
                                         'status' => $v->status_verifikasi,
-                                        'url' => '/unit/pencatatan/' . $v->periode->id_periode,
+                                        'url' => '/unit/riwayat',
                                         'waktu' => $v->updated_at,
                                     ];
                                 });

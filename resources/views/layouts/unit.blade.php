@@ -27,8 +27,8 @@
                    class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/pencatatan*') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
                     <span>📝</span><span>Input Data Keuangan</span>
                 </a>
-                <a href="#" 
-                   class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/riwayat*') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
+                <a href="/unit/riwayat" 
+                class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/riwayat*') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
                     <span>🕘</span><span>Riwayat Data Keuangan</span>
                 </a>
 
