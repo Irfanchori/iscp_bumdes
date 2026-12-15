@@ -39,6 +39,11 @@ Route::middleware('auth:admin')->group(function () {
     Route::put('/admin/data-unit/{id}', [UnitUsahaController::class, 'update']);
     Route::delete('/admin/data-unit/{id}', [UnitUsahaController::class, 'destroy']);
 
+    // Pencatatan Keuangan (Sisi Admin - 3 Level Drill-Down)
+    Route::get('/admin/pencatatan', [App\Http\Controllers\AdminPencatatanController::class, 'index']);
+    Route::get('/admin/pencatatan/unit/{id_unit}', [App\Http\Controllers\AdminPencatatanController::class, 'showUnit']);
+    Route::get('/admin/pencatatan/periode/{id_periode}', [App\Http\Controllers\AdminPencatatanController::class, 'detailPeriode']);
+
     // Verifikasi Keuangan
     Route::get('/admin/verifikasi', [AdminVerifikasiController::class, 'index']);
     Route::get('/admin/verifikasi/{id}/show', [AdminVerifikasiController::class, 'show']);
