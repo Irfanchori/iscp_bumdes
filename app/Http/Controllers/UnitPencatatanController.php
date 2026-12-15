@@ -110,6 +110,10 @@ class UnitPencatatanController extends Controller
     // 6. Simpan Transaksi Baru & Hitung Ulang Saldo
     public function storeTransaksi(Request $request, $id_periode)
     {
+        // Pastikan periode milik unit usaha yang sedang login (Isolasi Data)
+        $unitId = Auth::guard('unit')->user()->id_unit_usaha;
+        Periode::where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+
         $request->validate([
             'tanggal' => 'required|date',
             'no_bukti' => 'required|string|max:20',
@@ -151,6 +155,10 @@ class UnitPencatatanController extends Controller
     // 8. Update Transaksi & Hitung Ulang Saldo
     public function updateTransaksi(Request $request, $id_periode, $id_keuangan)
     {
+        // Pastikan periode milik unit usaha yang sedang login (Isolasi Data)
+        $unitId = Auth::guard('unit')->user()->id_unit_usaha;
+        Periode::where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+
         $request->validate([
             'tanggal' => 'required|date',
             'no_bukti' => 'required|string|max:20',
@@ -182,6 +190,10 @@ class UnitPencatatanController extends Controller
     // 9. Hapus Transaksi & Hitung Ulang Saldo
     public function destroyTransaksi($id_periode, $id_keuangan)
     {
+        // Pastikan periode milik unit usaha yang sedang login (Isolasi Data)
+        $unitId = Auth::guard('unit')->user()->id_unit_usaha;
+        Periode::where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+
         $transaksi = Keuangan::where('id_periode', $id_periode)->findOrFail($id_keuangan);
         $transaksi->delete();
 
@@ -214,7 +226,6 @@ class UnitPencatatanController extends Controller
             }
             $verifikasi->update([
                 'status_verifikasi' => 'Menunggu',
-                'tanggal_pengajuan' => now(),
             ]);
         } else {
             Verifikasi::create([
