@@ -18,7 +18,7 @@
 
     <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-200/80 w-full max-w-md">
         
-        <!-- 1. Logo Resmi BUMDes Sambimulyo (Diperbesar dari h-24 -> h-32) -->
+        <!-- 1. Logo Resmi BUMDes Sambimulyo -->
         <img src="{{ asset('images/logo-bumdes.png') }}" 
              alt="Logo BUMDes Sambimulyo" 
              class="h-32 w-auto object-contain mx-auto mb-4">
@@ -30,6 +30,13 @@
 
         <!-- Garis Pemisah Horizontal -->
         <div class="border-b border-slate-200 my-5"></div>
+
+        <!-- Pesan Sukses (Misal setelah Reset Password) -->
+        @if (session('success'))
+            <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg mb-4 text-sm">
+                {{ session('success') }}
+            </div>
+        @endif
 
         <!-- Pesan Error Validasi -->
         @if ($errors->any())
@@ -101,7 +108,7 @@
                            class="rounded border-slate-300 text-green-700 focus:ring-green-600 mr-2 cursor-pointer">
                     Remember me
                 </label>
-                <a href="#" class="text-sm font-medium text-green-700 hover:text-green-800">
+                <a href="{{ route('forgot.password') }}" class="text-sm font-medium text-green-700 hover:text-green-800">
                     Lupa password?
                 </a>
             </div>
