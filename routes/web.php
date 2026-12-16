@@ -67,6 +67,10 @@ Route::middleware('auth:unit')->group(function () {
     
     Route::get('/unit/dashboard', [App\Http\Controllers\UnitDashboardController::class, 'index']);
     
+    // Rute Profil Unit Usaha
+    Route::get('/unit/profil', [App\Http\Controllers\UnitProfilController::class, 'edit']);
+    Route::put('/unit/profil', [App\Http\Controllers\UnitProfilController::class, 'update']);
+
     // Pencatatan Keuangan Unit
     Route::get('/unit/pencatatan', [UnitPencatatanController::class, 'index']);
     Route::get('/unit/pencatatan/create', [UnitPencatatanController::class, 'create']);

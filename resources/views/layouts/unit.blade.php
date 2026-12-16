@@ -28,13 +28,13 @@
                     <span>📝</span><span>Input Data Keuangan</span>
                 </a>
                 <a href="/unit/riwayat" 
-                class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/riwayat*') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
+                   class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/riwayat*') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
                     <span>🕘</span><span>Riwayat Data Keuangan</span>
                 </a>
 
                 <p class="text-xs font-semibold text-gray-400 mt-6 mb-2 px-4 uppercase">Laporan</p>
                 <a href="/unit/laporan" 
-                class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/laporan*') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
+                   class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/laporan*') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
                     <span>📄</span><span>Laporan Saya</span>
                 </a>
             </nav>
@@ -103,8 +103,10 @@
                     </div>
                 </div>
 
-                <!-- PROFIL UNIT USAHA (Read-Only) -->
-                <div class="flex items-center space-x-3 px-2 py-1 select-none cursor-default">
+                <!-- PROFIL UNIT USAHA (Tautan ke Profil Unit Usaha) -->
+                <a href="/unit/profil" 
+                   class="flex items-center space-x-3 px-2 py-1 rounded-lg hover:bg-green-50 transition cursor-pointer {{ request()->is('unit/profil*') ? 'bg-green-50' : '' }}"
+                   title="Lihat & Perbarui Profil Unit Usaha">
                     <div class="text-right">
                         <p class="text-sm font-semibold text-gray-700">{{ Auth::guard('unit')->user()->nama_unit_usaha }}</p>
                         <p class="text-xs text-gray-500">Pengelola</p>
@@ -112,7 +114,7 @@
                     <div class="w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center font-bold">
                         {{ substr(Auth::guard('unit')->user()->nama_unit_usaha, 0, 1) }}
                     </div>
-                </div>
+                </a>
             </div>
         </header>
 
