@@ -76,8 +76,8 @@
                                 </a>
                             @else
                                 <a href="/unit/pencatatan/{{ $periode->id_periode }}"
-                                   class="btn btn-outline !py-1.5 !px-3 !text-xs">
-                                    Lihat Data
+                                   class="btn btn-outline !py-1.5 !px-3 !text-xs whitespace-nowrap">
+                                    <span>👁️</span> Lihat Data
                                 </a>
                             @endif
                         </td>
