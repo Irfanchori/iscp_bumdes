@@ -2,43 +2,43 @@
 
 @section('content')
     <div class="mb-6">
-        <h2 class="text-2xl font-bold text-gray-800">Detail Pencatatan Keuangan</h2>
-        <p class="text-gray-500 text-sm">
-            Menampilkan rincian pencatatan keuangan Unit Usaha <span class="font-semibold text-gray-700">{{ $periode->unitUsaha->nama_unit_usaha }}</span> 
-            pada Periode <span class="font-semibold text-gray-700">{{ $periode->bulan }} {{ $periode->tahun }}</span>.
+        <h2 class="text-2xl font-bold text-primary">Detail Pencatatan Keuangan</h2>
+        <p class="text-slate-500 text-sm mt-1">
+            Menampilkan rincian pencatatan keuangan Unit Usaha <span class="font-semibold text-slate-700">{{ $periode->unitUsaha->nama_unit_usaha }}</span>
+            pada Periode <span class="font-semibold text-slate-700">{{ $periode->bulan }} {{ $periode->tahun }}</span>.
         </p>
     </div>
 
     <!-- Summary Card Atas -->
-    <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-100 mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="card p-5 mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
-            <p class="text-xs text-gray-500 uppercase font-semibold">Unit Usaha</p>
-            <p class="text-base font-bold text-gray-800 mt-1">{{ $periode->unitUsaha->nama_unit_usaha }}</p>
+            <p class="text-[11px] text-outline uppercase font-semibold tracking-[0.4px]">Unit Usaha</p>
+            <p class="text-base font-bold text-primary mt-1">{{ $periode->unitUsaha->nama_unit_usaha }}</p>
         </div>
         <div>
-            <p class="text-xs text-gray-500 uppercase font-semibold">Periode</p>
-            <p class="text-base font-bold text-gray-800 mt-1">📅 {{ $periode->bulan }} {{ $periode->tahun }}</p>
+            <p class="text-[11px] text-outline uppercase font-semibold tracking-[0.4px]">Periode</p>
+            <p class="text-base font-bold text-primary mt-1">📅 {{ $periode->bulan }} {{ $periode->tahun }}</p>
         </div>
         <div>
-            <p class="text-xs text-gray-500 uppercase font-semibold">Status Verifikasi</p>
+            <p class="text-[11px] text-outline uppercase font-semibold tracking-[0.4px]">Status Verifikasi</p>
             <div class="mt-1.5">
                 @if($periode->verifikasi && $periode->verifikasi->status_verifikasi == 'Disetujui')
-                    <span class="inline-flex items-center gap-1 bg-green-100 text-green-700 px-2.5 py-1 rounded-full text-xs font-semibold">✔ Disetujui</span>
+                    <span class="badge badge-success"><span>●</span> Disetujui</span>
                 @elseif($periode->verifikasi && $periode->verifikasi->status_verifikasi == 'Ditolak')
-                    <span class="inline-flex items-center gap-1 bg-red-100 text-red-700 px-2.5 py-1 rounded-full text-xs font-semibold">✖ Ditolak</span>
+                    <span class="badge badge-danger"><span>●</span> Ditolak</span>
                 @else
-                    <span class="inline-flex items-center gap-1 bg-yellow-100 text-yellow-700 px-2.5 py-1 rounded-full text-xs font-semibold">⏳ Menunggu</span>
+                    <span class="badge badge-warning"><span>●</span> Menunggu</span>
                 @endif
             </div>
         </div>
     </div>
 
     <!-- Tabel Rincian Transaksi -->
-    <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6">
+    <div class="card p-6">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="border-b border-gray-200 text-xs text-gray-500 bg-gray-50 uppercase">
+                    <tr class="border-b border-outline-variant text-[11px] text-outline uppercase tracking-[0.4px] bg-surface-container-low">
                         <th class="py-3 px-4 font-semibold">Tanggal</th>
                         <th class="py-3 px-4 font-semibold">Nomor Bukti</th>
                         <th class="py-3 px-4 font-semibold">Uraian</th>
@@ -49,40 +49,40 @@
                 </thead>
                 <tbody>
                     @forelse($transaksis as $trx)
-                    <tr class="border-b border-gray-100 hover:bg-gray-50 text-sm">
-                        <td class="py-3 px-4 text-gray-800">{{ \Carbon\Carbon::parse($trx->tanggal)->format('d-m-Y') }}</td>
-                        <td class="py-3 px-4 text-blue-600 font-semibold">{{ $trx->no_bukti }}</td>
-                        <td class="py-3 px-4 text-gray-600">{{ $trx->uraian }}</td>
-                        <td class="py-3 px-4 text-right text-green-600 font-medium">
+                    <tr class="border-b border-outline-variant hover:bg-surface-container-low transition duration-150 text-sm">
+                        <td class="py-3 px-4 text-slate-800 num-tabular">{{ \Carbon\Carbon::parse($trx->tanggal)->format('d-m-Y') }}</td>
+                        <td class="py-3 px-4 text-secondary font-semibold">{{ $trx->no_bukti }}</td>
+                        <td class="py-3 px-4 text-slate-600">{{ $trx->uraian }}</td>
+                        <td class="py-3 px-4 text-right text-emerald-text font-medium num-tabular">
                             {{ $trx->pemasukan > 0 ? 'Rp ' . number_format($trx->pemasukan, 0, ',', '.') : '-' }}
                         </td>
-                        <td class="py-3 px-4 text-right text-red-600 font-medium">
+                        <td class="py-3 px-4 text-right text-coral-text font-medium num-tabular">
                             {{ $trx->pengeluaran > 0 ? 'Rp ' . number_format($trx->pengeluaran, 0, ',', '.') : '-' }}
                         </td>
-                        <td class="py-3 px-4 text-right font-bold text-gray-800">
+                        <td class="py-3 px-4 text-right font-bold text-slate-800 num-tabular">
                             Rp {{ number_format($trx->saldo, 0, ',', '.') }}
                         </td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="text-center py-6 text-gray-500">Belum ada transaksi pada periode ini.</td>
+                        <td colspan="6" class="text-center py-6 text-slate-500">Belum ada transaksi pada periode ini.</td>
                     </tr>
                     @endforelse
                 </tbody>
                 <tfoot>
-                    <tr class="bg-gray-50 font-bold text-sm border-t-2 border-gray-200">
-                        <td colspan="3" class="py-3.5 px-4 text-right text-gray-700">TOTAL</td>
-                        <td class="py-3.5 px-4 text-right text-blue-700">Rp {{ number_format($totalPemasukan, 0, ',', '.') }}</td>
-                        <td class="py-3.5 px-4 text-right text-red-600">Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}</td>
-                        <td class="py-3.5 px-4 text-right text-green-700">Rp {{ number_format($totalPemasukan - $totalPengeluaran, 0, ',', '.') }}</td>
+                    <tr class="bg-surface-container font-bold text-sm border-t-2 border-outline-variant">
+                        <td colspan="3" class="py-3.5 px-4 text-right text-slate-700">TOTAL</td>
+                        <td class="py-3.5 px-4 text-right text-emerald-text num-tabular">Rp {{ number_format($totalPemasukan, 0, ',', '.') }}</td>
+                        <td class="py-3.5 px-4 text-right text-coral-text num-tabular">Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}</td>
+                        <td class="py-3.5 px-4 text-right text-primary num-tabular">Rp {{ number_format($totalPemasukan - $totalPengeluaran, 0, ',', '.') }}</td>
                     </tr>
                 </tfoot>
             </table>
         </div>
 
         <div class="mt-5">
-            <a href="/admin/pencatatan/unit/{{ $periode->id_unit_usaha }}" 
-               class="inline-flex items-center gap-1.5 px-4 py-2 border border-red-400 text-red-600 hover:bg-red-50 rounded-md text-xs font-semibold transition cursor-pointer">
+            <a href="/admin/pencatatan/unit/{{ $periode->id_unit_usaha }}"
+               class="btn btn-outline !border-coral !text-coral hover:!bg-coral-container !py-1.5 !px-3 !text-xs">
                 ← Kembali
             </a>
         </div>
