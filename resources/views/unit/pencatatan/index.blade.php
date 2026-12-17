@@ -2,36 +2,36 @@
 
 @section('content')
     <div class="mb-6">
-        <h2 class="text-2xl font-bold text-gray-800">Pencatatan Keuangan</h2>
-        <p class="text-gray-500 text-sm">Kelola periode dan catatan transaksi keuangan unit usaha Anda.</p>
+        <h2 class="text-2xl font-bold text-primary">Pencatatan Keuangan</h2>
+        <p class="text-slate-500 text-sm mt-1">Kelola periode dan catatan transaksi keuangan unit usaha Anda.</p>
     </div>
 
     @if(session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mb-4 text-sm">
+        <div class="bg-emerald-container border border-emerald/30 text-emerald-text px-4 py-3 rounded-lg mb-4 text-sm">
             {{ session('success') }}
         </div>
     @endif
 
-    <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6">
+    <div class="card p-6">
         <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-4">
-            <h3 class="text-lg font-bold text-gray-800">Daftar Periode</h3>
-            <a href="/unit/pencatatan/create" class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-md text-sm font-medium transition duration-150 cursor-pointer">
+            <h3 class="text-lg font-bold text-primary">Daftar Periode</h3>
+            <a href="/unit/pencatatan/create" class="btn btn-primary w-full sm:w-auto">
                 + Buat Periode Baru
             </a>
         </div>
 
-        <!-- Pencarian Lokal Cari Periode -->
+        <!-- Pencarian Lokal -->
         <div class="mb-4 w-full sm:w-80 relative">
-            <input type="text" id="searchPeriodeUnit" onkeyup="filterTable('searchPeriodeUnit', 'tablePeriodeUnit')" 
-                   placeholder="Cari periode..." 
-                   class="w-full bg-gray-50 border border-gray-200 rounded-md pl-9 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm">
-            <span class="absolute left-3 top-2.5 text-gray-400 text-sm">🔍</span>
+            <input type="text" id="searchPeriodeUnit" onkeyup="filterTable('searchPeriodeUnit', 'tablePeriodeUnit')"
+                   placeholder="Cari periode..."
+                   class="input pl-9 text-sm">
+            <span class="absolute left-3 top-2.5 text-outline text-sm">🔍</span>
         </div>
 
         <div class="overflow-x-auto">
             <table id="tablePeriodeUnit" class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="border-b border-gray-200 text-xs text-gray-500 bg-gray-50 uppercase">
+                    <tr class="border-b border-outline-variant text-[11px] text-outline uppercase tracking-[0.4px] bg-surface-container-low">
                         <th class="py-3 px-4 font-semibold w-12">No</th>
                         <th class="py-3 px-4 font-semibold">Periode</th>
                         <th class="py-3 px-4 font-semibold">Tanggal Dibuat</th>
@@ -41,28 +41,29 @@
                 </thead>
                 <tbody>
                     @forelse($periodes as $periode)
-                    <tr class="border-b border-gray-100 hover:bg-gray-50 text-sm">
-                        <td class="py-3 px-4 text-gray-600">{{ $loop->iteration }}</td>
-                        <td class="py-3 px-4 font-bold text-gray-800">{{ $periode->bulan }} {{ $periode->tahun }}</td>
-                        <td class="py-3 px-4 text-gray-600">{{ \Carbon\Carbon::parse($periode->tanggal_pengajuan)->format('d-m-Y') }}</td>
+                    <tr class="border-b border-outline-variant hover:bg-surface-container-low transition duration-150 text-sm">
+                        <td class="py-3 px-4 text-slate-600 num-tabular">{{ $loop->iteration }}</td>
+                        <td class="py-3 px-4 font-bold text-slate-800">{{ $periode->bulan }} {{ $periode->tahun }}</td>
+                        <td class="py-3 px-4 text-slate-600 num-tabular">{{ \Carbon\Carbon::parse($periode->tanggal_pengajuan)->format('d-m-Y') }}</td>
                         <td class="py-3 px-4 text-center">
                             @if($periode->verifikasi && $periode->verifikasi->status_verifikasi == 'Menunggu')
-                                <span class="bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded text-xs font-semibold">Menunggu</span>
+                                <span class="badge badge-warning"><span>●</span> Menunggu</span>
                             @elseif($periode->verifikasi && $periode->verifikasi->status_verifikasi == 'Disetujui')
-                                <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs font-semibold">Disetujui</span>
+                                <span class="badge badge-success"><span>●</span> Disetujui</span>
                             @elseif($periode->verifikasi && $periode->verifikasi->status_verifikasi == 'Ditolak')
-                                <span class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-xs font-semibold">Ditolak</span>
+                                <span class="badge badge-danger"><span>●</span> Ditolak</span>
                             @endif
                         </td>
                         <td class="py-3 px-4 text-center">
-                            <a href="/unit/pencatatan/{{ $periode->id_periode }}" class="bg-blue-100 text-blue-700 hover:bg-blue-200 px-3 py-1 rounded text-xs font-medium transition cursor-pointer">
+                            <a href="/unit/pencatatan/{{ $periode->id_periode }}"
+                               class="btn btn-outline !py-1.5 !px-3 !text-xs">
                                 Lihat Data
                             </a>
                         </td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="5" class="text-center py-6 text-gray-500">Belum ada periode yang dibuat. Silakan klik "Buat Periode Baru".</td>
+                        <td colspan="5" class="text-center py-6 text-slate-500">Belum ada periode yang dibuat. Silakan klik "Buat Periode Baru".</td>
                     </tr>
                     @endforelse
                 </tbody>
