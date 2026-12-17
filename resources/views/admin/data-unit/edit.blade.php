@@ -23,6 +23,7 @@
                 @error('alamat_unit_usaha') <span class="text-coral text-xs mt-1 block">{{ $message }}</span> @enderror
             </div>
 
+            <!-- Baris 1: Username (Kiri, Editable) & Password (Kanan, Terkunci) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-1">Username</label>
@@ -31,12 +32,24 @@
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
-                    <input type="password" name="password" placeholder="••••••••" class="input">
-                    <p class="text-xs text-slate-500 mt-1">Kosongkan jika tidak ingin mengubah password.</p>
-                    @error('password') <span class="text-coral text-xs mt-1 block">{{ $message }}</span> @enderror
+                    <input type="password" value="" placeholder="••••••••" readonly disabled
+                           class="w-full px-4 py-2.5 border border-outline-variant rounded-lg bg-surface-container text-slate-500 cursor-not-allowed text-sm">
+                    <p class="text-xs text-slate-500 mt-1">Password hanya dapat diubah oleh Unit Usaha melalui menu Profil Unit Usaha.</p>
                 </div>
             </div>
 
+            <!-- Baris 2: Konfirmasi Password Baru (Sejajar Kolom Kanan, Terkunci) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="hidden md:block"></div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Konfirmasi Password Baru</label>
+                    <input type="password" value="" placeholder="Ulangi password baru" readonly disabled
+                           class="w-full px-4 py-2.5 border border-outline-variant rounded-lg bg-surface-container text-slate-500 cursor-not-allowed text-sm">
+                    <p class="text-xs text-slate-500 mt-1">Kolom ini dikunci; perubahan password dilakukan oleh pihak Unit Usaha.</p>
+                </div>
+            </div>
+
+            <!-- Baris 3: Email (Kiri) & Nomor Telepon (Kanan) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-1">Email</label>
@@ -45,7 +58,7 @@
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-1">Nomor Telepon</label>
-                    <input type="text" name="no_tlpn" value="{{ old('no_tlpn', $unit->no_tlpn) }}" required class="input">
+                    <input type="text" name="no_tlpn" value="{{ old('no_tlpn', $unit->no_tlpn) }}" required class="input num-tabular">
                     @error('no_tlpn') <span class="text-coral text-xs mt-1 block">{{ $message }}</span> @enderror
                 </div>
             </div>

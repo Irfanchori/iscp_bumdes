@@ -25,9 +25,11 @@ class UnitUsahaController extends Controller
             'nama_unit_usaha' => 'required|string|max:100',
             'alamat_unit_usaha' => 'required|string',
             'username' => 'required|string|max:50|unique:unit_usaha,username',
-            'password' => 'required|string|min:8', // Diperbarui sesuai Analisis Gap: minimal 8 karakter
+            'password' => 'required|string|min:8',
             'email' => 'required|email|max:100|unique:unit_usaha,email',
             'no_tlpn' => 'required|string|max:15',
+        ], [
+            'password.min' => 'Password awal minimal 8 karakter.',
         ]);
 
         UnitUsaha::create([
@@ -48,6 +50,7 @@ class UnitUsahaController extends Controller
         return view('admin.data-unit.edit', compact('unit'));
     }
 
+    // Opsi A: Admin TIDAK memproses perubahan password Unit Usaha di sini.
     public function update(Request $request, $id)
     {
         $unit = UnitUsaha::findOrFail($id);
@@ -56,24 +59,17 @@ class UnitUsahaController extends Controller
             'nama_unit_usaha' => 'required|string|max:100',
             'alamat_unit_usaha' => 'required|string',
             'username' => 'required|string|max:50|unique:unit_usaha,username,' . $id . ',id_unit_usaha',
-            'password' => 'nullable|string|min:8', // Validasi jika password baru diisi saat edit
             'email' => 'required|email|max:100|unique:unit_usaha,email,' . $id . ',id_unit_usaha',
             'no_tlpn' => 'required|string|max:15',
         ]);
 
-        $data = [
+        $unit->update([
             'nama_unit_usaha' => $request->nama_unit_usaha,
             'alamat_unit_usaha' => $request->alamat_unit_usaha,
             'username' => $request->username,
             'email' => $request->email,
             'no_tlpn' => $request->no_tlpn,
-        ];
-
-        if ($request->filled('password')) {
-            $data['password'] = Hash::make($request->password);
-        }
-
-        $unit->update($data);
+        ]);
 
         return redirect('/admin/data-unit')->with('success', 'Data Unit Usaha berhasil diperbarui!');
     }
