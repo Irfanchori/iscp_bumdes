@@ -1,125 +1,117 @@
 @extends('layouts.admin')
 
 @section('content')
-    <!-- 1. Judul Halaman -->
     <div class="mb-6">
-        <h2 class="text-2xl font-bold text-gray-800">Data Admin</h2>
-        <p class="text-gray-500 text-sm">Kelola data admin yang memiliki akses terhadap sistem.</p>
+        <h2 class="text-2xl font-bold text-primary">Data Admin</h2>
+        <p class="text-slate-500 text-sm mt-1">Kelola data admin yang memiliki akses terhadap sistem.</p>
     </div>
 
-    <!-- 2. Pesan Sukses -->
     @if(session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+        <div class="bg-emerald-container border border-emerald/30 text-emerald-text px-4 py-3 rounded-lg mb-4 text-sm">
             {{ session('success') }}
         </div>
     @endif
 
-    <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6">
-        <!-- Header Tabel & Tombol Tambah -->
-        <div class="flex justify-between items-center mb-4">
-            <div class="w-72">
-                <input type="text" placeholder="Cari admin..." class="w-full bg-gray-50 border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 text-sm">
+    <div class="card p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-4">
+            <div class="w-full sm:w-72 relative">
+                <input type="text" id="searchAdmin" onkeyup="filterTable('searchAdmin', 'tableAdmin')"
+                       placeholder="Cari admin..."
+                       class="input pl-9 text-sm">
+                <span class="absolute left-3 top-2.5 text-outline text-sm">🔍</span>
             </div>
-            
-            <a href="/admin/data-admin/create" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium transition duration-200">
+
+            <a href="/admin/data-admin/create" class="btn btn-primary w-full sm:w-auto">
                 + Tambah Data
             </a>
         </div>
 
-        <!-- Tabel -->
-        <table class="w-full text-left border-collapse">
-            <thead>
-                <tr class="border-b border-gray-200 text-sm text-gray-500 bg-gray-50">
-                    <th class="py-3 px-4 font-medium">ID</th>
-                    <th class="py-3 px-4 font-medium">NAMA ADMIN</th>
-                    <th class="py-3 px-4 font-medium">USERNAME</th>
-                    <th class="py-3 px-4 font-medium">EMAIL</th>
-                    <th class="py-3 px-4 font-medium">NOMOR TELEPON</th>
-                    <th class="py-3 px-4 font-medium text-center">AKSI</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($admins as $admin)
-                <tr class="border-b border-gray-100 hover:bg-gray-50">
-                    <td class="py-3 px-4 text-sm text-gray-600">{{ $loop->iteration }}</td>
-                    <td class="py-3 px-4 text-sm font-medium text-gray-800 flex items-center gap-2">
-                        <!-- Avatar Inisial -->
-                        <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">
-                            {{ substr($admin->nama_admin, 0, 1) }}
-                        </div>
-                        {{ $admin->nama_admin }}
-                    </td>
-                    <td class="py-3 px-4 text-sm text-gray-600">{{ $admin->username }}</td>
-                    <td class="py-3 px-4 text-sm text-gray-600">{{ $admin->email }}</td>
-                    <td class="py-3 px-4 text-sm text-gray-600">{{ $admin->no_tlpn }}</td>
-                    
-                    <!-- Kolom Aksi (Hanya ada satu td yang benar) -->
-                    <td class="py-3 px-4 text-sm text-center flex justify-center items-center space-x-3">
-                        <!-- Tombol Edit -->
-                        <a href="/admin/data-admin/{{ $admin->id_admin }}/edit" class="text-blue-500 hover:text-blue-700">
-                            ✏️
-                        </a>
+        <div class="overflow-x-auto">
+            <table id="tableAdmin" class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-outline-variant text-[11px] text-outline uppercase tracking-[0.4px] bg-surface-container-low">
+                        <th class="py-3 px-4 font-semibold">ID</th>
+                        <th class="py-3 px-4 font-semibold">Nama Admin</th>
+                        <th class="py-3 px-4 font-semibold">Username</th>
+                        <th class="py-3 px-4 font-semibold">Email</th>
+                        <th class="py-3 px-4 font-semibold">Nomor Telepon</th>
+                        <th class="py-3 px-4 font-semibold text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($admins as $admin)
+                    <tr class="border-b border-outline-variant hover:bg-surface-container-low transition duration-150">
+                        <td class="py-3 px-4 text-sm text-slate-600 num-tabular">{{ $loop->iteration }}</td>
+                        <td class="py-3 px-4 text-sm font-semibold text-slate-800">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-full bg-secondary-container text-secondary flex items-center justify-center font-bold text-xs">
+                                    {{ substr($admin->nama_admin, 0, 1) }}
+                                </div>
+                                {{ $admin->nama_admin }}
+                            </div>
+                        </td>
+                        <td class="py-3 px-4 text-sm text-slate-600">{{ $admin->username }}</td>
+                        <td class="py-3 px-4 text-sm text-slate-600">{{ $admin->email }}</td>
+                        <td class="py-3 px-4 text-sm text-slate-600 num-tabular">{{ $admin->no_tlpn }}</td>
+                        <td class="py-3 px-4 text-sm text-center">
+                            <div class="flex justify-center items-center gap-3">
+                                <a href="/admin/data-admin/{{ $admin->id_admin }}/edit" class="text-secondary hover:text-primary transition cursor-pointer" title="Edit">
+                                    ✏️
+                                </a>
+                                <button type="button" onclick="openDeleteModal('/admin/data-admin/{{ $admin->id_admin }}')" class="text-coral hover:text-coral-hover transition cursor-pointer" title="Hapus">
+                                    🗑️
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="6" class="text-center py-6 text-slate-500">Belum ada data admin.</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
 
-                        <!-- Tombol Hapus (Memanggil Modal) -->
-                        <button type="button" onclick="openDeleteModal('/admin/data-admin/{{ $admin->id_admin }}')" class="text-red-500 hover:text-red-700 cursor-pointer">
-                            🗑️
-                        </button>
-                    </td>
-                </tr>
-                @empty
-                <tr>
-                    <td colspan="6" class="text-center py-4 text-gray-500">Belum ada data admin.</td>
-                </tr>
-                @endforelse
-            </tbody>
-        </table>
-        
-        <!-- Paginasi (Dummy) -->
-        <div class="mt-4 text-sm text-gray-500">
+        <div class="mt-4 text-xs text-slate-500">
             Menampilkan {{ $admins->count() }} data
         </div>
     </div>
 
-    <!-- MODAL KONFIRMASI HAPUS (Versi Blur & Elegan) -->
-    <div id="deleteModal" class="hidden fixed inset-0 bg-gray-900/30 backdrop-blur-md flex items-center justify-center z-50 transition-opacity duration-300">
-        <!-- Kotak Modal (Sudut lebih membulat & bayangan lebih halus) -->
-        <div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 shadow-2xl transform transition-all">
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="deleteModal" class="hidden fixed inset-0 bg-gray-900/30 backdrop-blur-md flex items-center justify-center z-50 transition-opacity duration-200">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 shadow-card-hover border border-outline-variant">
             <div class="text-center">
-                <!-- Ikon Peringatan -->
-                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-50 mb-5">
-                    <span class="text-3xl">⚠️</span>
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-coral-container mb-4">
+                    <span class="text-3xl text-coral">⚠️</span>
                 </div>
-                
-                <h3 class="text-xl font-bold text-gray-900 mb-2">Konfirmasi Hapus</h3>
-                <p class="text-sm text-gray-500 mb-8 leading-relaxed">Apakah Anda yakin ingin menghapus data ini? Tindakan ini tidak dapat dibatalkan.</p>
+                <h3 class="text-xl font-bold text-primary mb-2">Konfirmasi Hapus</h3>
+                <p class="text-sm text-slate-500 mb-6 leading-relaxed">Apakah Anda yakin ingin menghapus admin ini? Tindakan ini tidak dapat dibatalkan.</p>
             </div>
-            
-            <!-- Form Hapus Tersembunyi -->
             <form id="deleteForm" method="POST" class="flex justify-center space-x-3">
                 @csrf
                 @method('DELETE')
-                <button type="button" onclick="closeDeleteModal()" class="px-4 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition w-full font-medium">
-                    Batal
-                </button>
-                <button type="submit" class="px-4 py-2.5 bg-red-500 text-white rounded-lg hover:bg-red-600 transition w-full font-medium shadow-sm">
-                    Ya, Hapus
-                </button>
+                <button type="button" onclick="closeDeleteModal()" class="btn btn-outline w-full">Batal</button>
+                <button type="submit" class="btn btn-destructive w-full">Ya, Hapus</button>
             </form>
         </div>
     </div>
 
-    <!-- Script untuk Modal -->
     <script>
         function openDeleteModal(actionUrl) {
-            // Mengatur URL action form secara dinamis
             document.getElementById('deleteForm').action = actionUrl;
-            // Menampilkan modal
             document.getElementById('deleteModal').classList.remove('hidden');
         }
-
         function closeDeleteModal() {
-            // Menyembunyikan modal
             document.getElementById('deleteModal').classList.add('hidden');
+        }
+        function filterTable(inputId, tableId) {
+            const filter = document.getElementById(inputId).value.toLowerCase();
+            const rows = document.querySelectorAll(`#${tableId} tbody tr`);
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            });
         }
     </script>
 @endsection
