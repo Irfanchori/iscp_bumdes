@@ -29,8 +29,9 @@ class AppServiceProvider extends ServiceProvider
                                 ->take(5)
                                 ->get()
                                 ->map(function ($v) {
+                                    $stamp = optional($v->periode->updated_at)->timestamp ?? time();
                                     return [
-                                        'id' => 'verif-' . $v->id_verifikasi,
+                                        'id' => 'admin-verif-' . $v->id_verifikasi . '-' . $stamp,
                                         'judul' => $v->periode->unitUsaha->nama_unit_usaha,
                                         'pesan' => 'Periode ' . $v->periode->bulan . ' ' . $v->periode->tahun . ' diajukan untuk verifikasi.',
                                         'status' => 'Menunggu',
@@ -62,8 +63,9 @@ class AppServiceProvider extends ServiceProvider
                                     ->take(4)
                                     ->get()
                                     ->map(function ($v) {
+                                        $stamp = optional($v->updated_at)->timestamp ?? time();
                                         return [
-                                            'id' => 'verif-' . $v->id_verifikasi,
+                                            'id' => 'unit-verif-' . $v->id_verifikasi . '-' . $stamp,
                                             'judul' => 'Periode ' . $v->periode->bulan . ' ' . $v->periode->tahun,
                                             'pesan' => $v->catatan_verifikasi ?? ($v->status_verifikasi == 'Disetujui'
                                                 ? 'Laporan telah disetujui admin.'

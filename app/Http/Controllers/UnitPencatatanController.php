@@ -259,6 +259,9 @@ class UnitPencatatanController extends Controller
         if ($verifikasi) {
             if ($verifikasi->status_verifikasi !== 'Menunggu') {
                 $verifikasi->update(['status_verifikasi' => 'Menunggu']);
+            } else {
+                // Status sudah Menunggu, tapi tetap update timestamp agar Admin dapat notif unread baru
+                $verifikasi->touch();
             }
         } else {
             Verifikasi::create([
