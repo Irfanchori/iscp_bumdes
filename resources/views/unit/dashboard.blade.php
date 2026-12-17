@@ -1,7 +1,6 @@
 @extends('layouts.unit')
 
 @section('content')
-    <!-- Judul & Sapaan -->
     <div class="mb-6">
         <h2 class="text-2xl font-bold text-primary">Selamat Datang, {{ $unit->nama_unit_usaha }}!</h2>
         <p class="text-slate-500 text-sm mt-1">Ini adalah halaman dashboard pencatatan keuangan unit usaha Anda.</p>
@@ -9,9 +8,7 @@
 
     <!-- Banner Identitas Unit Usaha -->
     <div class="card p-5 mb-6 flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center text-2xl">
-            🏢
-        </div>
+        <div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center text-2xl">🏢</div>
         <div>
             <h3 class="text-base font-bold text-primary">Nama Unit Usaha: {{ $unit->nama_unit_usaha }}</h3>
             <p class="text-xs text-slate-500 mt-1">📍 Alamat: {{ $unit->alamat_unit_usaha }}</p>
@@ -20,8 +17,6 @@
 
     <!-- 4 Kartu Ringkasan Realtime -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        
-        <!-- Status Laporan Bulan Ini -->
         <div class="card p-5 flex justify-between items-center">
             <div>
                 <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px]">Status Laporan {{ $bulanIni }}</p>
@@ -42,7 +37,6 @@
             <div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-xl">📊</div>
         </div>
 
-        <!-- Total Transaksi Dicatat -->
         <div class="card p-5 flex justify-between items-center">
             <div>
                 <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px]">Total Transaksi Dicatat</p>
@@ -51,7 +45,6 @@
             <div class="w-11 h-11 rounded-xl bg-secondary-container text-secondary flex items-center justify-center text-xl">💵</div>
         </div>
 
-        <!-- Total Pendapatan Bulan Berjalan -->
         <div class="card p-5 flex justify-between items-center">
             <div>
                 <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px]">Total Pendapatan ({{ $bulanIni }})</p>
@@ -60,7 +53,6 @@
             <div class="w-11 h-11 rounded-xl bg-emerald-container text-emerald flex items-center justify-center text-xl">📈</div>
         </div>
 
-        <!-- Total Pengeluaran Bulan Berjalan -->
         <div class="card p-5 flex justify-between items-center">
             <div>
                 <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px]">Total Pengeluaran ({{ $bulanIni }})</p>
@@ -70,7 +62,56 @@
         </div>
     </div>
 
-    <!-- Tabel Transaksi / Periode Terbaru -->
+    <!-- Grafik Analitik Unit Usaha (Tahap 2) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Tren Pendapatan vs Pengeluaran -->
+        <div class="card p-6 lg:col-span-2">
+            <div class="mb-4">
+                <h3 class="text-lg font-bold text-primary">Tren Pendapatan vs Pengeluaran</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Perbandingan arus kas unit usaha per periode pencatatan.</p>
+            </div>
+            <div class="relative h-72">
+                <canvas id="chartTrenUnit"></canvas>
+            </div>
+            <div class="mt-4 pt-3 border-t border-outline-variant flex flex-wrap items-center gap-4 text-xs text-slate-600">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald inline-block"></span> Total Pendapatan</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-coral inline-block"></span> Total Pengeluaran</span>
+            </div>
+        </div>
+
+        <!-- Status Verifikasi Laporan -->
+        <div class="card p-6 flex flex-col justify-between">
+            <div>
+                <h3 class="text-lg font-bold text-primary">Status Verifikasi</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Ringkasan status verifikasi periode Anda.</p>
+            </div>
+
+            <div class="relative w-44 h-44 mx-auto my-4">
+                <canvas id="chartStatusUnit"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <span class="text-2xl font-bold text-primary num-tabular">{{ $statusDisetujui + $statusMenunggu + $statusDitolak }}</span>
+                    <span class="text-[11px] font-medium text-outline">Total Periode</span>
+                </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+                <div class="flex justify-between items-center">
+                    <span class="inline-flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-emerald inline-block"></span> Disetujui</span>
+                    <span class="font-semibold text-slate-800 num-tabular">{{ $statusDisetujui }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="inline-flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-amber inline-block"></span> Menunggu</span>
+                    <span class="font-semibold text-slate-800 num-tabular">{{ $statusMenunggu }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="inline-flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-coral inline-block"></span> Ditolak</span>
+                    <span class="font-semibold text-slate-800 num-tabular">{{ $statusDitolak }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabel Transaksi Terbaru -->
     <div class="card p-6">
         <div class="flex justify-between items-center mb-4">
             <div>
@@ -96,9 +137,7 @@
                     <tr class="border-b border-outline-variant hover:bg-surface-container-low transition duration-150 text-sm">
                         <td class="py-3.5 px-4 font-bold text-slate-800">{{ $item->bulan }} {{ $item->tahun }}</td>
                         <td class="py-3.5 px-4 text-center">
-                            @php
-                                $st = $item->verifikasi->status_verifikasi ?? 'Menunggu';
-                            @endphp
+                            @php $st = $item->verifikasi->status_verifikasi ?? 'Menunggu'; @endphp
                             @if($st === 'Disetujui')
                                 <span class="badge badge-success"><span>●</span> Disetujui</span>
                             @elseif($st === 'Ditolak')
@@ -108,10 +147,7 @@
                             @endif
                         </td>
                         <td class="py-3.5 px-4 text-center">
-                            <a href="/unit/pencatatan/{{ $item->id_periode }}" 
-                               class="btn btn-outline !py-1.5 !px-3 !text-xs !font-semibold">
-                                Detail
-                            </a>
+                            <a href="/unit/pencatatan/{{ $item->id_periode }}" class="btn btn-outline !py-1.5 !px-3 !text-xs">Detail</a>
                         </td>
                     </tr>
                     @empty
@@ -130,4 +166,126 @@
             <span>Status verifikasi digunakan untuk mengetahui hasil pemeriksaan data keuangan.</span>
         </div>
     </div>
+
+    <!-- Chart.js CDN & Inisialisasi Unit -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const formatRupiah = (val) => 'Rp ' + Number(val || 0).toLocaleString('id-ID');
+
+            // === 1. Tren Pendapatan vs Pengeluaran Unit ===
+            const ctxTren = document.getElementById('chartTrenUnit').getContext('2d');
+            const gradGreen = ctxTren.createLinearGradient(0, 0, 0, 280);
+            gradGreen.addColorStop(0, 'rgba(21, 154, 114, 0.22)');
+            gradGreen.addColorStop(1, 'rgba(21, 154, 114, 0.0)');
+
+            const gradCoral = ctxTren.createLinearGradient(0, 0, 0, 280);
+            gradCoral.addColorStop(0, 'rgba(220, 38, 38, 0.18)');
+            gradCoral.addColorStop(1, 'rgba(220, 38, 38, 0.0)');
+
+            new Chart(ctxTren, {
+                type: 'line',
+                data: {
+                    labels: @json($unitTrenLabels),
+                    datasets: [
+                        {
+                            label: 'Total Pendapatan',
+                            data: @json($unitTrenPemasukan),
+                            borderColor: '#159A72',
+                            backgroundColor: gradGreen,
+                            borderWidth: 2.5,
+                            pointBackgroundColor: '#159A72',
+                            pointBorderColor: '#FFFFFF',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            tension: 0.35,
+                            fill: true
+                        },
+                        {
+                            label: 'Total Pengeluaran',
+                            data: @json($unitTrenPengeluaran),
+                            borderColor: '#DC2626',
+                            backgroundColor: gradCoral,
+                            borderWidth: 2.5,
+                            pointBackgroundColor: '#DC2626',
+                            pointBorderColor: '#FFFFFF',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            tension: 0.35,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#163A5F',
+                            padding: 10,
+                            titleFont: { family: 'Poppins', size: 12, weight: '600' },
+                            bodyFont: { family: 'Poppins', size: 12 },
+                            callbacks: {
+                                label: function (context) {
+                                    return context.dataset.label + ': ' + formatRupiah(context.parsed.y);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { family: 'Poppins', size: 11 }, color: '#94A3B8' }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#E2E8F0', drawBorder: false },
+                            ticks: {
+                                font: { family: 'Poppins', size: 11 },
+                                color: '#94A3B8',
+                                callback: function (value) {
+                                    if (value === 0) return 'Rp 0';
+                                    return 'Rp ' + (value / 1000000).toLocaleString('id-ID') + ' Jt';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // === 2. Donut Status Verifikasi Unit ===
+            const ctxStatus = document.getElementById('chartStatusUnit').getContext('2d');
+            const statusData = [{{ $statusDisetujui }}, {{ $statusMenunggu }}, {{ $statusDitolak }}];
+
+            new Chart(ctxStatus, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Disetujui', 'Menunggu', 'Ditolak'],
+                    datasets: [{
+                        data: statusData,
+                        backgroundColor: ['#159A72', '#D97706', '#DC2626'],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 2,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '68%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#163A5F',
+                            padding: 10,
+                            titleFont: { family: 'Poppins', size: 12, weight: '600' },
+                            bodyFont: { family: 'Poppins', size: 12 }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
 @endsection
