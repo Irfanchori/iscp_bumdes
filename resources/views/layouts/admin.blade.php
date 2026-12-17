@@ -168,38 +168,52 @@
                 try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
                 catch (e) { return []; }
             }
+
             function saveReadIds(ids) {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
             }
+
             function isRead(id) {
                 return getReadIds().includes(id);
             }
+
             function applyState() {
                 let unread = 0;
+
                 items.forEach(item => {
                     const id = item.dataset.notifId;
                     if (!id) return;
+
                     const read = isRead(id);
                     const dot = item.querySelector('.notif-unread-dot');
+
                     if (read) {
+                        // Item sudah dibaca: redup + dot disembunyikan via inline style
                         item.classList.add('opacity-60', 'bg-surface-container-low');
-                        if (dot) dot.classList.add('hidden');
+                        if (dot) dot.style.display = 'none';
                     } else {
+                        // Item belum dibaca: terang + dot tampil
                         unread++;
                         item.classList.remove('opacity-60', 'bg-surface-container-low');
-                        if (dot) dot.classList.remove('hidden');
+                        if (dot) dot.style.display = 'inline-block';
                     }
                 });
+
+                // Badge lonceng: tampilkan hanya jumlah belum dibaca
                 if (badge) {
                     if (unread > 0) {
                         badge.textContent = unread;
-                        badge.classList.remove('hidden');
+                        badge.style.display = 'inline-flex';
                     } else {
-                        badge.classList.add('hidden');
+                        badge.style.display = 'none';
                     }
                 }
+
+                // Label jumlah belum dibaca
                 if (unreadLabel) {
-                    unreadLabel.textContent = unread > 0 ? `${unread} belum dibaca` : 'Semua sudah dibaca';
+                    unreadLabel.textContent = unread > 0
+                        ? `${unread} belum dibaca`
+                        : 'Semua sudah dibaca';
                 }
             }
 
@@ -213,7 +227,7 @@
                 applyState();
             };
 
-            document.addEventListener('click', function(event) {
+            document.addEventListener('click', function (event) {
                 const dropdown = document.getElementById('notifDropdown');
                 const button = event.target.closest('button[onclick="toggleNotifDropdown()"]');
                 if (dropdown && !dropdown.classList.contains('hidden') && !button && !dropdown.contains(event.target)) {
