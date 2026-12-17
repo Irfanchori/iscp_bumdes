@@ -1,13 +1,14 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="mb-6 flex justify-between items-start">
+    <div class="mb-6 flex justify-between items-start gap-4">
         <div>
             <h2 class="text-2xl font-bold text-primary">Detail Verifikasi Keuangan</h2>
             <p class="text-slate-500 text-sm mt-1">Menampilkan seluruh data pencatatan keuangan Unit Usaha {{ $verifikasi->periode->unitUsaha->nama_unit_usaha }} untuk dilakukan verifikasi.</p>
         </div>
-        <a href="/admin/verifikasi" class="text-sm font-semibold text-secondary hover:text-primary flex items-center transition duration-150">
-            <span class="mr-1">←</span> Kembali
+        <a href="/admin/verifikasi"
+           class="btn btn-outline !border-coral !text-coral hover:!bg-coral-container !py-1.5 !px-3 !text-xs shrink-0">
+            ← Kembali
         </a>
     </div>
 
