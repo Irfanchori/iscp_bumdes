@@ -1,13 +1,14 @@
 @extends('layouts.unit')
 
 @section('content')
-    <div class="mb-6 flex justify-between items-start">
+    <div class="mb-6 flex justify-between items-start gap-4">
         <div>
             <h2 class="text-2xl font-bold text-primary">Data Catatan Keuangan</h2>
             <p class="text-slate-500 text-sm mt-1">Periode: <span class="font-bold text-secondary">{{ $periode->bulan }} {{ $periode->tahun }}</span></p>
         </div>
-        <a href="/unit/pencatatan" class="text-sm font-semibold text-secondary hover:text-primary flex items-center transition duration-150">
-            <span class="mr-1">←</span> Kembali ke Daftar Periode
+        <a href="/unit/pencatatan"
+           class="btn btn-outline !border-coral !text-coral hover:!bg-coral-container !py-1.5 !px-3 !text-xs shrink-0">
+            ← Kembali ke Daftar Periode
         </a>
     </div>
 
@@ -135,7 +136,7 @@
             <span class="text-base text-secondary font-semibold">ℹ️</span>
             <p>Data catatan keuangan yang telah lengkap dapat dikirim untuk proses verifikasi admin. Pastikan rincian saldo akhir sesuai sebelum mengirimkan data.</p>
         </div>
-        <button type="button" onclick="kirimKeAdmin()" id="btnKirim" class="btn btn-outline !border-emerald !text-emerald-text hover:!bg-emerald-container shrink-0 !text-xs">
+        <button type="button" onclick="kirimKeAdmin()" id="btnKirim" class="btn btn-outline !border-emerald !text-emerald-text hover:!bg-emerald-container shrink-0 !text-xs whitespace-nowrap">
             <span>▶</span> Kirim
         </button>
     </div>

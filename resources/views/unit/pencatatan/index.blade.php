@@ -36,7 +36,7 @@
                         <th class="py-3 px-4 font-semibold">Periode</th>
                         <th class="py-3 px-4 font-semibold">Tanggal Dibuat</th>
                         <th class="py-3 px-4 font-semibold text-center">Status</th>
-                        <th class="py-3 px-4 font-semibold text-center w-28">Aksi</th>
+                        <th class="py-3 px-4 font-semibold text-center w-36">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -56,8 +56,8 @@
                         </td>
                         <td class="py-3 px-4 text-center">
                             <a href="/unit/pencatatan/{{ $periode->id_periode }}"
-                               class="btn btn-outline !py-1.5 !px-3 !text-xs">
-                                Lihat Data
+                               class="btn btn-outline !py-1.5 !px-3 !text-xs whitespace-nowrap">
+                                <span>👁️</span> Lihat Data
                             </a>
                         </td>
                     </tr>
