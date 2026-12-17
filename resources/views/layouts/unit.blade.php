@@ -10,10 +10,9 @@
 
     <!-- TOP HEADER GLOBAL (UNIT USAHA) -->
     <header class="w-full bg-white border-b border-outline-variant px-6 py-3 flex items-center justify-between shrink-0 z-40">
-        <!-- Kiri: Logo + Identitas Sistem -->
         <div class="flex items-center gap-3">
-            <img src="{{ asset('images/logo-bumdes.png') }}" 
-                 alt="Logo BUMDes Sambimulyo" 
+            <img src="{{ asset('images/logo-bumdes.png') }}"
+                 alt="Logo BUMDes Sambimulyo"
                  class="h-10 w-auto object-contain">
 
             <div class="h-7 w-px bg-outline-variant"></div>
@@ -25,7 +24,6 @@
             </div>
         </div>
 
-        <!-- Kanan: Lonceng Notifikasi + Divider + Profil -->
         <div class="flex items-center space-x-3">
             <!-- Lonceng Notifikasi -->
             <div class="relative">
@@ -44,24 +42,26 @@
                 <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-96 bg-white rounded-xl shadow-card-hover border border-outline-variant z-50 overflow-hidden">
                     <div class="px-4 py-3 bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
                         <span class="text-sm font-semibold text-primary">Notifikasi & Pengingat</span>
-                        <span class="text-xs text-outline">{{ isset($notifItems) ? count($notifItems) : 0 }} pesan terbaru</span>
+                        <span id="notifUnreadLabel" class="text-xs text-outline">{{ $notifCount ?? 0 }} belum dibaca</span>
                     </div>
                     <div class="max-h-72 overflow-y-auto divide-y divide-outline-variant">
                         @forelse($notifItems ?? [] as $notif)
-                            <a href="{{ $notif['url'] ?? '#' }}" 
-                               onclick="markNotifRead('{{ $notif['id'] ?? '' }}')"
+                            @php
+                                $st = $notif['status'] ?? '-';
+                                $badgeClass = $st === 'Ditolak' ? 'badge-danger' : ($st === 'Disetujui' ? 'badge-success' : 'badge-warning');
+                            @endphp
+                            <a href="{{ $notif['url'] ?? '#' }}"
                                data-notif-id="{{ $notif['id'] ?? '' }}"
+                               onclick="markNotifRead(this, '{{ $notif['id'] ?? '' }}')"
                                class="notif-item block px-4 py-3 hover:bg-secondary-container/60 transition duration-150">
                                 <div class="flex justify-between items-start gap-2">
-                                    <p class="text-sm font-semibold text-slate-800">{{ $notif['judul'] ?? 'Notifikasi' }}</p>
-                                    <span class="badge
-                                        {{ ($notif['status'] ?? '') == 'Ditolak' ? 'badge-danger' : '' }}
-                                        {{ ($notif['status'] ?? '') == 'Disetujui' ? 'badge-success' : '' }}
-                                        {{ in_array($notif['status'] ?? '', ['Pengingat', 'Menunggu']) ? 'badge-warning' : '' }}">
-                                        {{ $notif['status'] ?? '-' }}
-                                    </span>
+                                    <p class="text-sm font-semibold text-slate-800 flex items-center gap-1.5">
+                                        <span class="notif-unread-dot inline-block w-2 h-2 rounded-full bg-secondary"></span>
+                                        {{ $notif['judul'] ?? 'Notifikasi' }}
+                                    </p>
+                                    <span class="badge {{ $badgeClass }}">{{ $st }}</span>
                                 </div>
-                                <p class="text-xs text-slate-500 mt-1 line-clamp-2">{{ $notif['pesan'] ?? '' }}</p>
+                                <p class="text-xs text-slate-500 mt-1">{{ $notif['pesan'] ?? '' }}</p>
                             </a>
                         @empty
                             <div class="px-4 py-6 text-center text-sm text-outline">
@@ -72,11 +72,10 @@
                 </div>
             </div>
 
-            <!-- Divider Vertikal -->
             <div class="h-7 w-px bg-outline-variant"></div>
 
             <!-- Profil Unit Usaha -->
-            <a href="/unit/profil" 
+            <a href="/unit/profil"
                class="flex items-center space-x-3 px-2.5 py-1.5 rounded-lg hover:bg-surface-container transition duration-150 cursor-pointer {{ request()->is('unit/profil*') ? 'bg-secondary-container' : '' }}"
                title="Lihat & Perbarui Profil Unit Usaha">
                 <div class="text-right">
@@ -90,7 +89,7 @@
         </div>
     </header>
 
-    <!-- BODY WRAPPER: SIDEBAR + MAIN CONTENT -->
+    <!-- BODY WRAPPER -->
     <div class="flex flex-1 overflow-hidden">
 
         <!-- SIDEBAR UNIT USAHA -->
@@ -101,23 +100,23 @@
                 </div>
 
                 <nav class="px-3 pb-4 space-y-1">
-                    <a href="/unit/dashboard" 
+                    <a href="/unit/dashboard"
                        class="flex items-center space-x-3 px-4 py-2.5 rounded-lg transition duration-150 {{ request()->is('unit/dashboard') ? 'bg-secondary-container text-secondary font-semibold' : 'text-slate-600 hover:bg-surface-container hover:text-secondary' }}">
                         <span>🏠</span><span>Dashboard Unit Usaha</span>
                     </a>
-                    
+
                     <p class="text-[11px] font-semibold text-outline mt-5 mb-2 px-4 uppercase tracking-[0.4px]">Transaksi</p>
-                    <a href="/unit/pencatatan" 
+                    <a href="/unit/pencatatan"
                        class="flex items-center space-x-3 px-4 py-2.5 rounded-lg transition duration-150 {{ request()->is('unit/pencatatan*') ? 'bg-secondary-container text-secondary font-semibold' : 'text-slate-600 hover:bg-surface-container hover:text-secondary' }}">
                         <span>📝</span><span>Input Data Keuangan</span>
                     </a>
-                    <a href="/unit/riwayat" 
+                    <a href="/unit/riwayat"
                        class="flex items-center space-x-3 px-4 py-2.5 rounded-lg transition duration-150 {{ request()->is('unit/riwayat*') ? 'bg-secondary-container text-secondary font-semibold' : 'text-slate-600 hover:bg-surface-container hover:text-secondary' }}">
                         <span>🕘</span><span>Riwayat Data Keuangan</span>
                     </a>
 
                     <p class="text-[11px] font-semibold text-outline mt-5 mb-2 px-4 uppercase tracking-[0.4px]">Laporan</p>
-                    <a href="/unit/laporan" 
+                    <a href="/unit/laporan"
                        class="flex items-center space-x-3 px-4 py-2.5 rounded-lg transition duration-150 {{ request()->is('unit/laporan*') ? 'bg-secondary-container text-secondary font-semibold' : 'text-slate-600 hover:bg-surface-container hover:text-secondary' }}">
                         <span>📄</span><span>Laporan Saya</span>
                     </a>
@@ -142,28 +141,78 @@
         </div>
     </div>
 
-    <!-- Script Dropdown & Penanda Notifikasi -->
+    <!-- Script Dropdown + Notifikasi Read State -->
     <script>
         function toggleNotifDropdown() {
             const dropdown = document.getElementById('notifDropdown');
             dropdown.classList.toggle('hidden');
         }
 
-        function markNotifRead(notifId) {
-            let readIds = JSON.parse(localStorage.getItem('read_notif_ids') || '[]');
-            if (!readIds.includes(notifId)) {
-                readIds.push(notifId);
-                localStorage.setItem('read_notif_ids', JSON.stringify(readIds));
-            }
-        }
+        (function () {
+            const STORAGE_KEY = 'read_notif_ids';
+            const items = Array.from(document.querySelectorAll('.notif-item'));
+            const badge = document.getElementById('notifBadge');
+            const unreadLabel = document.getElementById('notifUnreadLabel');
 
-        document.addEventListener('click', function(event) {
-            const dropdown = document.getElementById('notifDropdown');
-            const button = event.target.closest('button[onclick="toggleNotifDropdown()"]');
-            if (dropdown && !dropdown.classList.contains('hidden') && !button && !dropdown.contains(event.target)) {
-                dropdown.classList.add('hidden');
+            function getReadIds() {
+                try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+                catch (e) { return []; }
             }
-        });
+            function saveReadIds(ids) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+            }
+            function isRead(id) {
+                return getReadIds().includes(id);
+            }
+            function applyState() {
+                let unread = 0;
+                items.forEach(item => {
+                    const id = item.dataset.notifId;
+                    if (!id) return;
+                    const read = isRead(id);
+                    const dot = item.querySelector('.notif-unread-dot');
+                    if (read) {
+                        item.classList.add('opacity-60', 'bg-surface-container-low');
+                        if (dot) dot.classList.add('hidden');
+                    } else {
+                        unread++;
+                        item.classList.remove('opacity-60', 'bg-surface-container-low');
+                        if (dot) dot.classList.remove('hidden');
+                    }
+                });
+                if (badge) {
+                    if (unread > 0) {
+                        badge.textContent = unread;
+                        badge.classList.remove('hidden');
+                    } else {
+                        badge.classList.add('hidden');
+                    }
+                }
+                if (unreadLabel) {
+                    unreadLabel.textContent = unread > 0 ? `${unread} belum dibaca` : 'Semua sudah dibaca';
+                }
+            }
+
+            window.markNotifRead = function (el, id) {
+                if (!id) return;
+                const ids = getReadIds();
+                if (!ids.includes(id)) {
+                    ids.push(id);
+                    saveReadIds(ids);
+                }
+                applyState();
+            };
+
+            document.addEventListener('click', function(event) {
+                const dropdown = document.getElementById('notifDropdown');
+                const button = event.target.closest('button[onclick="toggleNotifDropdown()"]');
+                if (dropdown && !dropdown.classList.contains('hidden') && !button && !dropdown.contains(event.target)) {
+                    dropdown.classList.add('hidden');
+                }
+            });
+
+            applyState();
+        })();
     </script>
 
 </body>
