@@ -64,8 +64,9 @@
                 Verifikasi Akun
             </button>
 
-            <div class="text-center pt-2">
-                <a href="{{ route('login') }}" class="text-sm font-semibold text-secondary hover:text-primary transition">
+            <div class="pt-2">
+                <a href="{{ route('login') }}"
+                   class="btn btn-outline !border-coral !text-coral hover:!bg-coral-container w-full">
                     ← Kembali ke Halaman Login
                 </a>
             </div>
