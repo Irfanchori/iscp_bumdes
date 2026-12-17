@@ -47,8 +47,9 @@
                             <span class="badge badge-warning"><span>●</span> Menunggu</span>
                         </td>
                         <td class="py-3 px-4 text-center">
-                            <a href="/admin/verifikasi/{{ $v->id_verifikasi }}/show" class="text-secondary hover:text-primary hover:underline font-semibold text-sm transition">
-                                Lihat Semua Data
+                            <a href="/admin/verifikasi/{{ $v->id_verifikasi }}/show"
+                               class="btn btn-outline !py-1.5 !px-3 !text-xs">
+                                <span>👁️</span> Lihat Semua Data
                             </a>
                         </td>
                     </tr>
