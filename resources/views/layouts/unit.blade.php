@@ -6,44 +6,44 @@
     <title>Unit Usaha - BUMDes Sambimulyo</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gray-50 flex h-screen overflow-hidden">
+<body class="bg-background flex h-screen overflow-hidden">
 
     <!-- SIDEBAR UNIT USAHA -->
-    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col justify-between h-full">
+    <aside class="w-64 bg-white border-r border-outline-variant flex flex-col justify-between h-full">
         <div>
-            <div class="p-6 border-b border-gray-100">
-                <h1 class="text-xl font-bold text-green-700">BUMDes Sambimulyo</h1>
-                <p class="text-xs text-gray-500 mt-1">Sistem Pencatatan Keuangan</p>
+            <div class="p-6 border-b border-outline-variant">
+                <h1 class="text-xl font-bold text-primary leading-tight">BUMDes Sambimulyo</h1>
+                <p class="text-xs text-slate-500 mt-1">Sistem Pencatatan Keuangan</p>
             </div>
 
             <nav class="p-4 space-y-1">
                 <a href="/unit/dashboard" 
-                   class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/dashboard') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
+                   class="flex items-center space-x-3 px-4 py-2.5 rounded-lg transition duration-150 {{ request()->is('unit/dashboard') ? 'bg-secondary-container text-secondary font-semibold' : 'text-slate-600 hover:bg-surface-container hover:text-secondary' }}">
                     <span>🏠</span><span>Dashboard Unit Usaha</span>
                 </a>
                 
-                <p class="text-xs font-semibold text-gray-400 mt-6 mb-2 px-4 uppercase">Transaksi</p>
+                <p class="text-[11px] font-semibold text-outline mt-6 mb-2 px-4 uppercase tracking-[0.4px]">Transaksi</p>
                 <a href="/unit/pencatatan" 
-                   class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/pencatatan*') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
+                   class="flex items-center space-x-3 px-4 py-2.5 rounded-lg transition duration-150 {{ request()->is('unit/pencatatan*') ? 'bg-secondary-container text-secondary font-semibold' : 'text-slate-600 hover:bg-surface-container hover:text-secondary' }}">
                     <span>📝</span><span>Input Data Keuangan</span>
                 </a>
                 <a href="/unit/riwayat" 
-                   class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/riwayat*') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
+                   class="flex items-center space-x-3 px-4 py-2.5 rounded-lg transition duration-150 {{ request()->is('unit/riwayat*') ? 'bg-secondary-container text-secondary font-semibold' : 'text-slate-600 hover:bg-surface-container hover:text-secondary' }}">
                     <span>🕘</span><span>Riwayat Data Keuangan</span>
                 </a>
 
-                <p class="text-xs font-semibold text-gray-400 mt-6 mb-2 px-4 uppercase">Laporan</p>
+                <p class="text-[11px] font-semibold text-outline mt-6 mb-2 px-4 uppercase tracking-[0.4px]">Laporan</p>
                 <a href="/unit/laporan" 
-                   class="flex items-center space-x-3 px-4 py-2.5 rounded-md transition duration-150 {{ request()->is('unit/laporan*') ? 'bg-green-100 text-green-700 font-semibold' : 'text-gray-600 hover:bg-green-50 hover:text-green-700' }}">
+                   class="flex items-center space-x-3 px-4 py-2.5 rounded-lg transition duration-150 {{ request()->is('unit/laporan*') ? 'bg-secondary-container text-secondary font-semibold' : 'text-slate-600 hover:bg-surface-container hover:text-secondary' }}">
                     <span>📄</span><span>Laporan Saya</span>
                 </a>
             </nav>
         </div>
 
-        <div class="p-4 border-t border-gray-100">
+        <div class="p-4 border-t border-outline-variant">
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="flex items-center space-x-3 text-red-600 hover:bg-red-50 hover:text-red-700 px-4 py-2.5 rounded-md w-full text-left transition duration-150 cursor-pointer font-medium">
+                <button type="submit" class="flex items-center space-x-3 text-coral hover:bg-coral-container hover:text-coral-text px-4 py-2.5 rounded-lg w-full text-left transition duration-150 cursor-pointer font-semibold">
                     <span>🚪</span><span>Keluar</span>
                 </button>
             </form>
@@ -53,49 +53,48 @@
     <!-- MAIN CONTENT AREA -->
     <div class="flex-1 flex flex-col h-full overflow-hidden">
         
-        <!-- HEADER UNIT USAHA -->
-        <header class="bg-white border-b border-gray-200 px-8 py-4 flex justify-end items-center">
-            <div class="flex items-center space-x-5">
+        <!-- HEADER GLOBAL UNIT USAHA -->
+        <header class="bg-white border-b border-outline-variant px-8 py-3.5 flex justify-end items-center">
+            <div class="flex items-center space-x-3">
                 
-                <!-- NOTIFIKASI LONCENG INTERAKTIF (3 ALUR) -->
+                <!-- Lonceng Notifikasi -->
                 <div class="relative">
-                    <button type="button" onclick="toggleNotifDropdown()" class="relative p-2 text-gray-500 hover:text-green-700 hover:bg-green-50 rounded-full transition focus:outline-none cursor-pointer">
+                    <button type="button" onclick="toggleNotifDropdown()" class="relative p-2 text-outline hover:text-primary hover:bg-surface-container rounded-full transition duration-150 focus:outline-none cursor-pointer">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                         </svg>
                         @if(isset($notifCount) && $notifCount > 0)
-                            <span id="notifBadge" class="absolute top-1 right-1 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white bg-red-600 rounded-full">
+                            <span id="notifBadge" class="absolute top-1 right-1 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none text-white bg-coral rounded-full">
                                 {{ $notifCount }}
                             </span>
                         @endif
                     </button>
 
                     <!-- Dropdown Notifikasi Unit Usaha -->
-                    <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-96 bg-white rounded-lg shadow-lg border border-gray-200 z-50 overflow-hidden">
-                        <div class="px-4 py-3 bg-gray-50 border-b border-gray-100 flex justify-between items-center">
-                            <span class="text-sm font-bold text-gray-800">Notifikasi & Pengingat</span>
-                            <span class="text-xs text-gray-500">{{ isset($notifItems) ? count($notifItems) : 0 }} pesan terbaru</span>
+                    <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-96 bg-white rounded-xl shadow-card-hover border border-outline-variant z-50 overflow-hidden">
+                        <div class="px-4 py-3 bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
+                            <span class="text-sm font-semibold text-primary">Notifikasi & Pengingat</span>
+                            <span class="text-xs text-outline">{{ isset($notifItems) ? count($notifItems) : 0 }} pesan terbaru</span>
                         </div>
-                        <div class="max-h-72 overflow-y-auto divide-y divide-gray-100">
+                        <div class="max-h-72 overflow-y-auto divide-y divide-outline-variant">
                             @forelse($notifItems ?? [] as $notif)
                                 <a href="{{ $notif['url'] ?? '#' }}" 
                                    onclick="markNotifRead('{{ $notif['id'] ?? '' }}')"
                                    data-notif-id="{{ $notif['id'] ?? '' }}"
-                                   class="notif-item block px-4 py-3 hover:bg-green-50 transition">
+                                   class="notif-item block px-4 py-3 hover:bg-secondary-container/60 transition duration-150">
                                     <div class="flex justify-between items-start gap-2">
-                                        <p class="text-sm font-semibold text-gray-800">{{ $notif['judul'] ?? 'Notifikasi' }}</p>
-                                        <span class="text-xs px-2 py-0.5 rounded font-medium shrink-0
-                                            {{ ($notif['status'] ?? '') == 'Ditolak' ? 'bg-red-100 text-red-700' : '' }}
-                                            {{ ($notif['status'] ?? '') == 'Disetujui' ? 'bg-green-100 text-green-700' : '' }}
-                                            {{ ($notif['status'] ?? '') == 'Pengingat' ? 'bg-yellow-100 text-yellow-700' : '' }}
-                                            {{ ($notif['status'] ?? '') == 'Menunggu' ? 'bg-yellow-100 text-yellow-700' : '' }}">
+                                        <p class="text-sm font-semibold text-slate-800">{{ $notif['judul'] ?? 'Notifikasi' }}</p>
+                                        <span class="badge
+                                            {{ ($notif['status'] ?? '') == 'Ditolak' ? 'badge-danger' : '' }}
+                                            {{ ($notif['status'] ?? '') == 'Disetujui' ? 'badge-success' : '' }}
+                                            {{ in_array($notif['status'] ?? '', ['Pengingat', 'Menunggu']) ? 'badge-warning' : '' }}">
                                             {{ $notif['status'] ?? '-' }}
                                         </span>
                                     </div>
-                                    <p class="text-xs text-gray-500 mt-1 line-clamp-2">{{ $notif['pesan'] ?? '' }}</p>
+                                    <p class="text-xs text-slate-500 mt-1 line-clamp-2">{{ $notif['pesan'] ?? '' }}</p>
                                 </a>
                             @empty
-                                <div class="px-4 py-6 text-center text-sm text-gray-500">
+                                <div class="px-4 py-6 text-center text-sm text-outline">
                                     Belum ada notifikasi atau pengingat.
                                 </div>
                             @endforelse
@@ -103,15 +102,18 @@
                     </div>
                 </div>
 
-                <!-- PROFIL UNIT USAHA (Tautan ke Profil Unit Usaha) -->
+                <!-- Garis Pemisah Vertikal -->
+                <div class="h-7 w-px bg-outline-variant"></div>
+
+                <!-- Profil Unit Usaha (Tautan ke Profil Unit Usaha) -->
                 <a href="/unit/profil" 
-                   class="flex items-center space-x-3 px-2 py-1 rounded-lg hover:bg-green-50 transition cursor-pointer {{ request()->is('unit/profil*') ? 'bg-green-50' : '' }}"
+                   class="flex items-center space-x-3 px-2.5 py-1.5 rounded-lg hover:bg-surface-container transition duration-150 cursor-pointer {{ request()->is('unit/profil*') ? 'bg-secondary-container' : '' }}"
                    title="Lihat & Perbarui Profil Unit Usaha">
                     <div class="text-right">
-                        <p class="text-sm font-semibold text-gray-700">{{ Auth::guard('unit')->user()->nama_unit_usaha }}</p>
-                        <p class="text-xs text-gray-500">Pengelola</p>
+                        <p class="text-sm font-semibold text-slate-800 leading-tight">{{ Auth::guard('unit')->user()->nama_unit_usaha }}</p>
+                        <p class="text-[11px] text-outline font-medium">Pengelola</p>
                     </div>
-                    <div class="w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center font-bold">
+                    <div class="w-9 h-9 bg-primary text-white rounded-full flex items-center justify-center font-semibold text-sm">
                         {{ substr(Auth::guard('unit')->user()->nama_unit_usaha, 0, 1) }}
                     </div>
                 </a>
