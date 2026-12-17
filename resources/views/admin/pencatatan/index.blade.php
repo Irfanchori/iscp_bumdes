@@ -46,13 +46,8 @@
             </table>
         </div>
 
-        <div class="mt-4 flex justify-between items-center text-xs text-slate-500">
-            <span>Menampilkan 1 hingga {{ $units->count() }} dari {{ $units->count() }} data</span>
-            <div class="flex items-center space-x-1">
-                <span class="px-2 py-1 border border-outline-variant rounded text-outline">&lt;</span>
-                <span class="px-2.5 py-1 bg-secondary-container text-secondary rounded font-semibold">1</span>
-                <span class="px-2 py-1 border border-outline-variant rounded text-outline">&gt;</span>
-            </div>
+        <div class="mt-4 text-xs text-slate-500">
+            Menampilkan {{ $units->count() }} dari {{ $units->count() }} data
         </div>
     </div>
 

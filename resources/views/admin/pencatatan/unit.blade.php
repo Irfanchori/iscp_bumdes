@@ -25,7 +25,7 @@
 
     <div class="card p-6">
         <div class="mb-4 w-full sm:w-72 relative">
-            <input type="text" id="searchPeriode" onkeyup="filterTable('searchPeriode', 'tablePeriode')"
+            <input type="text" id="searchPeriode"
                    placeholder="Cari periode..."
                    class="input pl-9 text-sm">
             <span class="absolute left-3 top-2.5 text-outline text-sm">🔍</span>
@@ -72,23 +72,92 @@
         </div>
 
         <div class="mt-4 flex justify-between items-center text-xs text-slate-500">
-            <span>Menampilkan 1 hingga {{ $periodes->count() }} dari {{ $periodes->count() }} data</span>
-            <div class="flex items-center space-x-1">
-                <span class="px-2 py-1 border border-outline-variant rounded text-outline">&lt;</span>
-                <span class="px-2.5 py-1 bg-secondary-container text-secondary rounded font-semibold">1</span>
-                <span class="px-2 py-1 border border-outline-variant rounded text-outline">&gt;</span>
-            </div>
+            <span id="infoPeriode"></span>
+            <div id="paginationPeriode" class="flex items-center space-x-1"></div>
         </div>
     </div>
 
     <script>
-        function filterTable(inputId, tableId) {
-            const filter = document.getElementById(inputId).value.toLowerCase();
-            const rows = document.querySelectorAll(`#${tableId} tbody tr`);
-            rows.forEach(row => {
-                const text = row.textContent.toLowerCase();
-                row.style.display = text.includes(filter) ? '' : 'none';
-            });
-        }
+        (function () {
+            const tableId = 'tablePeriode';
+            const searchInputId = 'searchPeriode';
+            const infoId = 'infoPeriode';
+            const controlsId = 'paginationPeriode';
+            const pageSize = 12;
+
+            const table = document.getElementById(tableId);
+            if (!table) return;
+            const tbody = table.querySelector('tbody');
+            const searchInput = document.getElementById(searchInputId);
+            const infoEl = document.getElementById(infoId);
+            const controlsEl = document.getElementById(controlsId);
+            let currentPage = 1;
+
+            function getDataRows() {
+                return Array.from(tbody.querySelectorAll('tr')).filter(tr => !tr.querySelector('td[colspan]'));
+            }
+
+            function update() {
+                const rows = getDataRows();
+                const emptyRows = Array.from(tbody.querySelectorAll('tr')).filter(tr => tr.querySelector('td[colspan]'));
+                const keyword = (searchInput?.value || '').toLowerCase().trim();
+
+                const matchedRows = rows.filter(row => row.textContent.toLowerCase().includes(keyword));
+                const total = matchedRows.length;
+                const totalPages = Math.max(1, Math.ceil(total / pageSize));
+                if (currentPage > totalPages) currentPage = totalPages;
+
+                rows.forEach(r => r.style.display = 'none');
+                emptyRows.forEach(r => r.style.display = total === 0 ? '' : 'none');
+
+                const start = (currentPage - 1) * pageSize;
+                const end = Math.min(start + pageSize, total);
+                matchedRows.slice(start, end).forEach(r => r.style.display = '');
+
+                if (infoEl) {
+                    infoEl.textContent = total === 0
+                        ? 'Menampilkan 0 data'
+                        : `Menampilkan ${start + 1} hingga ${end} dari ${total} data`;
+                }
+
+                if (controlsEl) {
+                    controlsEl.innerHTML = '';
+                    const base = 'px-2.5 py-1 rounded-md border text-xs font-semibold transition duration-150';
+
+                    const prevBtn = document.createElement('button');
+                    prevBtn.type = 'button';
+                    prevBtn.innerHTML = '&lt;';
+                    prevBtn.className = `${base} ${currentPage === 1 ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed' : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
+                    if (currentPage > 1) prevBtn.onclick = () => { currentPage--; update(); };
+                    controlsEl.appendChild(prevBtn);
+
+                    for (let p = 1; p <= totalPages; p++) {
+                        const pageBtn = document.createElement('button');
+                        pageBtn.type = 'button';
+                        pageBtn.textContent = p;
+                        if (p === currentPage) {
+                            pageBtn.className = 'px-2.5 py-1 rounded-md bg-secondary-container text-secondary text-xs font-bold border border-transparent';
+                        } else {
+                            pageBtn.className = `${base} border-outline-variant text-slate-600 hover:bg-surface-container cursor-pointer`;
+                            pageBtn.onclick = () => { currentPage = p; update(); };
+                        }
+                        controlsEl.appendChild(pageBtn);
+                    }
+
+                    const nextBtn = document.createElement('button');
+                    nextBtn.type = 'button';
+                    nextBtn.innerHTML = '&gt;';
+                    nextBtn.className = `${base} ${currentPage === totalPages ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed' : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
+                    if (currentPage < totalPages) nextBtn.onclick = () => { currentPage++; update(); };
+                    controlsEl.appendChild(nextBtn);
+                }
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', () => { currentPage = 1; update(); });
+            }
+
+            update();
+        })();
     </script>
 @endsection
