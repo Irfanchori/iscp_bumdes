@@ -18,6 +18,19 @@
         </div>
     @endif
 
+    @if($errors->any())
+        <div class="bg-coral-container border border-coral/30 text-coral-text px-4 py-3 rounded-lg mb-4 text-sm">
+            {{ $errors->first() }}
+        </div>
+    @endif
+
+    @if($isLocked)
+        <div class="bg-secondary-container border border-secondary/30 text-secondary px-4 py-3 rounded-lg mb-4 text-sm flex items-start gap-2">
+            <span class="font-bold">🔒</span>
+            <span>Periode ini sudah <strong>disetujui</strong> oleh Admin. Transaksi dikunci dan tidak dapat ditambah, diubah, atau dihapus.</span>
+        </div>
+    @endif
+
     <!-- Info Metadata -->
     <div class="card p-4 mb-6 flex flex-wrap justify-between items-center gap-4">
         <div>
@@ -29,9 +42,11 @@
             <p class="text-base font-bold text-primary">📅 {{ $periode->bulan }} {{ $periode->tahun }}</p>
         </div>
         <div>
-            <a href="/unit/pencatatan/{{ $periode->id_periode }}/create-transaksi" class="btn btn-primary">
-                + Tambah Transaksi
-            </a>
+            @if(!$isLocked)
+                <a href="/unit/pencatatan/{{ $periode->id_periode }}/create-transaksi" class="btn btn-primary">
+                    + Tambah Transaksi
+                </a>
+            @endif
         </div>
     </div>
 
@@ -71,6 +86,7 @@
                     @forelse($transaksis as $trx)
                     @php
                         $isBaru = (session('last_transaksi_id') == $trx->id_keuangan);
+                        $isDraft = is_null($trx->submitted_at);
                     @endphp
                     <tr class="border-b border-outline-variant text-sm transition duration-150 {{ $isBaru ? 'bg-secondary-container/40' : 'hover:bg-surface-container-low' }}">
                         <td class="py-3 px-4 text-slate-800 num-tabular">{{ \Carbon\Carbon::parse($trx->tanggal)->format('d-m-Y') }}</td>
@@ -79,6 +95,9 @@
                             {{ $trx->uraian }}
                             @if($isBaru)
                                 <span class="ml-1.5 bg-secondary text-white text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">BARU</span>
+                            @endif
+                            @if($isDraft)
+                                <span class="ml-1.5 bg-outline text-white text-[10px] font-bold px-1.5 py-0.5 rounded uppercase" title="Belum dikirim ke Admin">DRAFT</span>
                             @endif
                         </td>
                         <td class="py-3 px-4 text-right text-emerald-text font-medium num-tabular">
@@ -91,8 +110,12 @@
                             Rp {{ number_format($trx->saldo, 0, ',', '.') }}
                         </td>
                         <td class="py-3 px-4 text-center space-x-2">
-                            <a href="/unit/pencatatan/{{ $periode->id_periode }}/edit-transaksi/{{ $trx->id_keuangan }}" class="text-secondary hover:text-primary transition cursor-pointer" title="Edit">✏️</a>
-                            <button type="button" onclick="openDeleteModal('/unit/pencatatan/{{ $periode->id_periode }}/destroy-transaksi/{{ $trx->id_keuangan }}')" class="text-coral hover:text-coral-hover transition cursor-pointer" title="Hapus">🗑️</button>
+                            @if(!$isLocked)
+                                <a href="/unit/pencatatan/{{ $periode->id_periode }}/edit-transaksi/{{ $trx->id_keuangan }}" class="text-secondary hover:text-primary transition cursor-pointer" title="Edit">✏️</a>
+                                <button type="button" onclick="openDeleteModal('/unit/pencatatan/{{ $periode->id_periode }}/destroy-transaksi/{{ $trx->id_keuangan }}')" class="text-coral hover:text-coral-hover transition cursor-pointer" title="Hapus">🗑️</button>
+                            @else
+                                <span class="text-outline text-xs">—</span>
+                            @endif
                         </td>
                     </tr>
                     @empty
@@ -104,7 +127,6 @@
             </table>
         </div>
 
-        <!-- Panel Pembaruan Saldo Terakhir -->
         @if($lastTransaksi)
             <div class="mt-4 pt-4 border-t border-outline-variant">
                 <p class="text-xs text-outline font-semibold mb-2 uppercase tracking-[0.4px]">Pembaruan Saldo Terakhir</p>
@@ -130,16 +152,17 @@
         @endif
     </div>
 
-    <!-- Panel Bawah Kirim ke Admin -->
-    <div class="card p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <div class="flex items-start gap-2.5 text-xs text-slate-600">
-            <span class="text-base text-secondary font-semibold">ℹ️</span>
-            <p>Data catatan keuangan yang telah lengkap dapat dikirim untuk proses verifikasi admin. Pastikan rincian saldo akhir sesuai sebelum mengirimkan data.</p>
+    @if(!$isLocked)
+        <div class="card p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-start gap-2.5 text-xs text-slate-600">
+                <span class="text-base text-secondary font-semibold">ℹ️</span>
+                <p>Data catatan keuangan yang telah lengkap dapat dikirim untuk proses verifikasi admin. Pastikan rincian saldo akhir sesuai sebelum mengirimkan data. Transaksi berlabel <strong>DRAFT</strong> belum akan tampil ke Admin sampai Anda menekan <strong>Kirim</strong>.</p>
+            </div>
+            <button type="button" onclick="kirimKeAdmin()" id="btnKirim" class="btn btn-outline !border-emerald !text-emerald-text hover:!bg-emerald-container shrink-0 !text-xs whitespace-nowrap">
+                <span>▶</span> Kirim
+            </button>
         </div>
-        <button type="button" onclick="kirimKeAdmin()" id="btnKirim" class="btn btn-outline !border-emerald !text-emerald-text hover:!bg-emerald-container shrink-0 !text-xs whitespace-nowrap">
-            <span>▶</span> Kirim
-        </button>
-    </div>
+    @endif
 
     <!-- MODAL KONFIRMASI HAPUS -->
     <div id="deleteModal" class="hidden fixed inset-0 bg-gray-900/30 backdrop-blur-md flex items-center justify-center z-50 transition-opacity duration-200">
@@ -206,6 +229,11 @@
                     data.status === 'success' ? 'Notifikasi Verifikasi Telah Terkirim' : (data.status === 'info' ? 'Informasi' : 'Perhatian');
                 document.getElementById('kirimModalMessage').textContent = data.message || 'Terjadi kesalahan.';
                 document.getElementById('kirimModal').classList.remove('hidden');
+
+                // Muat ulang halaman setelah sukses agar badge DRAFT berubah & status Menunggu tampil
+                if (data.status === 'success') {
+                    setTimeout(() => location.reload(), 900);
+                }
             } catch (error) {
                 document.getElementById('kirimModalTitle').textContent = 'Perhatian';
                 document.getElementById('kirimModalMessage').textContent = 'Gagal mengirim data. Pastikan sudah terdapat transaksi pada periode ini.';

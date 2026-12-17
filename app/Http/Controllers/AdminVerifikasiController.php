@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Auth;
 
 class AdminVerifikasiController extends Controller
 {
-    // 1. Daftar pengajuan yang menunggu verifikasi
     public function index()
     {
         $verifikasis = Verifikasi::with(['periode.unitUsaha'])
@@ -20,7 +19,6 @@ class AdminVerifikasiController extends Controller
         return view('admin.verifikasi.index', compact('verifikasis'));
     }
 
-    // 2. Halaman Riwayat Verifikasi Keuangan (Disetujui & Ditolak)
     public function riwayat()
     {
         $riwayats = Verifikasi::with(['periode.unitUsaha', 'admin'])
@@ -32,12 +30,13 @@ class AdminVerifikasiController extends Controller
         return view('admin.verifikasi.riwayat', compact('riwayats'));
     }
 
-    // 3. Detail transaksi yang akan diverifikasi (SINKRON DENGAN id_keuangan ASC)
     public function show($id_verifikasi)
     {
         $verifikasi = Verifikasi::with(['periode.unitUsaha'])->findOrFail($id_verifikasi);
         
+        // Admin hanya melihat transaksi yang sudah terkirim (snapshot terakhir)
         $transaksis = Keuangan::where('id_periode', $verifikasi->id_periode)
+                        ->whereNotNull('submitted_at')
                         ->orderBy('id_keuangan', 'asc')
                         ->get();
 
@@ -47,7 +46,6 @@ class AdminVerifikasiController extends Controller
         return view('admin.verifikasi.show', compact('verifikasi', 'transaksis', 'totalPemasukan', 'totalPengeluaran'));
     }
 
-    // 4. Proses verifikasi (Setujui / Tolak)
     public function process(Request $request, $id_verifikasi)
     {
         $request->validate([

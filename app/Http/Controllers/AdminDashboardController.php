@@ -6,16 +6,15 @@ use App\Models\UnitUsaha;
 use App\Models\Keuangan;
 use App\Models\Verifikasi;
 use App\Models\Periode;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class AdminDashboardController extends Controller
 {
     public function index()
     {
-        // === Data kartu ringkasan & tabel (tetap) ===
+        // Metrik kartu: hanya transaksi yang sudah terkirim
         $totalUnit = UnitUsaha::count();
-        $totalKeuangan = Keuangan::count();
+        $totalKeuangan = Keuangan::whereNotNull('submitted_at')->count();
         $verifikasiMenunggu = Verifikasi::where('status_verifikasi', 'Menunggu')->count();
 
         $aktivitas = Verifikasi::with(['periode.unitUsaha', 'admin'])
@@ -23,7 +22,7 @@ class AdminDashboardController extends Controller
                         ->take(5)
                         ->get();
 
-        // === 1. Tren Keuangan Bulanan (Agregasi DB) ===
+        // Tren keuangan bulanan (hanya submitted)
         $bulanUrut = [
             'Januari'=>1,'Februari'=>2,'Maret'=>3,'April'=>4,'Mei'=>5,'Juni'=>6,
             'Juli'=>7,'Agustus'=>8,'September'=>9,'Oktober'=>10,'November'=>11,'Desember'=>12
@@ -36,6 +35,7 @@ class AdminDashboardController extends Controller
         $trenRaw = DB::table('keuangan')
             ->join('periode', 'keuangan.id_periode', '=', 'periode.id_periode')
             ->leftJoin('verifikasi', 'periode.id_periode', '=', 'verifikasi.id_periode')
+            ->whereNotNull('keuangan.submitted_at')
             ->selectRaw("periode.tahun, periode.bulan,
                 SUM(keuangan.pemasukan) as total_pendapatan,
                 SUM(CASE WHEN verifikasi.status_verifikasi = 'Disetujui' THEN keuangan.pemasukan ELSE 0 END) as pencatatan_terverifikasi")
@@ -52,10 +52,11 @@ class AdminDashboardController extends Controller
         $trenPendapatan = $trenWindow->map(fn($i) => (float)$i->total_pendapatan)->toArray();
         $trenTerverifikasi = $trenWindow->map(fn($i) => (float)$i->pencatatan_terverifikasi)->toArray();
 
-        // === 2. Proporsi Unit Usaha (Kontribusi Pendapatan) ===
+        // Proporsi Unit Usaha (hanya submitted)
         $proporsiRaw = DB::table('keuangan')
             ->join('periode', 'keuangan.id_periode', '=', 'periode.id_periode')
             ->join('unit_usaha', 'periode.id_unit_usaha', '=', 'unit_usaha.id_unit_usaha')
+            ->whereNotNull('keuangan.submitted_at')
             ->selectRaw('unit_usaha.nama_unit_usaha, SUM(keuangan.pemasukan) as total_pendapatan')
             ->groupBy('unit_usaha.id_unit_usaha', 'unit_usaha.nama_unit_usaha')
             ->orderByDesc('total_pendapatan')
@@ -82,7 +83,6 @@ class AdminDashboardController extends Controller
             $proporsiPersen[] = $grandTotalPendapatan > 0 ? round(($restTotal / $grandTotalPendapatan) * 100) : 0;
         }
 
-        // Persentase verifikasi (periode Disetujui / total periode)
         $totalPeriode = Periode::count();
         $periodeDisetujui = Verifikasi::where('status_verifikasi', 'Disetujui')->count();
         $persenTerverifikasi = $totalPeriode > 0 ? round(($periodeDisetujui / $totalPeriode) * 100) : 0;

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Models\Periode;
@@ -44,22 +43,20 @@ class UnitDashboardController extends Controller
 
         if (!$periodeBulanIni) {
             $statusLaporan = 'Belum Ada Data';
-            $statusBadge = 'bg-gray-100 text-gray-600';
+        } elseif (!$periodeBulanIni->verifikasi) {
+            $statusLaporan = 'Belum Dikirim';
         } else {
-            $statusVerif = $periodeBulanIni->verifikasi->status_verifikasi ?? 'Menunggu';
+            $statusVerif = $periodeBulanIni->verifikasi->status_verifikasi;
             if ($statusVerif === 'Disetujui') {
                 $statusLaporan = 'Disetujui';
-                $statusBadge = 'bg-green-100 text-green-700';
             } elseif ($statusVerif === 'Ditolak') {
                 $statusLaporan = 'Ditolak';
-                $statusBadge = 'bg-red-100 text-red-700';
             } else {
                 $statusLaporan = 'Menunggu Verifikasi';
-                $statusBadge = 'bg-yellow-100 text-yellow-700';
             }
         }
 
-        // 2. Total transaksi unit
+        // 2. Total transaksi unit (semua, termasuk draft — data milik unit sendiri)
         $totalTransaksi = Keuangan::whereHas('periode', function ($q) use ($unitId) {
             $q->where('id_unit_usaha', $unitId);
         })->count();
@@ -80,7 +77,7 @@ class UnitDashboardController extends Controller
                             ->take(3)
                             ->get();
 
-        // === 5. Grafik Tren Pendapatan vs Pengeluaran per Periode (Unit Ini) ===
+        // 5. Tren per periode (draft + submitted — data milik unit sendiri)
         $trenRaw = DB::table('keuangan')
             ->join('periode', 'keuangan.id_periode', '=', 'periode.id_periode')
             ->where('periode.id_unit_usaha', $unitId)
@@ -98,7 +95,7 @@ class UnitDashboardController extends Controller
         $unitTrenPemasukan = $trenWindow->map(fn($i) => (float)$i->total_pemasukan)->toArray();
         $unitTrenPengeluaran = $trenWindow->map(fn($i) => (float)$i->total_pengeluaran)->toArray();
 
-        // === 6. Distribusi Status Verifikasi Periode Unit ===
+        // 6. Distribusi Status Verifikasi
         $statusCounts = Verifikasi::whereHas('periode', function ($q) use ($unitId) {
                             $q->where('id_unit_usaha', $unitId);
                         })
@@ -111,7 +108,7 @@ class UnitDashboardController extends Controller
         $statusDitolak = (int)($statusCounts['Ditolak'] ?? 0);
 
         return view('unit.dashboard', compact(
-            'unit', 'bulanIni', 'tahunIni', 'statusLaporan', 'statusBadge',
+            'unit', 'bulanIni', 'tahunIni', 'statusLaporan',
             'totalTransaksi', 'totalPendapatan', 'totalPengeluaran', 'transaksiTerbaru',
             'unitTrenLabels', 'unitTrenPemasukan', 'unitTrenPengeluaran',
             'statusDisetujui', 'statusMenunggu', 'statusDitolak'

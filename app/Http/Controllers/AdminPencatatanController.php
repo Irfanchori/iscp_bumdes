@@ -5,24 +5,25 @@ namespace App\Http\Controllers;
 use App\Models\UnitUsaha;
 use App\Models\Periode;
 use App\Models\Keuangan;
-use Illuminate\Http\Request;
 
 class AdminPencatatanController extends Controller
 {
-    // Level 1: Daftar Unit Usaha
     public function index()
     {
         $units = UnitUsaha::orderBy('id_unit_usaha', 'asc')->get();
         return view('admin.pencatatan.index', compact('units'));
     }
 
-    // Level 2: Daftar Periode per Unit Usaha
+    // Layer 2: Hanya periode yang sudah terverifikasi (Disetujui / Ditolak)
     public function showUnit($id_unit)
     {
         $unit = UnitUsaha::findOrFail($id_unit);
 
         $periodes = Periode::with('verifikasi')
                     ->where('id_unit_usaha', $id_unit)
+                    ->whereHas('verifikasi', function ($q) {
+                        $q->whereIn('status_verifikasi', ['Disetujui', 'Ditolak']);
+                    })
                     ->orderBy('tahun', 'desc')
                     ->orderBy('id_periode', 'desc')
                     ->get();
@@ -30,12 +31,17 @@ class AdminPencatatanController extends Controller
         return view('admin.pencatatan.unit', compact('unit', 'periodes'));
     }
 
-    // Level 3: Rincian Buku Kas per Periode (SINKRON DENGAN id_keuangan ASC)
+    // Layer 3: Rincian hanya transaksi yang sudah terkirim & periode terverifikasi
     public function detailPeriode($id_periode)
     {
         $periode = Periode::with(['unitUsaha', 'verifikasi'])->findOrFail($id_periode);
 
+        if (!$periode->verifikasi || !in_array($periode->verifikasi->status_verifikasi, ['Disetujui', 'Ditolak'])) {
+            abort(404);
+        }
+
         $transaksis = Keuangan::where('id_periode', $id_periode)
+                        ->whereNotNull('submitted_at')
                         ->orderBy('id_keuangan', 'asc')
                         ->get();
 

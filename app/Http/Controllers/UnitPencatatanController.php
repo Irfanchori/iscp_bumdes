@@ -10,6 +10,12 @@ use Illuminate\Support\Facades\Auth;
 
 class UnitPencatatanController extends Controller
 {
+    // Helper: cek apakah periode sudah dikunci (Disetujui)
+    private function isLocked(Periode $periode): bool
+    {
+        return $periode->verifikasi && $periode->verifikasi->status_verifikasi === 'Disetujui';
+    }
+
     // 1. Daftar Periode milik Unit Usaha
     public function index()
     {
@@ -30,7 +36,7 @@ class UnitPencatatanController extends Controller
         return view('unit.pencatatan.create');
     }
 
-    // 3. Simpan Periode Baru
+    // 3. Simpan Periode Baru (TIDAK membuat Verifikasi otomatis)
     public function store(Request $request)
     {
         $request->validate([
@@ -56,10 +62,7 @@ class UnitPencatatanController extends Controller
             'tanggal_pengajuan' => now(),
         ]);
 
-        Verifikasi::create([
-            'id_periode' => $periode->id_periode,
-            'status_verifikasi' => 'Menunggu'
-        ]);
+        // Verifikasi TIDAK dibuat di sini. Akan dibuat saat Unit menekan tombol Kirim.
 
         return redirect('/unit/pencatatan/' . $periode->id_periode)
             ->with('success', 'Periode berhasil dibuat. Silakan mulai input transaksi.');
@@ -70,7 +73,8 @@ class UnitPencatatanController extends Controller
     {
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
         
-        $periode = Periode::where('id_unit_usaha', $unitId)
+        $periode = Periode::with('verifikasi')
+                    ->where('id_unit_usaha', $unitId)
                     ->where('id_periode', $id)
                     ->firstOrFail();
 
@@ -81,7 +85,6 @@ class UnitPencatatanController extends Controller
         $totalPemasukan = $transaksis->sum('pemasukan');
         $totalPengeluaran = $transaksis->sum('pengeluaran');
 
-        // Data transaksi terakhir yang baru disimpan untuk panel "Pembaruan Saldo Terakhir" & badge BARU
         $lastTransaksi = null;
         $saldoSebelum = 0;
         if (session('last_transaksi_id')) {
@@ -94,8 +97,11 @@ class UnitPencatatanController extends Controller
             }
         }
 
+        $isLocked = $this->isLocked($periode);
+
         return view('unit.pencatatan.show', compact(
-            'periode', 'transaksis', 'totalPemasukan', 'totalPengeluaran', 'lastTransaksi', 'saldoSebelum'
+            'periode', 'transaksis', 'totalPemasukan', 'totalPengeluaran',
+            'lastTransaksi', 'saldoSebelum', 'isLocked'
         ));
     }
 
@@ -103,16 +109,26 @@ class UnitPencatatanController extends Controller
     public function createTransaksi($id_periode)
     {
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
-        $periode = Periode::where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+        $periode = Periode::with('verifikasi')->where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+
+        if ($this->isLocked($periode)) {
+            return redirect('/unit/pencatatan/' . $id_periode)
+                ->withErrors(['lock' => 'Periode ini sudah disetujui Admin, transaksi tidak dapat ditambah.']);
+        }
+
         return view('unit.pencatatan.create-transaksi', compact('periode'));
     }
 
-    // 6. Simpan Transaksi Baru & Hitung Ulang Saldo
+    // 6. Simpan Transaksi Baru & Hitung Ulang Saldo (submitted_at default NULL = draft)
     public function storeTransaksi(Request $request, $id_periode)
     {
-        // Pastikan periode milik unit usaha yang sedang login (Isolasi Data)
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
-        Periode::where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+        $periode = Periode::with('verifikasi')->where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+
+        if ($this->isLocked($periode)) {
+            return redirect('/unit/pencatatan/' . $id_periode)
+                ->withErrors(['lock' => 'Periode ini sudah disetujui Admin, transaksi tidak dapat ditambah.']);
+        }
 
         $request->validate([
             'tanggal' => 'required|date',
@@ -132,7 +148,8 @@ class UnitPencatatanController extends Controller
             'uraian' => $request->uraian,
             'pemasukan' => $pemasukan,
             'pengeluaran' => $pengeluaran,
-            'saldo' => 0, 
+            'saldo' => 0,
+            'submitted_at' => null, // Draft
         ]);
 
         $this->recalculateSaldo($id_periode);
@@ -146,18 +163,28 @@ class UnitPencatatanController extends Controller
     public function editTransaksi($id_periode, $id_keuangan)
     {
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
-        $periode = Periode::where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+        $periode = Periode::with('verifikasi')->where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+
+        if ($this->isLocked($periode)) {
+            return redirect('/unit/pencatatan/' . $id_periode)
+                ->withErrors(['lock' => 'Periode ini sudah disetujui Admin, transaksi tidak dapat diubah.']);
+        }
+
         $transaksi = Keuangan::where('id_periode', $id_periode)->findOrFail($id_keuangan);
         
         return view('unit.pencatatan.edit-transaksi', compact('periode', 'transaksi'));
     }
 
-    // 8. Update Transaksi & Hitung Ulang Saldo
+    // 8. Update Transaksi & Hitung Ulang Saldo (submitted_at di-reset NULL = draft)
     public function updateTransaksi(Request $request, $id_periode, $id_keuangan)
     {
-        // Pastikan periode milik unit usaha yang sedang login (Isolasi Data)
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
-        Periode::where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+        $periode = Periode::with('verifikasi')->where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+
+        if ($this->isLocked($periode)) {
+            return redirect('/unit/pencatatan/' . $id_periode)
+                ->withErrors(['lock' => 'Periode ini sudah disetujui Admin, transaksi tidak dapat diubah.']);
+        }
 
         $request->validate([
             'tanggal' => 'required|date',
@@ -178,6 +205,7 @@ class UnitPencatatanController extends Controller
             'uraian' => $request->uraian,
             'pemasukan' => $pemasukan,
             'pengeluaran' => $pengeluaran,
+            'submitted_at' => null, // Reset ke draft karena data berubah
         ]);
 
         $this->recalculateSaldo($id_periode);
@@ -190,9 +218,13 @@ class UnitPencatatanController extends Controller
     // 9. Hapus Transaksi & Hitung Ulang Saldo
     public function destroyTransaksi($id_periode, $id_keuangan)
     {
-        // Pastikan periode milik unit usaha yang sedang login (Isolasi Data)
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
-        Periode::where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+        $periode = Periode::with('verifikasi')->where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+
+        if ($this->isLocked($periode)) {
+            return redirect('/unit/pencatatan/' . $id_periode)
+                ->withErrors(['lock' => 'Periode ini sudah disetujui Admin, transaksi tidak dapat dihapus.']);
+        }
 
         $transaksi = Keuangan::where('id_periode', $id_periode)->findOrFail($id_keuangan);
         $transaksi->delete();
@@ -206,7 +238,14 @@ class UnitPencatatanController extends Controller
     public function kirim(Request $request, $id_periode)
     {
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
-        $periode = Periode::where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+        $periode = Periode::with('verifikasi')->where('id_unit_usaha', $unitId)->findOrFail($id_periode);
+
+        if ($this->isLocked($periode)) {
+            return response()->json([
+                'status' => 'info',
+                'message' => 'Laporan periode ini sudah disetujui oleh Admin.'
+            ]);
+        }
 
         $jumlahTransaksi = Keuangan::where('id_periode', $id_periode)->count();
         if ($jumlahTransaksi === 0) {
@@ -218,15 +257,9 @@ class UnitPencatatanController extends Controller
 
         $verifikasi = Verifikasi::where('id_periode', $id_periode)->first();
         if ($verifikasi) {
-            if ($verifikasi->status_verifikasi === 'Disetujui') {
-                return response()->json([
-                    'status' => 'info',
-                    'message' => 'Laporan periode ini sudah disetujui oleh Admin.'
-                ]);
+            if ($verifikasi->status_verifikasi !== 'Menunggu') {
+                $verifikasi->update(['status_verifikasi' => 'Menunggu']);
             }
-            $verifikasi->update([
-                'status_verifikasi' => 'Menunggu',
-            ]);
         } else {
             Verifikasi::create([
                 'id_periode' => $id_periode,
@@ -234,7 +267,11 @@ class UnitPencatatanController extends Controller
             ]);
         }
 
-        // Perbarui tanggal pengajuan periode
+        // Tandai semua transaksi draft menjadi submitted
+        Keuangan::where('id_periode', $id_periode)
+            ->whereNull('submitted_at')
+            ->update(['submitted_at' => now()]);
+
         $periode->update(['tanggal_pengajuan' => now()]);
 
         return response()->json([

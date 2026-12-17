@@ -12,6 +12,12 @@
         </div>
     @endif
 
+    @if($errors->any())
+        <div class="bg-coral-container border border-coral/30 text-coral-text px-4 py-3 rounded-lg mb-4 text-sm">
+            {{ $errors->first() }}
+        </div>
+    @endif
+
     <div class="card p-6">
         <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-4">
             <h3 class="text-lg font-bold text-primary">Daftar Periode</h3>
@@ -20,11 +26,8 @@
             </a>
         </div>
 
-        <!-- Pencarian Lokal (ditangani oleh script paginasi di bawah) -->
         <div class="mb-4 w-full sm:w-80 relative">
-            <input type="text" id="searchPeriodeUnit"
-                   placeholder="Cari periode..."
-                   class="input pl-9 text-sm">
+            <input type="text" id="searchPeriodeUnit" placeholder="Cari periode..." class="input pl-9 text-sm">
             <span class="absolute left-3 top-2.5 text-outline text-sm">🔍</span>
         </div>
 
@@ -46,11 +49,15 @@
                         <td class="py-3 px-4 font-bold text-slate-800">{{ $periode->bulan }} {{ $periode->tahun }}</td>
                         <td class="py-3 px-4 text-slate-600 num-tabular">{{ \Carbon\Carbon::parse($periode->tanggal_pengajuan)->format('d-m-Y') }}</td>
                         <td class="py-3 px-4 text-center">
-                            @if($periode->verifikasi && $periode->verifikasi->status_verifikasi == 'Menunggu')
+                            @if(!$periode->verifikasi)
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container text-slate-600">
+                                    <span>●</span> Belum Dikirim
+                                </span>
+                            @elseif($periode->verifikasi->status_verifikasi == 'Menunggu')
                                 <span class="badge badge-warning"><span>●</span> Menunggu</span>
-                            @elseif($periode->verifikasi && $periode->verifikasi->status_verifikasi == 'Disetujui')
+                            @elseif($periode->verifikasi->status_verifikasi == 'Disetujui')
                                 <span class="badge badge-success"><span>●</span> Disetujui</span>
-                            @elseif($periode->verifikasi && $periode->verifikasi->status_verifikasi == 'Ditolak')
+                            @elseif($periode->verifikasi->status_verifikasi == 'Ditolak')
                                 <span class="badge badge-danger"><span>●</span> Ditolak</span>
                             @endif
                         </td>
@@ -70,14 +77,12 @@
             </table>
         </div>
 
-        <!-- Footer Info & Kontrol Paginasi -->
         <div class="mt-4 flex justify-between items-center text-xs text-slate-500">
             <span id="infoPeriodeUnit"></span>
             <div id="paginationPeriodeUnit" class="flex items-center space-x-1"></div>
         </div>
     </div>
 
-    <!-- Script Paginasi Fungsional (Client-Side, 12 Data/Halaman) -->
     <script>
         (function () {
             const tableId = 'tablePeriodeUnit';
@@ -88,12 +93,10 @@
 
             const table = document.getElementById(tableId);
             if (!table) return;
-
             const tbody = table.querySelector('tbody');
             const searchInput = document.getElementById(searchInputId);
             const infoEl = document.getElementById(infoId);
             const controlsEl = document.getElementById(controlsId);
-
             let currentPage = 1;
 
             function getDataRows() {
@@ -127,19 +130,15 @@
                     controlsEl.innerHTML = '';
                     const base = 'px-2.5 py-1 rounded-md border text-xs font-semibold transition duration-150';
 
-                    // Tombol Previous
                     const prevBtn = document.createElement('button');
                     prevBtn.type = 'button';
                     prevBtn.innerHTML = '&lt;';
                     prevBtn.className = `${base} ${currentPage === 1
                         ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed'
                         : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
-                    if (currentPage > 1) {
-                        prevBtn.onclick = () => { currentPage--; update(); };
-                    }
+                    if (currentPage > 1) prevBtn.onclick = () => { currentPage--; update(); };
                     controlsEl.appendChild(prevBtn);
 
-                    // Nomor Halaman
                     for (let p = 1; p <= totalPages; p++) {
                         const pageBtn = document.createElement('button');
                         pageBtn.type = 'button';
@@ -153,25 +152,19 @@
                         controlsEl.appendChild(pageBtn);
                     }
 
-                    // Tombol Next
                     const nextBtn = document.createElement('button');
                     nextBtn.type = 'button';
                     nextBtn.innerHTML = '&gt;';
                     nextBtn.className = `${base} ${currentPage === totalPages
                         ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed'
                         : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
-                    if (currentPage < totalPages) {
-                        nextBtn.onclick = () => { currentPage++; update(); };
-                    }
+                    if (currentPage < totalPages) nextBtn.onclick = () => { currentPage++; update(); };
                     controlsEl.appendChild(nextBtn);
                 }
             }
 
             if (searchInput) {
-                searchInput.addEventListener('input', () => {
-                    currentPage = 1;
-                    update();
-                });
+                searchInput.addEventListener('input', () => { currentPage = 1; update(); });
             }
 
             update();

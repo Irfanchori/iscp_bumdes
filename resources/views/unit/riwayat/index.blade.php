@@ -14,9 +14,7 @@
 
     <div class="card p-6">
         <div class="mb-4 w-full sm:w-80 relative">
-            <input type="text" id="searchRiwayatUnit"
-                   placeholder="Cari periode, status, atau catatan..."
-                   class="input pl-9 text-sm">
+            <input type="text" id="searchRiwayatUnit" placeholder="Cari periode, status, atau catatan..." class="input pl-9 text-sm">
             <span class="absolute left-3 top-2.5 text-outline text-sm">🔍</span>
         </div>
 
@@ -35,14 +33,20 @@
                 <tbody>
                     @forelse($periodes as $index => $periode)
                     @php
-                        $status = $periode->verifikasi->status_verifikasi ?? 'Menunggu';
-                        $catatan = $periode->verifikasi->catatan_verifikasi ?? null;
+                        $verif = $periode->verifikasi;
+                        $status = $verif->status_verifikasi ?? 'Belum Dikirim';
+                        $catatan = $verif->catatan_verifikasi ?? null;
                     @endphp
                     <tr class="border-b border-outline-variant text-sm transition duration-150 {{ $status == 'Ditolak' ? 'bg-coral-container/40 hover:bg-coral-container/60' : 'hover:bg-surface-container-low' }}">
                         <td class="py-3.5 px-4 text-slate-600 num-tabular">{{ $index + 1 }}</td>
                         <td class="py-3.5 px-4 font-bold text-slate-800">
                             {{ $periode->bulan }} {{ $periode->tahun }}
-                            <span class="block text-xs font-normal text-slate-500 mt-0.5 num-tabular">{{ $periode->jumlah_transaksi }} transaksi</span>
+                            <span class="block text-xs font-normal text-slate-500 mt-0.5 num-tabular">
+                                {{ $periode->jumlah_transaksi }} transaksi
+                                @if($periode->jumlah_draft > 0)
+                                    · {{ $periode->jumlah_draft }} draft
+                                @endif
+                            </span>
                         </td>
                         <td class="py-3.5 px-4 text-slate-600 num-tabular">
                             {{ \Carbon\Carbon::parse($periode->tanggal_pengajuan)->format('d-m-Y') }}
@@ -52,8 +56,12 @@
                                 <span class="badge badge-success"><span>●</span> Disetujui</span>
                             @elseif($status === 'Ditolak')
                                 <span class="badge badge-danger"><span>●</span> Ditolak</span>
-                            @else
+                            @elseif($status === 'Menunggu')
                                 <span class="badge badge-warning"><span>●</span> Menunggu</span>
+                            @else
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container text-slate-600">
+                                    <span>●</span> Belum Dikirim
+                                </span>
                             @endif
                         </td>
                         <td class="py-3.5 px-4 text-slate-600 max-w-xs">
@@ -147,7 +155,9 @@
                     const prevBtn = document.createElement('button');
                     prevBtn.type = 'button';
                     prevBtn.innerHTML = '&lt;';
-                    prevBtn.className = `${base} ${currentPage === 1 ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed' : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
+                    prevBtn.className = `${base} ${currentPage === 1
+                        ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed'
+                        : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
                     if (currentPage > 1) prevBtn.onclick = () => { currentPage--; update(); };
                     controlsEl.appendChild(prevBtn);
 
@@ -167,7 +177,9 @@
                     const nextBtn = document.createElement('button');
                     nextBtn.type = 'button';
                     nextBtn.innerHTML = '&gt;';
-                    nextBtn.className = `${base} ${currentPage === totalPages ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed' : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
+                    nextBtn.className = `${base} ${currentPage === totalPages
+                        ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed'
+                        : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
                     if (currentPage < totalPages) nextBtn.onclick = () => { currentPage++; update(); };
                     controlsEl.appendChild(nextBtn);
                 }
