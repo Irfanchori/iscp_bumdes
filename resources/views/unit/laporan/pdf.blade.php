@@ -4,24 +4,25 @@
     <meta charset="UTF-8">
     <title>Laporan Keuangan - BUMDes Sambimulyo</title>
     <style>
-        body { font-family: sans-serif; font-size: 11px; color: #222; }
-        .kop-container { width: 100%; border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 18px; }
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+        body { font-family: 'Montserrat', sans-serif; font-size: 11px; color: #1e293b; }
+        .kop-container { width: 100%; border-bottom: 3px double #163A5F; padding-bottom: 10px; margin-bottom: 18px; }
         .kop-table { width: 100%; border-collapse: collapse; }
         .kop-table td { border: none; padding: 0; vertical-align: middle; }
         .kop-logo { width: 85px; text-align: left; }
         .kop-logo img { height: 75px; width: auto; }
         .kop-text { text-align: center; }
-        .kop-text h1 { margin: 0; font-size: 18px; font-weight: bold; letter-spacing: 0.5px; }
-        .kop-text p { margin: 3px 0 0 0; font-size: 10px; color: #333; }
-        .judul { text-align: center; font-size: 13px; font-weight: bold; text-decoration: underline; margin-bottom: 16px; }
+        .kop-text h1 { margin: 0; font-size: 18px; font-weight: 700; color: #163A5F; letter-spacing: 0.5px; }
+        .kop-text p { margin: 3px 0 0 0; font-size: 10px; color: #334155; }
+        .judul { text-align: center; font-size: 13px; font-weight: 700; color: #163A5F; text-decoration: underline; margin-bottom: 16px; }
         .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 11px; }
         .meta-table td { border: none; padding: 2px 0; }
         .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-        .data-table th, .data-table td { border: 1px solid #000; padding: 6px 8px; }
-        .data-table th { background-color: #eaeaea; text-align: center; font-weight: bold; }
-        .text-right { text-align: right; }
-        .text-center { text-align: center; }
-        .tfoot-row { background-color: #eaeaea; font-weight: bold; }
+        .data-table th, .data-table td { border: 1px solid #163A5F; padding: 6px 8px; }
+        .data-table th { background-color: #E9F1FF; color: #163A5F; text-align: center; font-weight: 600; }
+        .text-right { text-align: right; font-variant-numeric: tabular-nums; }
+        .text-center { text-align: center; font-variant-numeric: tabular-nums; }
+        .tfoot-row { background-color: #F1F5F9; font-weight: 700; color: #163A5F; }
         .signature { width: 220px; float: right; text-align: center; margin-top: 25px; font-size: 11px; }
     </style>
 </head>
@@ -108,7 +109,7 @@
         <p>Yogyakarta, {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
         <p>Verifikator,</p>
         <br><br><br>
-        <p style="font-weight: bold; text-decoration: underline;">Sugi Muslimah, S.Pd</p>
+        <p style="font-weight: 700; text-decoration: underline; color:#163A5F;">Sugi Muslimah, S.Pd</p>
     </div>
 
 </body>

@@ -1,100 +1,124 @@
-@extends('layouts.unit')
-
-@section('content')
-    <div class="mb-6 max-w-4xl mx-auto">
-        <h2 class="text-2xl font-bold text-gray-800">Preview Laporan Keuangan</h2>
-        <p class="text-gray-500 text-sm">Pratinjau dokumen sebelum dicetak atau diunduh.</p>
-    </div>
-
-    <div class="bg-white p-10 rounded-xl shadow-md border border-gray-200 max-w-4xl mx-auto">
-        <!-- KOP SURAT -->
-        <div class="flex items-center gap-5 border-b-4 border-double border-gray-800 pb-4 mb-6">
-            <img src="{{ asset('images/logo-bumdes.png') }}" alt="Logo BUMDes" class="h-20 w-auto object-contain">
-            <div class="flex-1 text-center">
-                <h1 class="text-2xl font-extrabold text-gray-900 tracking-wide">BUMDes SAMBIMULYO</h1>
-                <p class="text-xs text-gray-700 mt-1">
-                    Jl. Candi Ijo, Gn. Sari, Sambirejo, Kec. Prambanan, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55572
-                </p>
-                <p class="text-xs text-gray-700 mt-0.5">
-                    No. Tlp: (0274) 487-711 | email: bumdessambimulyo@gmail.com
-                </p>
-            </div>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview Laporan Keuangan - BUMDes Sambimulyo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+        * { box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #F4F6F9; color: #1e293b; margin: 0; padding: 32px 16px; }
+        .wrapper { max-width: 960px; margin: 0 auto; }
+        .top-bar { margin-bottom: 20px; }
+        .top-bar h2 { margin: 0; font-size: 22px; font-weight: 700; color: #163A5F; }
+        .top-bar p { margin: 4px 0 0 0; font-size: 13px; color: #64748b; }
+        .paper { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 40px; box-shadow: 0 2px 8px rgba(22, 58, 95, 0.04); }
+        .kop { display: flex; align-items: center; gap: 20px; border-bottom: 3px double #163A5F; padding-bottom: 16px; margin-bottom: 24px; }
+        .kop img { height: 80px; width: auto; object-fit: contain; }
+        .kop-text { flex: 1; text-align: center; }
+        .kop-text h1 { margin: 0; font-size: 22px; font-weight: 700; color: #163A5F; letter-spacing: 0.5px; }
+        .kop-text p { margin: 4px 0 0 0; font-size: 11px; color: #334155; }
+        .judul { text-align: center; font-size: 16px; font-weight: 700; color: #163A5F; text-decoration: underline; margin: 0 0 24px 0; }
+        .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; font-size: 13px; margin-bottom: 24px; }
+        .meta-grid strong { color: #163A5F; }
+        table.data { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 24px; }
+        table.data th, table.data td { border: 1px solid #163A5F; padding: 8px 10px; }
+        table.data th { background-color: #E9F1FF; color: #163A5F; font-weight: 600; text-align: center; }
+        table.data tfoot td { background-color: #F1F5F9; font-weight: 700; color: #163A5F; }
+        .text-right { text-align: right; font-variant-numeric: tabular-nums; }
+        .text-center { text-align: center; font-variant-numeric: tabular-nums; }
+        .signature { width: 240px; margin-left: auto; text-align: center; font-size: 13px; margin-top: 32px; }
+        .signature .space { height: 72px; }
+        .signature .name { font-weight: 700; text-decoration: underline; color: #163A5F; }
+        .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; padding-top: 16px; border-top: 1px solid #E2E8F0; }
+        .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer; font-family: 'Montserrat', sans-serif; transition: all 150ms ease-out; }
+        .btn-outline-danger { background: #FFFFFF; border: 1px solid #DC2626; color: #DC2626; }
+        .btn-outline-danger:hover { background: #FEE2E2; }
+        .btn-primary { background: #163A5F; border: 1px solid #163A5F; color: #FFFFFF; }
+        .btn-primary:hover { background: #1E4B7A; }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="top-bar">
+            <h2>Preview Laporan Keuangan</h2>
+            <p>Pratinjau dokumen sebelum dicetak atau diunduh (Font: Montserrat).</p>
         </div>
 
-        <h2 class="text-center text-lg font-bold text-gray-900 underline mb-6 tracking-wide">
-            LAPORAN PENCATATAN KEUANGAN
-        </h2>
-
-        <div class="grid grid-cols-2 gap-2 text-sm text-gray-800 mb-6">
-            <div>
-                <p><span class="font-semibold inline-block w-32">Unit Usaha</span> : {{ $periode->unitUsaha->nama_unit_usaha }}</p>
-                <p><span class="font-semibold inline-block w-32">Periode</span> : {{ $periode->bulan }} {{ $periode->tahun }}</p>
+        <div class="paper">
+            <div class="kop">
+                <img src="{{ asset('images/logo-bumdes.png') }}" alt="Logo BUMDes Sambimulyo">
+                <div class="kop-text">
+                    <h1>BUMDes SAMBIMULYO</h1>
+                    <p>Jl. Candi Ijo, Gn. Sari, Sambirejo, Kec. Prambanan, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55572</p>
+                    <p>No. Tlp: (0274) 487-711 | email: bumdessambimulyo@gmail.com</p>
+                </div>
             </div>
-            <div>
-                <p><span class="font-semibold inline-block w-32">Status Dokumen</span> : Disetujui</p>
-                <p><span class="font-semibold inline-block w-32">Tanggal Cetak</span> : {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
-            </div>
-        </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full border-collapse border border-gray-800 text-sm">
+            <h2 class="judul">LAPORAN PENCATATAN KEUANGAN</h2>
+
+            <div class="meta-grid">
+                <div>
+                    <p><strong>Unit Usaha</strong> : {{ $periode->unitUsaha->nama_unit_usaha }}</p>
+                    <p><strong>Periode</strong> : {{ $periode->bulan }} {{ $periode->tahun }}</p>
+                </div>
+                <div>
+                    <p><strong>Status Dokumen</strong> : Disetujui</p>
+                    <p><strong>Tanggal Cetak</strong> : {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
+                </div>
+            </div>
+
+            <table class="data">
                 <thead>
-                    <tr class="bg-gray-100 text-gray-800">
-                        <th class="border border-gray-800 py-2 px-3 text-center w-12">No</th>
-                        <th class="border border-gray-800 py-2 px-3 text-center">Tanggal</th>
-                        <th class="border border-gray-800 py-2 px-3 text-center">Nomor Bukti</th>
-                        <th class="border border-gray-800 py-2 px-3 text-left">Uraian</th>
-                        <th class="border border-gray-800 py-2 px-3 text-right">Pemasukan</th>
-                        <th class="border border-gray-800 py-2 px-3 text-right">Pengeluaran</th>
-                        <th class="border border-gray-800 py-2 px-3 text-right">Saldo</th>
+                    <tr>
+                        <th style="width:40px;">No</th>
+                        <th style="width:100px;">Tanggal</th>
+                        <th style="width:100px;">Nomor Bukti</th>
+                        <th>Uraian</th>
+                        <th style="width:120px;">Pemasukan</th>
+                        <th style="width:120px;">Pengeluaran</th>
+                        <th style="width:120px;">Saldo</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($transaksis as $idx => $trx)
-                    <tr class="text-gray-800">
-                        <td class="border border-gray-800 py-2 px-3 text-center">{{ $idx + 1 }}</td>
-                        <td class="border border-gray-800 py-2 px-3 text-center">{{ \Carbon\Carbon::parse($trx->tanggal)->format('d-m-Y') }}</td>
-                        <td class="border border-gray-800 py-2 px-3 text-center">{{ $trx->no_bukti }}</td>
-                        <td class="border border-gray-800 py-2 px-3">{{ $trx->uraian }}</td>
-                        <td class="border border-gray-800 py-2 px-3 text-right">{{ $trx->pemasukan > 0 ? 'Rp ' . number_format($trx->pemasukan, 0, ',', '.') : '-' }}</td>
-                        <td class="border border-gray-800 py-2 px-3 text-right">{{ $trx->pengeluaran > 0 ? 'Rp ' . number_format($trx->pengeluaran, 0, ',', '.') : '-' }}</td>
-                        <td class="border border-gray-800 py-2 px-3 text-right font-semibold">Rp {{ number_format($trx->saldo, 0, ',', '.') }}</td>
+                    <tr>
+                        <td class="text-center">{{ $idx + 1 }}</td>
+                        <td class="text-center">{{ \Carbon\Carbon::parse($trx->tanggal)->format('d-m-Y') }}</td>
+                        <td class="text-center">{{ $trx->no_bukti }}</td>
+                        <td>{{ $trx->uraian }}</td>
+                        <td class="text-right">{{ $trx->pemasukan > 0 ? 'Rp ' . number_format($trx->pemasukan, 0, ',', '.') : '-' }}</td>
+                        <td class="text-right">{{ $trx->pengeluaran > 0 ? 'Rp ' . number_format($trx->pengeluaran, 0, ',', '.') : '-' }}</td>
+                        <td class="text-right">Rp {{ number_format($trx->saldo, 0, ',', '.') }}</td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="7" class="border border-gray-800 py-4 text-center text-gray-500">Tidak ada data transaksi.</td>
+                        <td colspan="7" class="text-center">Tidak ada data transaksi.</td>
                     </tr>
                     @endforelse
                 </tbody>
                 <tfoot>
-                    <tr class="bg-gray-100 font-bold text-gray-900">
-                        <td colspan="4" class="border border-gray-800 py-2.5 px-3 text-center">TOTAL</td>
-                        <td class="border border-gray-800 py-2.5 px-3 text-right">Rp {{ number_format($totalPemasukan, 0, ',', '.') }}</td>
-                        <td class="border border-gray-800 py-2.5 px-3 text-right">Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}</td>
-                        <td class="border border-gray-800 py-2.5 px-3 text-right">Rp {{ number_format($totalPemasukan - $totalPengeluaran, 0, ',', '.') }}</td>
+                    <tr>
+                        <td colspan="4" class="text-center">TOTAL</td>
+                        <td class="text-right">Rp {{ number_format($totalPemasukan, 0, ',', '.') }}</td>
+                        <td class="text-right">Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}</td>
+                        <td class="text-right">Rp {{ number_format($totalPemasukan - $totalPengeluaran, 0, ',', '.') }}</td>
                     </tr>
                 </tfoot>
             </table>
-        </div>
 
-        <!-- Tanda Tangan -->
-        <div class="mt-10 flex justify-end">
-            <div class="text-center text-sm text-gray-800 w-64">
-                <p>Yogyakarta, {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
-                <p class="mt-1">Verifikator,</p>
-                <div class="h-20"></div>
-                <p class="font-bold underline">Sugi Muslimah, S.Pd</p>
+            <div class="signature">
+                <p style="margin:0;">Yogyakarta, {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
+                <p style="margin:4px 0 0 0;">Verifikator,</p>
+                <div class="space"></div>
+                <p class="name" style="margin:0;">Sugi Muslimah, S.Pd</p>
+            </div>
+
+            <div class="actions">
+                <a href="/unit/laporan" class="btn btn-outline-danger">← Kembali</a>
+                <a href="/unit/laporan/{{ $periode->id_periode }}/cetak" target="_blank" class="btn btn-primary">🖨️ Cetak PDF</a>
             </div>
         </div>
-
-        <div class="mt-8 pt-4 border-t border-gray-200 flex justify-between items-center">
-            <a href="/unit/laporan" class="inline-flex items-center gap-1.5 px-4 py-2 border border-red-400 text-red-600 hover:bg-red-50 rounded-md text-xs font-semibold transition cursor-pointer">
-                ← Kembali
-            </a>
-            <a href="/unit/laporan/{{ $periode->id_periode }}/cetak" target="_blank" 
-               class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-md text-xs font-semibold transition shadow-sm cursor-pointer">
-                <span>🖨️</span> Cetak PDF
-            </a>
-        </div>
     </div>
-@endsection
+</body>
+</html>
