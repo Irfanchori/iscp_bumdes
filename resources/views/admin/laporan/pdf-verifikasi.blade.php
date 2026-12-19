@@ -5,7 +5,7 @@
     <title>Laporan Verifikasi Keuangan - BUMDes Sambimulyo</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
-        body { font-family: 'Montserrat', sans-serif; font-size: 11px; color: #1e293b; }
+        body { font-family: 'Montserrat', sans-serif; font-size: 10.5px; color: #1e293b; }
         .kop-container { width: 100%; border-bottom: 3px double #163A5F; padding-bottom: 10px; margin-bottom: 18px; }
         .kop-table { width: 100%; border-collapse: collapse; }
         .kop-table td { border: none; padding: 0; vertical-align: middle; }
@@ -18,7 +18,7 @@
         .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 11px; }
         .meta-table td { border: none; padding: 2px 0; }
         .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-        .data-table th, .data-table td { border: 1px solid #163A5F; padding: 6px 8px; }
+        .data-table th, .data-table td { border: 1px solid #163A5F; padding: 6px 8px; vertical-align: top; }
         .data-table th { background-color: #E9F1FF; color: #163A5F; text-align: center; font-weight: 600; }
         .text-right { text-align: right; font-variant-numeric: tabular-nums; }
         .text-center { text-align: center; font-variant-numeric: tabular-nums; }
@@ -66,10 +66,11 @@
         <thead>
             <tr>
                 <th width="4%">No</th>
-                <th width="20%">Unit Usaha</th>
-                <th width="14%">Periode</th>
-                <th width="12%">Status Verifikasi</th>
-                <th width="13%">Tanggal Verifikasi</th>
+                <th width="17%">Unit Usaha</th>
+                <th width="12%">Periode</th>
+                <th width="11%">Status Verifikasi</th>
+                <th width="12%">Tanggal Verifikasi</th>
+                <th width="14%">Verifikator</th>
                 <th>Catatan Verifikasi</th>
             </tr>
         </thead>
@@ -81,11 +82,12 @@
                 <td class="text-center">{{ $laporan->periode->bulan }} {{ $laporan->periode->tahun }}</td>
                 <td class="text-center">{{ $laporan->status_verifikasi }}</td>
                 <td class="text-center">{{ $laporan->tanggal_verifikasi ? \Carbon\Carbon::parse($laporan->tanggal_verifikasi)->format('d-m-Y') : '-' }}</td>
+                <td class="text-center">{{ $laporan->admin->nama_admin ?? '-' }}</td>
                 <td>{{ $laporan->catatan_verifikasi ?? '-' }}</td>
             </tr>
             @empty
             <tr>
-                <td colspan="6" class="text-center">Tidak ada data verifikasi pada rentang periode ini.</td>
+                <td colspan="7" class="text-center">Tidak ada data verifikasi pada rentang periode ini.</td>
             </tr>
             @endforelse
         </tbody>
@@ -93,12 +95,9 @@
 
     <div class="signature">
         <p>Yogyakarta, {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
-        <p>Verifikator,</p>
+        <p>Admin Penerbit Laporan,</p>
         <br><br><br>
-        @php
-            $verifikatorUtama = $laporans->first()->admin->nama_admin ?? 'Sugi Muslimah, S.Pd';
-        @endphp
-        <p style="font-weight: 700; text-decoration: underline; color:#163A5F;">{{ $verifikatorUtama }}</p>
+        <p style="font-weight: 700; text-decoration: underline; color:#163A5F;">{{ Auth::guard('admin')->user()->nama_admin ?? 'Sugi Muslimah, S.Pd' }}</p>
     </div>
 
 </body>

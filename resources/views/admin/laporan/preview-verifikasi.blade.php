@@ -8,7 +8,7 @@
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
         * { box-sizing: border-box; }
         body { font-family: 'Montserrat', sans-serif; background-color: #F4F6F9; color: #1e293b; margin: 0; padding: 32px 16px; }
-        .wrapper { max-width: 960px; margin: 0 auto; }
+        .wrapper { max-width: 1100px; margin: 0 auto; }
         .top-bar { margin-bottom: 20px; }
         .top-bar h2 { margin: 0; font-size: 22px; font-weight: 700; color: #163A5F; }
         .top-bar p { margin: 4px 0 0 0; font-size: 13px; color: #64748b; }
@@ -23,7 +23,7 @@
         .meta-grid strong { color: #163A5F; }
         .doc-status { text-align: right; font-weight: 600; color: #163A5F; }
         table.data { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 24px; }
-        table.data th, table.data td { border: 1px solid #163A5F; padding: 8px 10px; }
+        table.data th, table.data td { border: 1px solid #163A5F; padding: 8px 10px; vertical-align: top; }
         table.data th { background-color: #E9F1FF; color: #163A5F; font-weight: 600; text-align: center; }
         .text-center { text-align: center; font-variant-numeric: tabular-nums; }
         .status-setuju { color: #0C6B4E; font-weight: 600; }
@@ -71,11 +71,12 @@
             <table class="data">
                 <thead>
                     <tr>
-                        <th style="width:40px;">No</th>
+                        <th style="width:36px;">No</th>
                         <th>Unit Usaha</th>
                         <th>Periode</th>
                         <th>Status Verifikasi</th>
                         <th>Tanggal Verifikasi</th>
+                        <th>Verifikator</th>
                         <th>Catatan Verifikasi</th>
                     </tr>
                 </thead>
@@ -89,11 +90,12 @@
                             {{ $laporan->status_verifikasi }}
                         </td>
                         <td class="text-center">{{ $laporan->tanggal_verifikasi ? \Carbon\Carbon::parse($laporan->tanggal_verifikasi)->format('d-m-Y') : '-' }}</td>
+                        <td class="text-center">{{ $laporan->admin->nama_admin ?? '-' }}</td>
                         <td>{{ $laporan->catatan_verifikasi ?? '-' }}</td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="text-center">Tidak ada data verifikasi pada periode ini.</td>
+                        <td colspan="7" class="text-center">Tidak ada data verifikasi pada periode ini.</td>
                     </tr>
                     @endforelse
                 </tbody>
@@ -101,14 +103,9 @@
 
             <div class="signature">
                 <p style="margin:0;">Yogyakarta, {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
-                <p style="margin:4px 0 0 0;">Verifikator,</p>
+                <p style="margin:4px 0 0 0;">Admin Penerbit Laporan,</p>
                 <div class="space"></div>
-                <p class="name" style="margin:0;">
-                    @php
-                        $verifikatorUtama = $laporans->first()->admin->nama_admin ?? 'Sugi Muslimah, S.Pd';
-                    @endphp
-                    {{ $verifikatorUtama }}
-                </p>
+                <p class="name" style="margin:0;">{{ Auth::guard('admin')->user()->nama_admin ?? 'Sugi Muslimah, S.Pd' }}</p>
             </div>
 
             <div class="actions">
