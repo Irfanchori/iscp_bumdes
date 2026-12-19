@@ -15,8 +15,16 @@
         .kop-text h1 { margin: 0; font-size: 18px; font-weight: 700; color: #163A5F; letter-spacing: 0.5px; }
         .kop-text p { margin: 3px 0 0 0; font-size: 10px; color: #334155; }
         .judul { text-align: center; font-size: 13px; font-weight: 700; color: #163A5F; text-decoration: underline; margin-bottom: 16px; }
-        .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 11px; }
-        .meta-table td { border: none; padding: 2px 0; }
+
+        .meta-outer { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 11px; }
+        .meta-outer > tbody > tr > td { border: none; padding: 0; vertical-align: top; width: 50%; }
+        .meta-inner { border-collapse: collapse; }
+        .meta-inner td { border: none; padding: 0 0 4px 0; font-size: 11px; line-height: 1.4; }
+        .meta-inner tr:last-child td { padding-bottom: 0; }
+        .meta-right { text-align: right; }
+        .meta-right .meta-inner { margin-left: auto; }
+        .meta-right .meta-inner td { text-align: left; }
+
         .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
         .data-table th, .data-table td { border: 1px solid #163A5F; padding: 6px 8px; }
         .data-table th { background-color: #E9F1FF; color: #163A5F; text-align: center; font-weight: 600; }
@@ -53,15 +61,27 @@
 
     <div class="judul">LAPORAN PENCATATAN KEUANGAN</div>
 
-    <table class="meta-table">
+    <table class="meta-outer">
         <tr>
-            <td width="50%">
-                <strong>Unit Usaha</strong> : {{ $periode->unitUsaha->nama_unit_usaha }}<br>
-                <strong>Periode</strong> : {{ $periode->bulan }} {{ $periode->tahun }}
+            <td>
+                <table class="meta-inner">
+                    <tr>
+                        <td><strong>Unit Usaha</strong> : {{ $periode->unitUsaha->nama_unit_usaha }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Periode</strong> : {{ $periode->bulan }} {{ $periode->tahun }}</td>
+                    </tr>
+                </table>
             </td>
-            <td width="50%" style="text-align: right;">
-                <strong>Status Dokumen</strong> : Disetujui<br>
-                <strong>Tanggal Cetak</strong> : {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}
+            <td class="meta-right">
+                <table class="meta-inner" align="right">
+                    <tr>
+                        <td><strong>Status Dokumen</strong> : Disetujui</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tanggal Cetak</strong> : {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</td>
+                    </tr>
+                </table>
             </td>
         </tr>
     </table>

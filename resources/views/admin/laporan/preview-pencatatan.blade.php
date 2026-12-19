@@ -15,69 +15,41 @@
             padding: 32px 16px;
         }
         .wrapper { max-width: 960px; margin: 0 auto; }
-        .top-bar {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 20px; gap: 12px;
-        }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; }
         .top-bar h2 { margin: 0; font-size: 22px; font-weight: 700; color: #163A5F; }
         .top-bar p { margin: 4px 0 0 0; font-size: 13px; color: #64748b; }
-        .paper {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 16px;
-            padding: 40px;
-            box-shadow: 0 2px 8px rgba(22, 58, 95, 0.04);
-        }
-        .kop {
-            display: flex; align-items: center; gap: 20px;
-            border-bottom: 3px double #163A5F;
-            padding-bottom: 16px; margin-bottom: 24px;
-        }
+        .paper { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 40px; box-shadow: 0 2px 8px rgba(22, 58, 95, 0.04); }
+        .kop { display: flex; align-items: center; gap: 20px; border-bottom: 3px double #163A5F; padding-bottom: 16px; margin-bottom: 24px; }
         .kop img { height: 80px; width: auto; object-fit: contain; }
         .kop-text { flex: 1; text-align: center; }
         .kop-text h1 { margin: 0; font-size: 22px; font-weight: 700; color: #163A5F; letter-spacing: 0.5px; }
         .kop-text p { margin: 4px 0 0 0; font-size: 11px; color: #334155; }
         .judul { text-align: center; font-size: 16px; font-weight: 700; color: #163A5F; text-decoration: underline; margin: 0 0 24px 0; }
-        .meta-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px;
-            font-size: 13px; margin-bottom: 24px; color: #1e293b;
-        }
-        .meta-grid strong { color: #163A5F; }
-        .text-right { text-align: right; }
-        table.data {
-            width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 24px;
-        }
-        table.data th, table.data td {
-            border: 1px solid #163A5F; padding: 8px 10px;
-        }
-        table.data th {
-            background-color: #E9F1FF; color: #163A5F; font-weight: 600; text-align: center;
-        }
+
+        /* Metadata 2 kolom simetris */
+        .meta-outer { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 13px; color: #1e293b; }
+        .meta-outer > tbody > tr > td { border: none; padding: 0; vertical-align: top; width: 50%; }
+        .meta-inner { border-collapse: collapse; }
+        .meta-inner td { border: none; padding: 0 0 6px 0; font-size: 13px; line-height: 1.5; }
+        .meta-inner tr:last-child td { padding-bottom: 0; }
+        .meta-right { text-align: right; }
+        .meta-right .meta-inner { margin-left: auto; }
+        .meta-right .meta-inner td { text-align: left; }
+
+        table.data { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 24px; }
+        table.data th, table.data td { border: 1px solid #163A5F; padding: 8px 10px; }
+        table.data th { background-color: #E9F1FF; color: #163A5F; font-weight: 600; text-align: center; }
         table.data tfoot td { background-color: #F1F5F9; font-weight: 700; color: #163A5F; }
         .text-center { text-align: center; font-variant-numeric: tabular-nums; }
         .num-right { text-align: right; font-variant-numeric: tabular-nums; }
-        .signature {
-            width: 240px; margin-left: auto; text-align: center; font-size: 13px; color: #1e293b; margin-top: 32px;
-        }
+        .signature { width: 240px; margin-left: auto; text-align: center; font-size: 13px; color: #1e293b; margin-top: 32px; }
         .signature .space { height: 72px; }
         .signature .name { font-weight: 700; text-decoration: underline; color: #163A5F; }
-        .actions {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-top: 28px; padding-top: 16px; border-top: 1px solid #E2E8F0;
-        }
-        .btn {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 600;
-            text-decoration: none; cursor: pointer; transition: all 150ms ease-out;
-            font-family: 'Montserrat', sans-serif;
-        }
-        .btn-outline-danger {
-            background: #FFFFFF; border: 1px solid #DC2626; color: #DC2626;
-        }
+        .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; padding-top: 16px; border-top: 1px solid #E2E8F0; }
+        .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer; transition: all 150ms ease-out; font-family: 'Montserrat', sans-serif; }
+        .btn-outline-danger { background: #FFFFFF; border: 1px solid #DC2626; color: #DC2626; }
         .btn-outline-danger:hover { background: #FEE2E2; }
-        .btn-primary {
-            background: #163A5F; border: 1px solid #163A5F; color: #FFFFFF;
-        }
+        .btn-primary { background: #163A5F; border: 1px solid #163A5F; color: #FFFFFF; }
         .btn-primary:hover { background: #1E4B7A; }
     </style>
 </head>
@@ -103,16 +75,31 @@
 
             <h2 class="judul">LAPORAN PENCATATAN KEUANGAN</h2>
 
-            <div class="meta-grid">
-                <div>
-                    <p><strong>Unit Usaha</strong> : {{ $verifikasi->periode->unitUsaha->nama_unit_usaha }}</p>
-                    <p><strong>Periode</strong> : {{ $verifikasi->periode->bulan }} {{ $verifikasi->periode->tahun }}</p>
-                </div>
-                <div class="text-right">
-                    <p><strong>Status Dokumen</strong> : {{ $verifikasi->status_verifikasi }}</p>
-                    <p><strong>Tanggal Cetak</strong> : {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
-                </div>
-            </div>
+            <!-- Metadata (2 baris sejajar kiri-kanan) -->
+            <table class="meta-outer">
+                <tr>
+                    <td>
+                        <table class="meta-inner">
+                            <tr>
+                                <td><strong>Unit Usaha</strong> : {{ $verifikasi->periode->unitUsaha->nama_unit_usaha }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Periode</strong> : {{ $verifikasi->periode->bulan }} {{ $verifikasi->periode->tahun }}</td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td class="meta-right">
+                        <table class="meta-inner" align="right">
+                            <tr>
+                                <td><strong>Status Dokumen</strong> : {{ $verifikasi->status_verifikasi }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tanggal Cetak</strong> : {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
 
             <table class="data">
                 <thead>

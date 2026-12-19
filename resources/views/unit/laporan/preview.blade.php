@@ -19,9 +19,16 @@
         .kop-text h1 { margin: 0; font-size: 22px; font-weight: 700; color: #163A5F; letter-spacing: 0.5px; }
         .kop-text p { margin: 4px 0 0 0; font-size: 11px; color: #334155; }
         .judul { text-align: center; font-size: 16px; font-weight: 700; color: #163A5F; text-decoration: underline; margin: 0 0 24px 0; }
-        .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; font-size: 13px; margin-bottom: 24px; }
-        .meta-grid strong { color: #163A5F; }
-        .text-right { text-align: right; }
+
+        .meta-outer { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 13px; }
+        .meta-outer > tbody > tr > td { border: none; padding: 0; vertical-align: top; width: 50%; }
+        .meta-inner { border-collapse: collapse; }
+        .meta-inner td { border: none; padding: 0 0 6px 0; font-size: 13px; line-height: 1.5; }
+        .meta-inner tr:last-child td { padding-bottom: 0; }
+        .meta-right { text-align: right; }
+        .meta-right .meta-inner { margin-left: auto; }
+        .meta-right .meta-inner td { text-align: left; }
+
         table.data { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 24px; }
         table.data th, table.data td { border: 1px solid #163A5F; padding: 8px 10px; }
         table.data th { background-color: #E9F1FF; color: #163A5F; font-weight: 600; text-align: center; }
@@ -58,16 +65,30 @@
 
             <h2 class="judul">LAPORAN PENCATATAN KEUANGAN</h2>
 
-            <div class="meta-grid">
-                <div>
-                    <p><strong>Unit Usaha</strong> : {{ $periode->unitUsaha->nama_unit_usaha }}</p>
-                    <p><strong>Periode</strong> : {{ $periode->bulan }} {{ $periode->tahun }}</p>
-                </div>
-                <div class="text-right">
-                    <p><strong>Status Dokumen</strong> : Disetujui</p>
-                    <p><strong>Tanggal Cetak</strong> : {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
-                </div>
-            </div>
+            <table class="meta-outer">
+                <tr>
+                    <td>
+                        <table class="meta-inner">
+                            <tr>
+                                <td><strong>Unit Usaha</strong> : {{ $periode->unitUsaha->nama_unit_usaha }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Periode</strong> : {{ $periode->bulan }} {{ $periode->tahun }}</td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td class="meta-right">
+                        <table class="meta-inner" align="right">
+                            <tr>
+                                <td><strong>Status Dokumen</strong> : Disetujui</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tanggal Cetak</strong> : {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
 
             <table class="data">
                 <thead>
