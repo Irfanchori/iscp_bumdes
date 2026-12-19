@@ -59,7 +59,7 @@
                 <strong>Unit Usaha</strong> : {{ $verifikasi->periode->unitUsaha->nama_unit_usaha }}<br>
                 <strong>Periode</strong> : {{ $verifikasi->periode->bulan }} {{ $verifikasi->periode->tahun }}
             </td>
-            <td width="50%">
+            <td width="50%" style="text-align: right;">
                 <strong>Status Dokumen</strong> : {{ $verifikasi->status_verifikasi }}<br>
                 <strong>Tanggal Cetak</strong> : {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}
             </td>

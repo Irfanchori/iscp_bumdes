@@ -21,11 +21,12 @@
         .judul { text-align: center; font-size: 16px; font-weight: 700; color: #163A5F; text-decoration: underline; margin: 0 0 24px 0; }
         .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; font-size: 13px; margin-bottom: 24px; }
         .meta-grid strong { color: #163A5F; }
+        .text-right { text-align: right; }
         table.data { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 24px; }
         table.data th, table.data td { border: 1px solid #163A5F; padding: 8px 10px; }
         table.data th { background-color: #E9F1FF; color: #163A5F; font-weight: 600; text-align: center; }
         table.data tfoot td { background-color: #F1F5F9; font-weight: 700; color: #163A5F; }
-        .text-right { text-align: right; font-variant-numeric: tabular-nums; }
+        .num-right { text-align: right; font-variant-numeric: tabular-nums; }
         .text-center { text-align: center; font-variant-numeric: tabular-nums; }
         .signature { width: 240px; margin-left: auto; text-align: center; font-size: 13px; margin-top: 32px; }
         .signature .space { height: 72px; }
@@ -62,7 +63,7 @@
                     <p><strong>Unit Usaha</strong> : {{ $periode->unitUsaha->nama_unit_usaha }}</p>
                     <p><strong>Periode</strong> : {{ $periode->bulan }} {{ $periode->tahun }}</p>
                 </div>
-                <div>
+                <div class="text-right">
                     <p><strong>Status Dokumen</strong> : Disetujui</p>
                     <p><strong>Tanggal Cetak</strong> : {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
                 </div>
@@ -87,9 +88,9 @@
                         <td class="text-center">{{ \Carbon\Carbon::parse($trx->tanggal)->format('d-m-Y') }}</td>
                         <td class="text-center">{{ $trx->no_bukti }}</td>
                         <td>{{ $trx->uraian }}</td>
-                        <td class="text-right">{{ $trx->pemasukan > 0 ? 'Rp ' . number_format($trx->pemasukan, 0, ',', '.') : '-' }}</td>
-                        <td class="text-right">{{ $trx->pengeluaran > 0 ? 'Rp ' . number_format($trx->pengeluaran, 0, ',', '.') : '-' }}</td>
-                        <td class="text-right">Rp {{ number_format($trx->saldo, 0, ',', '.') }}</td>
+                        <td class="num-right">{{ $trx->pemasukan > 0 ? 'Rp ' . number_format($trx->pemasukan, 0, ',', '.') : '-' }}</td>
+                        <td class="num-right">{{ $trx->pengeluaran > 0 ? 'Rp ' . number_format($trx->pengeluaran, 0, ',', '.') : '-' }}</td>
+                        <td class="num-right">Rp {{ number_format($trx->saldo, 0, ',', '.') }}</td>
                     </tr>
                     @empty
                     <tr>
@@ -100,9 +101,9 @@
                 <tfoot>
                     <tr>
                         <td colspan="4" class="text-center">TOTAL</td>
-                        <td class="text-right">Rp {{ number_format($totalPemasukan, 0, ',', '.') }}</td>
-                        <td class="text-right">Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}</td>
-                        <td class="text-right">Rp {{ number_format($totalPemasukan - $totalPengeluaran, 0, ',', '.') }}</td>
+                        <td class="num-right">Rp {{ number_format($totalPemasukan, 0, ',', '.') }}</td>
+                        <td class="num-right">Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}</td>
+                        <td class="num-right">Rp {{ number_format($totalPemasukan - $totalPengeluaran, 0, ',', '.') }}</td>
                     </tr>
                 </tfoot>
             </table>
