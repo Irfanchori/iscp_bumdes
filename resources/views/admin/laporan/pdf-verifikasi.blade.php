@@ -95,7 +95,10 @@
         <p>Yogyakarta, {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
         <p>Verifikator,</p>
         <br><br><br>
-        <p style="font-weight: 700; text-decoration: underline; color:#163A5F;">Sugi Muslimah, S.Pd</p>
+        @php
+            $verifikatorUtama = $laporans->first()->admin->nama_admin ?? 'Sugi Muslimah, S.Pd';
+        @endphp
+        <p style="font-weight: 700; text-decoration: underline; color:#163A5F;">{{ $verifikatorUtama }}</p>
     </div>
 
 </body>

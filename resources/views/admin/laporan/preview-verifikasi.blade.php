@@ -103,7 +103,12 @@
                 <p style="margin:0;">Yogyakarta, {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
                 <p style="margin:4px 0 0 0;">Verifikator,</p>
                 <div class="space"></div>
-                <p class="name" style="margin:0;">Sugi Muslimah, S.Pd</p>
+                <p class="name" style="margin:0;">
+                    @php
+                        $verifikatorUtama = $laporans->first()->admin->nama_admin ?? 'Sugi Muslimah, S.Pd';
+                    @endphp
+                    {{ $verifikatorUtama }}
+                </p>
             </div>
 
             <div class="actions">

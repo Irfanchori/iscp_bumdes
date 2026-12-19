@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Periode;
 use App\Models\Keuangan;
@@ -10,7 +9,6 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class UnitLaporanController extends Controller
 {
-    // 1. Daftar Laporan (Hanya yang Disetujui milik unit aktif)
     public function index()
     {
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
@@ -33,17 +31,15 @@ class UnitLaporanController extends Controller
         return view('unit.laporan.index', compact('periodes'));
     }
 
-    // 2. Preview Laporan (HTML Pratinjau)
     public function preview($id_periode)
     {
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
 
-        $periode = Periode::with(['unitUsaha', 'verifikasi'])
+        $periode = Periode::with(['unitUsaha', 'verifikasi.admin'])
                     ->where('id_unit_usaha', $unitId)
                     ->where('id_periode', $id_periode)
                     ->firstOrFail();
 
-        // Pastikan hanya periode yang disetujui yang bisa dicetak
         if (!$periode->verifikasi || $periode->verifikasi->status_verifikasi !== 'Disetujui') {
             return redirect('/unit/laporan')->with('error', 'Laporan periode ini belum disetujui oleh Admin.');
         }
@@ -58,12 +54,11 @@ class UnitLaporanController extends Controller
         return view('unit.laporan.preview', compact('periode', 'transaksis', 'totalPemasukan', 'totalPengeluaran'));
     }
 
-    // 3. Cetak PDF Laporan
     public function cetak($id_periode)
     {
         $unitId = Auth::guard('unit')->user()->id_unit_usaha;
 
-        $periode = Periode::with(['unitUsaha', 'verifikasi'])
+        $periode = Periode::with(['unitUsaha', 'verifikasi.admin'])
                     ->where('id_unit_usaha', $unitId)
                     ->where('id_periode', $id_periode)
                     ->firstOrFail();

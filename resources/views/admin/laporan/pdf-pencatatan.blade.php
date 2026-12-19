@@ -109,7 +109,7 @@
         <p>Yogyakarta, {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}</p>
         <p>Verifikator,</p>
         <br><br><br>
-        <p style="font-weight: 700; text-decoration: underline; color:#163A5F;">Sugi Muslimah, S.Pd</p>
+        <p style="font-weight: 700; text-decoration: underline; color:#163A5F;">{{ $verifikasi->admin->nama_admin ?? 'Sugi Muslimah, S.Pd' }}</p>
     </div>
 
 </body>

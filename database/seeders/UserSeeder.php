@@ -13,9 +13,9 @@ class UserSeeder extends Seeder
     {
         // 1. Buat Akun Admin
         Admin::create([
-            'nama_admin' => 'Sugi Muslimah',
+            'nama_admin' => 'Sugi Muslimah, S.Pd',
             'username' => 'sugiadm',
-            'password' => Hash::make('password123'), // Password: password123
+            'password' => Hash::make('password123'),
             'email' => 'sugi@bumdes.com',
             'no_tlpn' => '081234567890'
         ]);
@@ -43,7 +43,7 @@ class UserSeeder extends Seeder
             UnitUsaha::create([
                 'nama_unit_usaha' => $unit,
                 'alamat_unit_usaha' => 'Jl. Candi Ijo, Sambirejo, Prambanan, Sleman',
-                'username' => strtolower(str_replace(' ', '', $unit)), // contoh: tebingbreksi
+                'username' => strtolower(str_replace(' ', '', $unit)),
                 'password' => Hash::make('password123'),
                 'email' => strtolower(str_replace(' ', '', $unit)) . '@bumdes.com',
                 'no_tlpn' => '08120000000' . ($index + 1)
