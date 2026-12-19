@@ -64,6 +64,7 @@
                         <th class="py-3 px-4 font-semibold">Periode</th>
                         <th class="py-3 px-4 font-semibold text-center">Status</th>
                         <th class="py-3 px-4 font-semibold text-center">Tanggal Verifikasi</th>
+                        <th class="py-3 px-4 font-semibold text-center">Verifikator</th>
                         <th class="py-3 px-4 font-semibold">Catatan</th>
                     </tr>
                 </thead>
@@ -83,11 +84,14 @@
                         <td class="py-3 px-4 text-center text-slate-600 num-tabular">
                             {{ $laporan->tanggal_verifikasi ? \Carbon\Carbon::parse($laporan->tanggal_verifikasi)->format('d-m-Y') : '-' }}
                         </td>
+                        <td class="py-3 px-4 text-center text-slate-700 font-medium">
+                            {{ $laporan->admin->nama_admin ?? '-' }}
+                        </td>
                         <td class="py-3 px-4 text-slate-600 max-w-xs truncate" title="{{ $laporan->catatan_verifikasi }}">{{ $laporan->catatan_verifikasi ?? '-' }}</td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="text-center py-6 text-slate-500">Tidak ada data verifikasi pada rentang periode {{ $periodeLabel }}.</td>
+                        <td colspan="7" class="text-center py-6 text-slate-500">Tidak ada data verifikasi pada rentang periode {{ $periodeLabel }}.</td>
                     </tr>
                     @endforelse
                 </tbody>
