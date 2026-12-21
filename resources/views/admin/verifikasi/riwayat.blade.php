@@ -11,7 +11,7 @@
             <input type="text" id="searchRiwayat" onkeyup="filterTable('searchRiwayat', 'tableRiwayat')"
                    placeholder="Cari unit usaha, periode, status, tanggal, atau catatan..."
                    class="input pl-9 text-sm">
-            <span class="absolute left-3 top-2.5 text-outline text-sm">🔍</span>
+            <x-icon name="search" class="w-4 h-4 absolute left-3 top-3 text-outline" />
         </div>
 
         <div class="overflow-x-auto">
@@ -54,7 +54,7 @@
         <div class="mt-5">
             <a href="/admin/verifikasi"
                class="btn btn-outline !border-coral !text-coral hover:!bg-coral-container !py-1.5 !px-3 !text-xs">
-                ← Kembali
+                <x-icon name="arrow-left" class="w-3.5 h-3.5" /> Kembali
             </a>
         </div>
     </div>

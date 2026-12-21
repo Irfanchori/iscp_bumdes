@@ -19,7 +19,10 @@
         </div>
         <div>
             <p class="text-sm font-bold text-primary">Nama Unit Usaha: {{ $unit->nama_unit_usaha }}</p>
-            <p class="text-xs text-slate-500 mt-0.5">📍 Alamat: {{ $unit->alamat_unit_usaha }}</p>
+            <p class="text-xs text-slate-500 mt-0.5 inline-flex items-center gap-1.5">
+                <x-icon name="map-pin" class="w-3.5 h-3.5 text-outline" />
+                Alamat: {{ $unit->alamat_unit_usaha }}
+            </p>
         </div>
     </div>
 

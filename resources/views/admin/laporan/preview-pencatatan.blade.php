@@ -26,7 +26,6 @@
         .kop-text p { margin: 4px 0 0 0; font-size: 11px; color: #334155; }
         .judul { text-align: center; font-size: 16px; font-weight: 700; color: #163A5F; text-decoration: underline; margin: 0 0 24px 0; }
 
-        /* Metadata 2 kolom simetris */
         .meta-outer { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 13px; color: #1e293b; }
         .meta-outer > tbody > tr > td { border: none; padding: 0; vertical-align: top; width: 50%; }
         .meta-inner { border-collapse: collapse; }
@@ -51,6 +50,7 @@
         .btn-outline-danger:hover { background: #FEE2E2; }
         .btn-primary { background: #163A5F; border: 1px solid #163A5F; color: #FFFFFF; }
         .btn-primary:hover { background: #1E4B7A; }
+        .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
     </style>
 </head>
 <body>
@@ -75,7 +75,6 @@
 
             <h2 class="judul">LAPORAN PENCATATAN KEUANGAN</h2>
 
-            <!-- Metadata (2 baris sejajar kiri-kanan) -->
             <table class="meta-outer">
                 <tr>
                     <td>
@@ -148,8 +147,12 @@
             </div>
 
             <div class="actions">
-                <a href="/admin/laporan-pencatatan" class="btn btn-outline-danger">← Kembali</a>
-                <a href="/admin/laporan-pencatatan/{{ $verifikasi->id_verifikasi }}/cetak" target="_blank" class="btn btn-primary">🖨️ Cetak PDF</a>
+                <a href="/admin/laporan-pencatatan" class="btn btn-outline-danger">
+                    <x-icon name="arrow-left" /> Kembali
+                </a>
+                <a href="/admin/laporan-pencatatan/{{ $verifikasi->id_verifikasi }}/cetak" target="_blank" class="btn btn-primary">
+                    <x-icon name="printer" /> Cetak PDF
+                </a>
             </div>
         </div>
     </div>

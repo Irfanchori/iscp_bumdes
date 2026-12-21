@@ -37,6 +37,7 @@
         .btn-outline-danger:hover { background: #FEE2E2; }
         .btn-primary { background: #163A5F; border: 1px solid #163A5F; color: #FFFFFF; }
         .btn-primary:hover { background: #1E4B7A; }
+        .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
     </style>
 </head>
 <body>
@@ -109,8 +110,12 @@
             </div>
 
             <div class="actions">
-                <a href="/admin/laporan-verifikasi?bulan_mulai={{ request('bulan_mulai', 'Januari') }}&tahun_mulai={{ request('tahun_mulai', date('Y')) }}&bulan_selesai={{ request('bulan_selesai', 'Desember') }}&tahun_selesai={{ request('tahun_selesai', date('Y')) }}" class="btn btn-outline-danger">← Kembali</a>
-                <a href="/admin/laporan-verifikasi/cetak?{{ $queryParams }}" target="_blank" class="btn btn-primary">🖨️ Cetak PDF</a>
+                <a href="/admin/laporan-verifikasi?bulan_mulai={{ request('bulan_mulai', 'Januari') }}&tahun_mulai={{ request('tahun_mulai', date('Y')) }}&bulan_selesai={{ request('bulan_selesai', 'Desember') }}&tahun_selesai={{ request('tahun_selesai', date('Y')) }}" class="btn btn-outline-danger">
+                    <x-icon name="arrow-left" /> Kembali
+                </a>
+                <a href="/admin/laporan-verifikasi/cetak?{{ $queryParams }}" target="_blank" class="btn btn-primary">
+                    <x-icon name="printer" /> Cetak PDF
+                </a>
             </div>
         </div>
     </div>

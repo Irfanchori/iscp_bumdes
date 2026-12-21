@@ -17,7 +17,10 @@
         </div>
         <div>
             <p class="text-[11px] text-outline uppercase font-semibold tracking-[0.4px]">Periode</p>
-            <p class="text-base font-bold text-primary mt-1">📅 {{ $periode->bulan }} {{ $periode->tahun }}</p>
+            <p class="text-base font-bold text-primary mt-1 inline-flex items-center gap-1.5">
+                <x-icon name="calendar" class="w-4 h-4 text-secondary" />
+                {{ $periode->bulan }} {{ $periode->tahun }}
+            </p>
         </div>
         <div>
             <p class="text-[11px] text-outline uppercase font-semibold tracking-[0.4px]">Status Verifikasi</p>
@@ -83,7 +86,7 @@
         <div class="mt-5">
             <a href="/admin/pencatatan/unit/{{ $periode->id_unit_usaha }}"
                class="btn btn-outline !border-coral !text-coral hover:!bg-coral-container !py-1.5 !px-3 !text-xs">
-                ← Kembali
+                <x-icon name="arrow-left" class="w-3.5 h-3.5" /> Kembali
             </a>
         </div>
     </div>

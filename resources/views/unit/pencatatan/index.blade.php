@@ -22,13 +22,13 @@
         <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-4">
             <h3 class="text-lg font-bold text-primary">Daftar Periode</h3>
             <a href="/unit/pencatatan/create" class="btn btn-primary w-full sm:w-auto">
-                + Buat Periode Baru
+                <x-icon name="plus" class="w-4 h-4" /> Buat Periode Baru
             </a>
         </div>
 
         <div class="mb-4 w-full sm:w-80 relative">
             <input type="text" id="searchPeriodeUnit" placeholder="Cari periode..." class="input pl-9 text-sm">
-            <span class="absolute left-3 top-2.5 text-outline text-sm">🔍</span>
+            <x-icon name="search" class="w-4 h-4 absolute left-3 top-3 text-outline" />
         </div>
 
         <div class="overflow-x-auto">
@@ -64,7 +64,7 @@
                         <td class="py-3 px-4 text-center">
                             <a href="/unit/pencatatan/{{ $periode->id_periode }}"
                                class="btn btn-outline !py-1.5 !px-3 !text-xs whitespace-nowrap">
-                                <span>👁️</span> Lihat Data
+                                <x-icon name="eye" class="w-3.5 h-3.5" /> Lihat Data
                             </a>
                         </td>
                     </tr>
@@ -133,9 +133,7 @@
                     const prevBtn = document.createElement('button');
                     prevBtn.type = 'button';
                     prevBtn.innerHTML = '&lt;';
-                    prevBtn.className = `${base} ${currentPage === 1
-                        ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed'
-                        : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
+                    prevBtn.className = `${base} ${currentPage === 1 ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed' : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
                     if (currentPage > 1) prevBtn.onclick = () => { currentPage--; update(); };
                     controlsEl.appendChild(prevBtn);
 
@@ -155,9 +153,7 @@
                     const nextBtn = document.createElement('button');
                     nextBtn.type = 'button';
                     nextBtn.innerHTML = '&gt;';
-                    nextBtn.className = `${base} ${currentPage === totalPages
-                        ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed'
-                        : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
+                    nextBtn.className = `${base} ${currentPage === totalPages ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed' : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
                     if (currentPage < totalPages) nextBtn.onclick = () => { currentPage++; update(); };
                     controlsEl.appendChild(nextBtn);
                 }
