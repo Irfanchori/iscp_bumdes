@@ -26,42 +26,35 @@
         </div>
     </div>
 
-    <!-- Kartu Identitas Unit Usaha (Interaktif -> Profil Unit Usaha) -->
+    <!-- Kartu Identitas Unit Usaha (Interaktif -> Profil Unit Usaha, tanpa teks "Kelola Profil") -->
     <a href="/unit/profil"
-       class="card card-interactive p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+       class="card card-interactive p-5 mb-6 flex items-start sm:items-center gap-4 group"
        title="Lihat & perbarui Profil Unit Usaha">
-        <div class="flex items-start sm:items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center text-2xl shrink-0 transition duration-150 group-hover:scale-105">
-                🏢
-            </div>
-            <div>
-                <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px] mb-1">
-                    Identitas Unit Usaha
-                </p>
-                <h3 class="text-base font-bold text-primary leading-snug">
-                    {{ $unit->nama_unit_usaha }}
-                </h3>
-                <p class="text-xs text-slate-500 mt-1">
-                    📍 {{ $unit->alamat_unit_usaha }}
-                </p>
-
-                <div class="flex flex-wrap items-center gap-2 mt-2.5">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-slate-600 text-[11px] font-medium">
-                        <span>👤</span> {{ $unit->username }}
-                    </span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-slate-600 text-[11px] font-medium">
-                        <span>✉️</span> {{ $unit->email }}
-                    </span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-slate-600 text-[11px] font-medium num-tabular">
-                        <span>📞</span> {{ $unit->no_tlpn }}
-                    </span>
-                </div>
-            </div>
+        <div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center text-2xl shrink-0 transition duration-150 group-hover:scale-105">
+            🏢
         </div>
+        <div>
+            <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px] mb-1">
+                Identitas Unit Usaha
+            </p>
+            <h3 class="text-base font-bold text-primary leading-snug">
+                {{ $unit->nama_unit_usaha }}
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">
+                📍 {{ $unit->alamat_unit_usaha }}
+            </p>
 
-        <div class="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold text-secondary group-hover:text-primary transition duration-150 self-start sm:self-center">
-            <span>Kelola Profil</span>
-            <span class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+            <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-slate-600 text-[11px] font-medium">
+                    <span>👤</span> {{ $unit->username }}
+                </span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-slate-600 text-[11px] font-medium">
+                    <span>✉️</span> {{ $unit->email }}
+                </span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-slate-600 text-[11px] font-medium num-tabular">
+                    <span>📞</span> {{ $unit->no_tlpn }}
+                </span>
+            </div>
         </div>
     </a>
 
