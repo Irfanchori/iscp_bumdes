@@ -26,7 +26,7 @@
         </div>
     </div>
 
-    <!-- Kartu Identitas Unit Usaha (Interaktif -> Profil Unit Usaha, tanpa teks "Kelola Profil") -->
+    <!-- Kartu Identitas Unit Usaha (Interaktif -> Profil Unit Usaha) -->
     <a href="/unit/profil"
        class="card card-interactive p-5 mb-6 flex items-start sm:items-center gap-4 group"
        title="Lihat & perbarui Profil Unit Usaha">
@@ -58,11 +58,13 @@
         </div>
     </a>
 
-    <!-- 4 Kartu Ringkasan Realtime -->
+    <!-- 4 Kartu Ringkasan Realtime (Clickable) -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div class="card p-5 flex justify-between items-center">
+
+        <!-- Status Laporan Bulan Ini -> Riwayat -->
+        <a href="/unit/riwayat" class="card card-interactive p-5 flex justify-between items-center group">
             <div>
-                <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px]">Status Laporan {{ $bulanIni }}</p>
+                <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px] group-hover:text-secondary transition">Status Laporan {{ $bulanIni }}</p>
                 <div class="mt-2.5">
                     @if($statusLaporan === 'Disetujui')
                         <span class="badge badge-success"><span>●</span> Disetujui</span>
@@ -77,32 +79,35 @@
                     @endif
                 </div>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-xl">📊</div>
-        </div>
+            <div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-xl transition group-hover:scale-105">📊</div>
+        </a>
 
-        <div class="card p-5 flex justify-between items-center">
+        <!-- Total Transaksi Dicatat -> Input Data Keuangan -->
+        <a href="/unit/pencatatan" class="card card-interactive p-5 flex justify-between items-center group">
             <div>
-                <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px]">Total Transaksi Dicatat</p>
+                <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px] group-hover:text-secondary transition">Total Transaksi Dicatat</p>
                 <h3 class="text-2xl font-bold text-primary mt-2 num-tabular">{{ $totalTransaksi }} <span class="text-xs font-semibold text-slate-500">Transaksi</span></h3>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-secondary-container text-secondary flex items-center justify-center text-xl">💵</div>
-        </div>
+            <div class="w-11 h-11 rounded-xl bg-secondary-container text-secondary flex items-center justify-center text-xl transition group-hover:scale-105">💵</div>
+        </a>
 
-        <div class="card p-5 flex justify-between items-center">
+        <!-- Total Pendapatan -> Input Data Keuangan -->
+        <a href="/unit/pencatatan" class="card card-interactive p-5 flex justify-between items-center group">
             <div>
-                <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px]">Total Pendapatan ({{ $bulanIni }})</p>
+                <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px] group-hover:text-emerald transition">Total Pendapatan ({{ $bulanIni }})</p>
                 <h3 class="text-xl font-bold text-emerald mt-2 num-tabular">Rp {{ number_format($totalPendapatan, 0, ',', '.') }}</h3>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-emerald-container text-emerald flex items-center justify-center text-xl">📈</div>
-        </div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-container text-emerald flex items-center justify-center text-xl transition group-hover:scale-105">📈</div>
+        </a>
 
-        <div class="card p-5 flex justify-between items-center">
+        <!-- Total Pengeluaran -> Input Data Keuangan -->
+        <a href="/unit/pencatatan" class="card card-interactive p-5 flex justify-between items-center group">
             <div>
-                <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px]">Total Pengeluaran ({{ $bulanIni }})</p>
+                <p class="text-[11px] font-semibold text-outline uppercase tracking-[0.4px] group-hover:text-coral transition">Total Pengeluaran ({{ $bulanIni }})</p>
                 <h3 class="text-xl font-bold text-coral mt-2 num-tabular">Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}</h3>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-coral-container text-coral flex items-center justify-center text-xl">📉</div>
-        </div>
+            <div class="w-11 h-11 rounded-xl bg-coral-container text-coral flex items-center justify-center text-xl transition group-hover:scale-105">📉</div>
+        </a>
     </div>
 
     <!-- Grafik Analitik Unit Usaha -->
