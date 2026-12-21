@@ -1,9 +1,29 @@
 @extends('layouts.unit')
 
 @section('content')
-    <div class="mb-6">
-        <h2 class="text-2xl font-bold text-primary">Selamat Datang, {{ $unit->nama_unit_usaha }}!</h2>
-        <p class="text-slate-500 text-sm mt-1">Ini adalah halaman dashboard pencatatan keuangan unit usaha Anda.</p>
+    <!-- Banner Sapaan Unit Usaha -->
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-text via-emerald to-emerald-text text-white p-6 sm:p-8 mb-8 shadow-card">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10"></div>
+        <div class="absolute right-24 -bottom-16 w-40 h-40 rounded-full bg-white/5"></div>
+
+        <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div class="max-w-xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide mb-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
+                    Pengelola Unit Usaha
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold leading-snug">
+                    Selamat Datang, {{ $unit->nama_unit_usaha }}
+                </h2>
+                <p class="text-sm text-white/80 mt-2">
+                    Kelola pencatatan keuangan operasional unit usaha Anda dengan tertib.
+                </p>
+            </div>
+
+            <div class="shrink-0 bg-white rounded-2xl p-3 shadow-card-hover self-start sm:self-center">
+                <img src="{{ asset('images/logo-bumdes.png') }}" alt="Logo BUMDes Sambimulyo" class="h-16 sm:h-20 w-auto object-contain">
+            </div>
+        </div>
     </div>
 
     <!-- Banner Identitas Unit Usaha -->
@@ -62,7 +82,7 @@
         </div>
     </div>
 
-    <!-- Grafik Analitik Unit Usaha (Tahap 2) -->
+    <!-- Grafik Analitik Unit Usaha -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         <!-- Tren Pendapatan vs Pengeluaran -->
         <div class="card p-6 lg:col-span-2">

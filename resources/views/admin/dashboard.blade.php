@@ -1,9 +1,29 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="mb-6">
-        <h2 class="text-2xl font-bold text-primary">Dashboard Admin</h2>
-        <p class="text-slate-500 text-sm mt-1">Ringkasan Sistem Informasi Pencatatan dan Verifikasi Keuangan BUMDes.</p>
+    <!-- Banner Sapaan Admin -->
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary via-primary to-secondary text-white p-6 sm:p-8 mb-8 shadow-card">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10"></div>
+        <div class="absolute right-24 -bottom-16 w-40 h-40 rounded-full bg-white/5"></div>
+
+        <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div class="max-w-xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide mb-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald inline-block"></span>
+                    Admin BUMDes
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold leading-snug">
+                    Selamat Datang, {{ Auth::guard('admin')->user()->nama_admin }}
+                </h2>
+                <p class="text-sm text-white/80 mt-2">
+                    Pantau pencatatan, verifikasi keuangan, dan laporan operasional BUMDes Sambimulyo.
+                </p>
+            </div>
+
+            <div class="shrink-0 bg-white rounded-2xl p-3 shadow-card-hover self-start sm:self-center">
+                <img src="{{ asset('images/logo-bumdes.png') }}" alt="Logo BUMDes Sambimulyo" class="h-16 sm:h-20 w-auto object-contain">
+            </div>
+        </div>
     </div>
 
     <!-- Statistik Cards -->
@@ -36,7 +56,7 @@
         </a>
     </div>
 
-    <!-- Grafik Analitik (Tahap 2) -->
+    <!-- Grafik Analitik -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         <!-- Tren Keuangan Unit Usaha -->
         <div class="card p-6 lg:col-span-2">
