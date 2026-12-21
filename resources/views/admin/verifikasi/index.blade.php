@@ -6,9 +6,8 @@
             <h2 class="text-2xl font-bold text-primary">Verifikasi Keuangan</h2>
             <p class="text-slate-500 text-sm mt-1">Menampilkan aktivitas pencatatan keuangan yang sedang menunggu verifikasi admin.</p>
         </div>
-        <a href="/admin/verifikasi/riwayat"
-           class="btn btn-outline">
-            <span>🕘</span> Riwayat Verifikasi Keuangan
+        <a href="/admin/verifikasi/riwayat" class="btn btn-outline">
+            <x-icon name="clock" class="w-4 h-4" /> Riwayat Verifikasi Keuangan
         </a>
     </div>
 
@@ -23,7 +22,7 @@
             <input type="text" id="searchVerifikasi" onkeyup="filterTable('searchVerifikasi', 'tableVerifikasi')"
                    placeholder="Cari unit usaha, periode, atau tanggal..."
                    class="input pl-9 text-sm">
-            <span class="absolute left-3 top-2.5 text-outline text-sm">🔍</span>
+            <x-icon name="search" class="w-4 h-4 absolute left-3 top-3 text-outline" />
         </div>
 
         <div class="overflow-x-auto">
@@ -49,7 +48,7 @@
                         <td class="py-3 px-4 text-center">
                             <a href="/admin/verifikasi/{{ $v->id_verifikasi }}/show"
                                class="btn btn-outline !py-1.5 !px-3 !text-xs">
-                                <span>👁️</span> Lihat Semua Data
+                                <x-icon name="eye" class="w-3.5 h-3.5" /> Lihat Semua Data
                             </a>
                         </td>
                     </tr>

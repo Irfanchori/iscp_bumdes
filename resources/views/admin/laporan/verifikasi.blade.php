@@ -36,7 +36,7 @@
             </div>
             <div>
                 <button type="submit" class="btn btn-primary w-full">
-                    Terapkan Filter
+                    <x-icon name="funnel" class="w-4 h-4" /> Terapkan Filter
                 </button>
             </div>
         </form>
@@ -48,7 +48,7 @@
             </p>
             <a href="/admin/laporan-verifikasi/preview?bulan_mulai={{ $bulanMulai }}&tahun_mulai={{ $tahunMulai }}&bulan_selesai={{ $bulanSelesai }}&tahun_selesai={{ $tahunSelesai }}"
                class="btn btn-primary !text-xs">
-                <span>🖨️</span> Preview & Cetak Rekap ({{ $periodeLabel }})
+                <x-icon name="printer" class="w-4 h-4" /> Preview & Cetak Rekap ({{ $periodeLabel }})
             </a>
         </div>
     </div>

@@ -8,7 +8,7 @@
         </div>
         <a href="/admin/verifikasi"
            class="btn btn-outline !border-coral !text-coral hover:!bg-coral-container !py-1.5 !px-3 !text-xs shrink-0">
-            ← Kembali
+            <x-icon name="arrow-left" class="w-3.5 h-3.5" /> Kembali
         </a>
     </div>
 
@@ -79,10 +79,10 @@
 
             <div class="flex justify-end space-x-3 border-t border-outline-variant pt-4">
                 <button type="submit" name="status_verifikasi" value="Ditolak" class="btn btn-destructive">
-                    <span>✖</span> Ditolak
+                    <x-icon name="x-mark" class="w-4 h-4" /> Ditolak
                 </button>
                 <button type="submit" name="status_verifikasi" value="Disetujui" class="btn btn-primary">
-                    <span>✔</span> Disetujui
+                    <x-icon name="check" class="w-4 h-4" /> Disetujui
                 </button>
             </div>
         </form>

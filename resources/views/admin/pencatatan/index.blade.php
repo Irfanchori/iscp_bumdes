@@ -11,7 +11,7 @@
             <input type="text" id="searchUnitPencatatan" onkeyup="filterTable('searchUnitPencatatan', 'tablePencatatanUnit')"
                    placeholder="Cari unit usaha..."
                    class="input pl-9 text-sm">
-            <span class="absolute left-3 top-2.5 text-outline text-sm">🔍</span>
+            <x-icon name="search" class="w-4 h-4 absolute left-3 top-3 text-outline" />
         </div>
 
         <div class="overflow-x-auto">
@@ -33,7 +33,7 @@
                         <td class="py-3 px-4 text-center">
                             <a href="/admin/pencatatan/unit/{{ $unit->id_unit_usaha }}"
                                class="btn btn-outline !py-1.5 !px-3 !text-xs">
-                                <span>👁️</span> Lihat Data Keuangan
+                                <x-icon name="eye" class="w-3.5 h-3.5" /> Lihat Data Keuangan
                             </a>
                         </td>
                     </tr>

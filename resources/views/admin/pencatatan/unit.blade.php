@@ -8,14 +8,14 @@
         </div>
         <a href="/admin/pencatatan"
            class="btn btn-outline !border-coral !text-coral hover:!bg-coral-container !py-1.5 !px-3 !text-xs shrink-0">
-            ← Kembali ke Daftar Unit
+            <x-icon name="arrow-left" class="w-3.5 h-3.5" /> Kembali ke Daftar Unit
         </a>
     </div>
 
     <!-- Info Card Identitas Unit Usaha -->
     <div class="card p-5 mb-6 flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center text-xl font-bold">
-            🏢
+        <div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center">
+            <x-icon name="building" class="w-6 h-6" />
         </div>
         <div>
             <p class="text-sm font-bold text-primary">Nama Unit Usaha: {{ $unit->nama_unit_usaha }}</p>
@@ -28,7 +28,7 @@
             <input type="text" id="searchPeriode"
                    placeholder="Cari periode..."
                    class="input pl-9 text-sm">
-            <span class="absolute left-3 top-2.5 text-outline text-sm">🔍</span>
+            <x-icon name="search" class="w-4 h-4 absolute left-3 top-3 text-outline" />
         </div>
 
         <div class="overflow-x-auto">
@@ -58,7 +58,7 @@
                         <td class="py-3 px-4 text-center">
                             <a href="/admin/pencatatan/periode/{{ $periode->id_periode }}"
                                class="inline-flex items-center gap-1 text-secondary hover:text-primary font-semibold text-xs transition duration-150 cursor-pointer">
-                                👁️ Lihat
+                                <x-icon name="eye" class="w-3.5 h-3.5" /> Lihat
                             </a>
                         </td>
                     </tr>

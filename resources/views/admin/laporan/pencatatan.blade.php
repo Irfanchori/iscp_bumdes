@@ -11,7 +11,7 @@
             <input type="text" id="searchLaporanPencatatan" onkeyup="filterTable('searchLaporanPencatatan', 'tableLaporanPencatatan')"
                    placeholder="Cari unit usaha atau periode..."
                    class="input pl-9 text-sm">
-            <span class="absolute left-3 top-2.5 text-outline text-sm">🔍</span>
+            <x-icon name="search" class="w-4 h-4 absolute left-3 top-3 text-outline" />
         </div>
 
         <div class="overflow-x-auto">
@@ -41,7 +41,7 @@
                         <td class="py-3 px-4 text-center">
                             <a href="/admin/laporan-pencatatan/{{ $laporan->id_verifikasi }}/preview"
                                class="btn btn-primary !py-1.5 !px-3 !text-xs">
-                                <span>📄</span> Preview / Export PDF
+                                <x-icon name="document-text" class="w-3.5 h-3.5" /> Preview / Export PDF
                             </a>
                         </td>
                     </tr>

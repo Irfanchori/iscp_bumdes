@@ -18,11 +18,11 @@
                 <input type="text" id="searchUnit" onkeyup="filterTable('searchUnit', 'tableUnit')"
                        placeholder="Cari data unit usaha..."
                        class="input pl-9 text-sm">
-                <span class="absolute left-3 top-2.5 text-outline text-sm">🔍</span>
+                <x-icon name="search" class="w-4 h-4 absolute left-3 top-3 text-outline" />
             </div>
 
             <a href="/admin/data-unit/create" class="btn btn-primary w-full sm:w-auto">
-                + Tambah Data
+                <x-icon name="plus" class="w-4 h-4" /> Tambah Data
             </a>
         </div>
 
@@ -56,10 +56,10 @@
                         <td class="py-3 px-4 text-sm text-center">
                             <div class="flex justify-center items-center gap-3">
                                 <a href="/admin/data-unit/{{ $unit->id_unit_usaha }}/edit" class="text-secondary hover:text-primary transition cursor-pointer" title="Edit">
-                                    ✏️
+                                    <x-icon name="pencil" class="w-4 h-4" />
                                 </a>
                                 <button type="button" onclick="openDeleteModal('/admin/data-unit/{{ $unit->id_unit_usaha }}')" class="text-coral hover:text-coral-hover transition cursor-pointer" title="Hapus">
-                                    🗑️
+                                    <x-icon name="trash" class="w-4 h-4" />
                                 </button>
                             </div>
                         </td>
@@ -83,7 +83,7 @@
         <div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 shadow-card-hover border border-outline-variant">
             <div class="text-center">
                 <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-coral-container mb-4">
-                    <span class="text-3xl text-coral">⚠️</span>
+                    <x-icon name="exclamation-triangle" class="w-8 h-8 text-coral" />
                 </div>
                 <h3 class="text-xl font-bold text-primary mb-2">Konfirmasi Hapus</h3>
                 <p class="text-sm text-slate-500 mb-6 leading-relaxed">Apakah Anda yakin ingin menghapus data unit usaha ini? Tindakan ini tidak dapat dibatalkan.</p>
