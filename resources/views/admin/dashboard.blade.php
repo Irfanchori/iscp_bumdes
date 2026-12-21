@@ -9,7 +9,7 @@
         <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div class="max-w-xl">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide mb-3">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald inline-block"></span>
+                    <x-icon name="shield-check" class="w-4 h-4" />
                     Admin BUMDes
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-bold leading-snug">
@@ -34,7 +34,9 @@
                 <h3 class="text-3xl font-bold text-primary mt-2 num-tabular">{{ $totalUnit }} <span class="text-base font-semibold text-slate-500">Unit</span></h3>
                 <p class="text-xs font-medium text-emerald mt-1.5">Semua unit aktif</p>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center text-2xl transition group-hover:scale-105">🏢</div>
+            <div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center transition group-hover:scale-105">
+                <x-icon name="building" class="w-6 h-6" />
+            </div>
         </a>
 
         <a href="/admin/pencatatan" class="card card-interactive p-6 flex justify-between items-center group">
@@ -43,7 +45,9 @@
                 <h3 class="text-3xl font-bold text-primary mt-2 num-tabular">{{ $totalKeuangan }} <span class="text-base font-semibold text-slate-500">Data</span></h3>
                 <p class="text-xs font-medium text-secondary mt-1.5">Seluruh transaksi tercatat</p>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center text-2xl transition group-hover:scale-105">💵</div>
+            <div class="w-12 h-12 rounded-xl bg-secondary-container text-secondary flex items-center justify-center transition group-hover:scale-105">
+                <x-icon name="banknotes" class="w-6 h-6" />
+            </div>
         </a>
 
         <a href="/admin/verifikasi" class="card card-interactive p-6 flex justify-between items-center group">
@@ -52,7 +56,9 @@
                 <h3 class="text-3xl font-bold text-amber mt-2 num-tabular">{{ $verifikasiMenunggu }} <span class="text-base font-semibold text-slate-500">Data</span></h3>
                 <p class="text-xs font-medium text-amber-text mt-1.5">Perlu ditindaklanjuti</p>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-amber-container text-amber flex items-center justify-center text-2xl transition group-hover:scale-105">⏳</div>
+            <div class="w-12 h-12 rounded-xl bg-amber-container text-amber flex items-center justify-center transition group-hover:scale-105">
+                <x-icon name="clock" class="w-6 h-6" />
+            </div>
         </a>
     </div>
 
