@@ -31,6 +31,18 @@
         </div>
     @endif
 
+    @php
+        $jumlahPerluRevisi = $transaksis->where('perlu_revisi', true)->count();
+        $statusDitolak = $periode->verifikasi && $periode->verifikasi->status_verifikasi === 'Ditolak';
+    @endphp
+
+    @if($statusDitolak && $jumlahPerluRevisi > 0)
+        <div class="bg-coral-container border border-coral/40 text-coral-text px-4 py-3 rounded-lg mb-4 text-sm flex items-start gap-2">
+            <x-icon name="exclamation-triangle" class="w-4 h-4 shrink-0 mt-0.5" />
+            <span>Admin menandai <strong>{{ $jumlahPerluRevisi }} transaksi</strong> yang perlu direvisi (ditandai blok merah). Silakan perbaiki lalu klik <strong>Kirim</strong> ulang.</span>
+        </div>
+    @endif
+
     <!-- Info Metadata -->
     <div class="card p-4 mb-6 flex flex-wrap justify-between items-center gap-4">
         <div>
@@ -90,12 +102,22 @@
                     @php
                         $isBaru = (session('last_transaksi_id') == $trx->id_keuangan);
                         $isDraft = is_null($trx->submitted_at);
+                        $isRevisi = (bool) ($trx->perlu_revisi ?? false);
                     @endphp
-                    <tr class="border-b border-outline-variant text-sm transition duration-150 {{ $isBaru ? 'bg-secondary-container/40' : 'hover:bg-surface-container-low' }}">
-                        <td class="py-3 px-4 text-slate-800 num-tabular">{{ \Carbon\Carbon::parse($trx->tanggal)->format('d-m-Y') }}</td>
+                    <tr class="border-b border-outline-variant text-sm transition duration-150
+                        {{ $isRevisi ? 'bg-coral-container/40 hover:bg-coral-container/60 border-l-4 border-l-coral' : ($isBaru ? 'bg-secondary-container/40' : 'hover:bg-surface-container-low') }}">
+                        <td class="py-3 px-4 text-slate-800 num-tabular whitespace-nowrap">
+                            @if($isRevisi)
+                                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-coral text-white font-bold text-[11px] mr-1.5 align-middle" title="Perlu revisi">!</span>
+                            @endif
+                            {{ \Carbon\Carbon::parse($trx->tanggal)->format('d-m-Y') }}
+                        </td>
                         <td class="py-3 px-4 text-secondary font-semibold">{{ $trx->no_bukti }}</td>
                         <td class="py-3 px-4 text-slate-600">
                             {{ $trx->uraian }}
+                            @if($isRevisi)
+                                <span class="ml-1.5 bg-coral text-white text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Perlu Revisi</span>
+                            @endif
                             @if($isBaru)
                                 <span class="ml-1.5 bg-secondary text-white text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">BARU</span>
                             @endif

@@ -34,7 +34,6 @@ class AdminVerifikasiController extends Controller
     {
         $verifikasi = Verifikasi::with(['periode.unitUsaha'])->findOrFail($id_verifikasi);
         
-        // Admin hanya melihat transaksi yang sudah terkirim (snapshot terakhir)
         $transaksis = Keuangan::where('id_periode', $verifikasi->id_periode)
                         ->whereNotNull('submitted_at')
                         ->orderBy('id_keuangan', 'asc')
@@ -48,12 +47,38 @@ class AdminVerifikasiController extends Controller
 
     public function process(Request $request, $id_verifikasi)
     {
+        $verifikasi = Verifikasi::findOrFail($id_verifikasi);
+
         $request->validate([
             'status_verifikasi' => 'required|in:Disetujui,Ditolak',
-            'catatan_verifikasi' => 'nullable|string'
+            'catatan_verifikasi' => 'nullable|string',
+            'revisi_ids' => 'nullable|array',
+            'revisi_ids.*' => 'integer',
         ]);
 
-        $verifikasi = Verifikasi::findOrFail($id_verifikasi);
+        if ($request->status_verifikasi === 'Ditolak') {
+            $catatan = trim((string) $request->input('catatan_verifikasi', ''));
+            $revisiIds = $request->input('revisi_ids', []);
+            if (empty($revisiIds) && $catatan === '') {
+                return back()->withErrors([
+                    'catatan_verifikasi' => 'Pilih minimal satu transaksi yang perlu direvisi atau isi catatan verifikasi.'
+                ])->withInput();
+            }
+        }
+
+        // Reset semua tanda revisi pada periode ini dulu
+        Keuangan::where('id_periode', $verifikasi->id_periode)
+            ->update(['perlu_revisi' => false]);
+
+        // Jika Ditolak, tandai baris yang dicentang
+        if ($request->status_verifikasi === 'Ditolak') {
+            $revisiIds = $request->input('revisi_ids', []);
+            if (!empty($revisiIds)) {
+                Keuangan::where('id_periode', $verifikasi->id_periode)
+                    ->whereIn('id_keuangan', $revisiIds)
+                    ->update(['perlu_revisi' => true]);
+            }
+        }
 
         $verifikasi->update([
             'id_admin' => Auth::guard('admin')->user()->id_admin,

@@ -260,7 +260,6 @@ class UnitPencatatanController extends Controller
             if ($verifikasi->status_verifikasi !== 'Menunggu') {
                 $verifikasi->update(['status_verifikasi' => 'Menunggu']);
             } else {
-                // Status sudah Menunggu, tapi tetap update timestamp agar Admin dapat notif unread baru
                 $verifikasi->touch();
             }
         } else {
@@ -274,6 +273,10 @@ class UnitPencatatanController extends Controller
         Keuangan::where('id_periode', $id_periode)
             ->whereNull('submitted_at')
             ->update(['submitted_at' => now()]);
+
+        // Reset semua tanda revisi saat dikirim ulang ke Admin
+        Keuangan::where('id_periode', $id_periode)
+            ->update(['perlu_revisi' => false]);
 
         $periode->update(['tanggal_pengajuan' => now()]);
 
