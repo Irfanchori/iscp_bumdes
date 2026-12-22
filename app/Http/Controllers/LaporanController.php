@@ -15,6 +15,21 @@ class LaporanController extends Controller
         'September' => 9, 'Oktober' => 10, 'November' => 11, 'Desember' => 12
     ];
 
+    // Helper: urutkan berdasarkan Periode terbaru di atas, lalu id_verifikasi terbaru
+    private function sortByPeriodeDesc($collection)
+    {
+        return $collection->sortByDesc(function ($item) {
+            if (!$item->periode) {
+                return 0;
+            }
+            $bulanNum = $this->bulanMap[$item->periode->bulan] ?? 0;
+            $periodeVal = ((int)$item->periode->tahun * 100) + $bulanNum;
+
+            // Format sortable: 6 digit periode (YYYYMM) + id_verifikasi terbaru
+            return sprintf('%06d-%010d', $periodeVal, $item->id_verifikasi);
+        })->values();
+    }
+
     // ==========================================
     // LAPORAN PENCATATAN KEUANGAN (3 TAHAP)
     // ==========================================
@@ -23,8 +38,9 @@ class LaporanController extends Controller
     {
         $laporans = Verifikasi::with(['periode.unitUsaha', 'admin'])
                     ->whereIn('status_verifikasi', ['Disetujui', 'Ditolak'])
-                    ->orderBy('id_verifikasi', 'desc')
                     ->get();
+
+        $laporans = $this->sortByPeriodeDesc($laporans);
 
         return view('admin.laporan.pencatatan', compact('laporans'));
     }
@@ -129,16 +145,16 @@ class LaporanController extends Controller
 
         $all = Verifikasi::with(['periode.unitUsaha', 'admin'])
                     ->whereIn('status_verifikasi', ['Disetujui', 'Ditolak'])
-                    ->orderBy('tanggal_verifikasi', 'desc')
-                    ->orderBy('id_verifikasi', 'desc')
                     ->get();
 
-        return $all->filter(function ($item) use ($startNum, $endNum) {
+        $filtered = $all->filter(function ($item) use ($startNum, $endNum) {
             if (!$item->periode) return false;
             $bulanNum = $this->bulanMap[$item->periode->bulan] ?? 0;
             $val = ((int)$item->periode->tahun * 100) + $bulanNum;
             return $val >= $startNum && $val <= $endNum;
-        })->values();
+        });
+
+        return $this->sortByPeriodeDesc($filtered);
     }
 
     private function formatPeriodeLabel($bulanMulai, $tahunMulai, $bulanSelesai, $tahunSelesai)
