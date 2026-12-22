@@ -258,7 +258,13 @@ class UnitPencatatanController extends Controller
         $verifikasi = Verifikasi::where('id_periode', $id_periode)->first();
         if ($verifikasi) {
             if ($verifikasi->status_verifikasi !== 'Menunggu') {
-                $verifikasi->update(['status_verifikasi' => 'Menunggu']);
+                // Reset jejak penolakan lama saat dikirim ulang
+                $verifikasi->update([
+                    'status_verifikasi' => 'Menunggu',
+                    'catatan_verifikasi' => null,
+                    'id_admin' => null,
+                    'tanggal_verifikasi' => null,
+                ]);
             } else {
                 $verifikasi->touch();
             }

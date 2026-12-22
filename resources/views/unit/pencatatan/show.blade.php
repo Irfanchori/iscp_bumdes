@@ -34,12 +34,25 @@
     @php
         $jumlahPerluRevisi = $transaksis->where('perlu_revisi', true)->count();
         $statusDitolak = $periode->verifikasi && $periode->verifikasi->status_verifikasi === 'Ditolak';
+        $catatanAdmin = $periode->verifikasi->catatan_verifikasi ?? null;
     @endphp
 
-    @if($statusDitolak && $jumlahPerluRevisi > 0)
-        <div class="bg-coral-container border border-coral/40 text-coral-text px-4 py-3 rounded-lg mb-4 text-sm flex items-start gap-2">
-            <x-icon name="exclamation-triangle" class="w-4 h-4 shrink-0 mt-0.5" />
-            <span>Admin menandai <strong>{{ $jumlahPerluRevisi }} transaksi</strong> yang perlu direvisi (ditandai blok merah). Silakan perbaiki lalu klik <strong>Kirim</strong> ulang.</span>
+    @if($statusDitolak)
+        <div class="bg-coral-container border border-coral/40 text-coral-text px-4 py-3 rounded-lg mb-4 text-sm">
+            <div class="flex items-start gap-2">
+                <x-icon name="exclamation-triangle" class="w-4 h-4 shrink-0 mt-0.5" />
+                <div class="flex-1">
+                    <p class="font-semibold">Laporan Ditolak - Perlu Revisi</p>
+                    @if($catatanAdmin)
+                        <p class="mt-1"><strong>Catatan Admin:</strong> {{ $catatanAdmin }}</p>
+                    @endif
+                    @if($jumlahPerluRevisi > 0)
+                        <p class="mt-1">Admin menandai <strong>{{ $jumlahPerluRevisi }} transaksi</strong> (ditandai ikon <strong>!</strong> merah di kolom Tanggal) untuk direvisi. Silakan perbaiki lalu klik <strong>Kirim</strong> ulang.</p>
+                    @else
+                        <p class="mt-1">Silakan perbaiki data sesuai catatan Admin, lalu klik <strong>Kirim</strong> ulang.</p>
+                    @endif
+                </div>
+            </div>
         </div>
     @endif
 
@@ -88,7 +101,7 @@
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="border-b border-outline-variant text-[11px] text-outline uppercase tracking-[0.4px] bg-surface-container-low">
-                        <th class="py-3 px-4 font-semibold">Tanggal</th>
+                        <th class="py-3 pl-9 pr-4 font-semibold whitespace-nowrap border-l-4 border-l-transparent">Tanggal</th>
                         <th class="py-3 px-4 font-semibold">Nomor Bukti</th>
                         <th class="py-3 px-4 font-semibold">Uraian</th>
                         <th class="py-3 px-4 font-semibold text-right">Pemasukan</th>
@@ -105,19 +118,16 @@
                         $isRevisi = (bool) ($trx->perlu_revisi ?? false);
                     @endphp
                     <tr class="border-b border-outline-variant text-sm transition duration-150
-                        {{ $isRevisi ? 'bg-coral-container/40 hover:bg-coral-container/60 border-l-4 border-l-coral' : ($isBaru ? 'bg-secondary-container/40' : 'hover:bg-surface-container-low') }}">
-                        <td class="py-3 px-4 text-slate-800 num-tabular whitespace-nowrap">
+                        {{ $isRevisi ? 'bg-coral-container/40 hover:bg-coral-container/60' : ($isBaru ? 'bg-secondary-container/40' : 'hover:bg-surface-container-low') }}">
+                        <td class="py-3 pl-9 pr-4 relative text-slate-800 num-tabular whitespace-nowrap border-l-4 {{ $isRevisi ? 'border-l-coral' : 'border-l-transparent' }}">
                             @if($isRevisi)
-                                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-coral text-white font-bold text-[11px] mr-1.5 align-middle" title="Perlu revisi">!</span>
+                                <span class="absolute left-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-5 h-5 rounded-full bg-coral text-white font-bold text-[11px] leading-none" title="Perlu revisi">!</span>
                             @endif
                             {{ \Carbon\Carbon::parse($trx->tanggal)->format('d-m-Y') }}
                         </td>
                         <td class="py-3 px-4 text-secondary font-semibold">{{ $trx->no_bukti }}</td>
                         <td class="py-3 px-4 text-slate-600">
                             {{ $trx->uraian }}
-                            @if($isRevisi)
-                                <span class="ml-1.5 bg-coral text-white text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Perlu Revisi</span>
-                            @endif
                             @if($isBaru)
                                 <span class="ml-1.5 bg-secondary text-white text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">BARU</span>
                             @endif
