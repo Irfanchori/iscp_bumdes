@@ -22,10 +22,10 @@
         .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; font-size: 13px; margin-bottom: 24px; }
         .meta-grid strong { color: #163A5F; }
         .doc-status { text-align: right; font-weight: 600; color: #163A5F; }
-        table.data { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 24px; }
-        table.data th, table.data td { border: 1px solid #163A5F; padding: 8px 10px; vertical-align: top; }
+        table.data { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; margin-bottom: 24px; }
+        table.data th, table.data td { border: 1px solid #163A5F; padding: 8px 8px; vertical-align: middle; word-wrap: break-word; }
         table.data th { background-color: #E9F1FF; color: #163A5F; font-weight: 600; text-align: center; }
-        .text-center { text-align: center; font-variant-numeric: tabular-nums; }
+        .text-center { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .status-setuju { color: #0C6B4E; font-weight: 600; }
         .status-tolak { color: #991B1B; font-weight: 600; }
         .signature { width: 240px; margin-left: auto; text-align: center; font-size: 13px; margin-top: 32px; }
@@ -70,9 +70,18 @@
             </div>
 
             <table class="data">
+                <colgroup>
+                    <col style="width: 4%;">
+                    <col style="width: 16%;">
+                    <col style="width: 11%;">
+                    <col style="width: 12%;">
+                    <col style="width: 13%;">
+                    <col style="width: 18%;">
+                    <col style="width: 26%;">
+                </colgroup>
                 <thead>
                     <tr>
-                        <th style="width:36px;">No</th>
+                        <th>No</th>
                         <th>Unit Usaha</th>
                         <th>Periode</th>
                         <th>Status Verifikasi</th>

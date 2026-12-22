@@ -29,12 +29,12 @@
         .meta-right .meta-inner { margin-left: auto; }
         .meta-right .meta-inner td { text-align: left; }
 
-        table.data { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 24px; }
-        table.data th, table.data td { border: 1px solid #163A5F; padding: 8px 10px; }
+        table.data { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; margin-bottom: 24px; }
+        table.data th, table.data td { border: 1px solid #163A5F; padding: 8px 8px; word-wrap: break-word; }
         table.data th { background-color: #E9F1FF; color: #163A5F; font-weight: 600; text-align: center; }
         table.data tfoot td { background-color: #F1F5F9; font-weight: 700; color: #163A5F; }
-        .num-right { text-align: right; font-variant-numeric: tabular-nums; }
-        .text-center { text-align: center; font-variant-numeric: tabular-nums; }
+        .num-right { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .text-center { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .signature { width: 240px; margin-left: auto; text-align: center; font-size: 13px; margin-top: 32px; }
         .signature .space { height: 72px; }
         .signature .name { font-weight: 700; text-decoration: underline; color: #163A5F; }
@@ -92,15 +92,24 @@
             </table>
 
             <table class="data">
+                <colgroup>
+                    <col style="width: 4%;">
+                    <col style="width: 10.5%;">
+                    <col style="width: 11.5%;">
+                    <col style="width: 21.5%;">
+                    <col style="width: 17.5%;">
+                    <col style="width: 17.5%;">
+                    <col style="width: 17.5%;">
+                </colgroup>
                 <thead>
                     <tr>
-                        <th style="width:40px;">No</th>
-                        <th style="width:100px;">Tanggal</th>
-                        <th style="width:100px;">Nomor Bukti</th>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>Nomor Bukti</th>
                         <th>Uraian</th>
-                        <th style="width:120px;">Pemasukan</th>
-                        <th style="width:120px;">Pengeluaran</th>
-                        <th style="width:120px;">Saldo</th>
+                        <th>Pemasukan</th>
+                        <th>Pengeluaran</th>
+                        <th>Saldo</th>
                     </tr>
                 </thead>
                 <tbody>

@@ -5,7 +5,7 @@
     <title>Laporan Pencatatan Keuangan - BUMDes Sambimulyo</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
-        body { font-family: 'Montserrat', sans-serif; font-size: 11px; color: #1e293b; }
+        body { font-family: 'Montserrat', sans-serif; font-size: 10.5px; color: #1e293b; }
         .kop-container { width: 100%; border-bottom: 3px double #163A5F; padding-bottom: 10px; margin-bottom: 18px; }
         .kop-table { width: 100%; border-collapse: collapse; }
         .kop-table td { border: none; padding: 0; vertical-align: middle; }
@@ -16,7 +16,6 @@
         .kop-text p { margin: 3px 0 0 0; font-size: 10px; color: #334155; }
         .judul { text-align: center; font-size: 13px; font-weight: 700; color: #163A5F; text-decoration: underline; margin-bottom: 16px; }
 
-        /* Metadata 2 kolom simetris */
         .meta-outer { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 11px; }
         .meta-outer > tbody > tr > td { border: none; padding: 0; vertical-align: top; width: 50%; }
         .meta-inner { border-collapse: collapse; }
@@ -26,11 +25,11 @@
         .meta-right .meta-inner { margin-left: auto; }
         .meta-right .meta-inner td { text-align: left; }
 
-        .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-        .data-table th, .data-table td { border: 1px solid #163A5F; padding: 6px 8px; }
+        .data-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 20px; }
+        .data-table th, .data-table td { border: 1px solid #163A5F; padding: 5px 6px; word-wrap: break-word; }
         .data-table th { background-color: #E9F1FF; color: #163A5F; text-align: center; font-weight: 600; }
-        .text-right { text-align: right; font-variant-numeric: tabular-nums; }
-        .text-center { text-align: center; font-variant-numeric: tabular-nums; }
+        .text-right { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .text-center { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .tfoot-row { background-color: #F1F5F9; font-weight: 700; color: #163A5F; }
         .signature { width: 220px; float: right; text-align: center; margin-top: 25px; font-size: 11px; }
     </style>
@@ -88,15 +87,24 @@
     </table>
 
     <table class="data-table">
+        <colgroup>
+            <col style="width: 4%;">
+            <col style="width: 10%;">
+            <col style="width: 11%;">
+            <col style="width: 21.5%;">
+            <col style="width: 17.5%;">
+            <col style="width: 17.5%;">
+            <col style="width: 18.5%;">
+        </colgroup>
         <thead>
             <tr>
-                <th width="4%">No</th>
-                <th width="11%">Tanggal</th>
-                <th width="12%">No Bukti</th>
+                <th>No</th>
+                <th>Tanggal</th>
+                <th>No Bukti</th>
                 <th>Uraian</th>
-                <th width="13%">Pemasukan</th>
-                <th width="13%">Pengeluaran</th>
-                <th width="14%">Saldo</th>
+                <th>Pemasukan</th>
+                <th>Pengeluaran</th>
+                <th>Saldo</th>
             </tr>
         </thead>
         <tbody>

@@ -17,11 +17,11 @@
         .judul { text-align: center; font-size: 13px; font-weight: 700; color: #163A5F; text-decoration: underline; margin-bottom: 16px; }
         .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 11px; }
         .meta-table td { border: none; padding: 2px 0; }
-        .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-        .data-table th, .data-table td { border: 1px solid #163A5F; padding: 6px 8px; vertical-align: top; }
+        .data-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 20px; }
+        .data-table th, .data-table td { border: 1px solid #163A5F; padding: 5px 6px; vertical-align: middle; word-wrap: break-word; }
         .data-table th { background-color: #E9F1FF; color: #163A5F; text-align: center; font-weight: 600; }
-        .text-right { text-align: right; font-variant-numeric: tabular-nums; }
-        .text-center { text-align: center; font-variant-numeric: tabular-nums; }
+        .text-right { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .text-center { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .signature { width: 220px; float: right; text-align: center; margin-top: 25px; font-size: 11px; }
     </style>
 </head>
@@ -63,14 +63,23 @@
     </table>
 
     <table class="data-table">
+        <colgroup>
+            <col style="width: 4%;">
+            <col style="width: 15%;">
+            <col style="width: 11%;">
+            <col style="width: 11%;">
+            <col style="width: 12%;">
+            <col style="width: 18%;">
+            <col style="width: 29%;">
+        </colgroup>
         <thead>
             <tr>
-                <th width="4%">No</th>
-                <th width="17%">Unit Usaha</th>
-                <th width="12%">Periode</th>
-                <th width="11%">Status Verifikasi</th>
-                <th width="12%">Tanggal Verifikasi</th>
-                <th width="14%">Verifikator</th>
+                <th>No</th>
+                <th>Unit Usaha</th>
+                <th>Periode</th>
+                <th>Status Verifikasi</th>
+                <th>Tanggal Verifikasi</th>
+                <th>Verifikator</th>
                 <th>Catatan Verifikasi</th>
             </tr>
         </thead>
