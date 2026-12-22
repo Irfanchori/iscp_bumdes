@@ -19,12 +19,15 @@ class AdminPencatatanController extends Controller
     {
         $unit = UnitUsaha::findOrFail($id_unit);
 
+        $bulanOrderSql = "FIELD(bulan, 'Desember','November','Oktober','September','Agustus','Juli','Juni','Mei','April','Maret','Februari','Januari')";
+
         $periodes = Periode::with('verifikasi')
                     ->where('id_unit_usaha', $id_unit)
                     ->whereHas('verifikasi', function ($q) {
                         $q->whereIn('status_verifikasi', ['Disetujui', 'Ditolak']);
                     })
                     ->orderBy('tahun', 'desc')
+                    ->orderByRaw($bulanOrderSql . ' ASC')
                     ->orderBy('id_periode', 'desc')
                     ->get();
 
