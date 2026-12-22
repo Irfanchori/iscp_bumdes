@@ -7,12 +7,12 @@
         <div class="absolute right-24 -bottom-16 w-40 h-40 rounded-full bg-white/5"></div>
 
         <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div class="max-w-xl">
+            <div class="max-w-3xl">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide mb-3">
                     <x-icon name="shield-check" class="w-4 h-4" />
                     Admin BUMDes
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-bold leading-snug">
+                <h2 class="text-2xl sm:text-3xl font-bold leading-snug lg:whitespace-nowrap">
                     Selamat Datang, {{ Auth::guard('admin')->user()->nama_admin }}
                 </h2>
                 <p class="text-sm text-white/80 mt-2">
@@ -20,8 +20,16 @@
                 </p>
             </div>
 
-            <div class="shrink-0 bg-white rounded-2xl p-3 shadow-card-hover self-start sm:self-center">
-                <img src="{{ asset('images/logo-bumdes.png') }}" alt="Logo BUMDes Sambimulyo" class="h-16 sm:h-20 w-auto object-contain">
+            <!-- Widget Hari/Tanggal/Jam Realtime -->
+            <div class="shrink-0 self-start sm:self-center bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl px-5 py-3.5 text-white shadow-card-hover">
+                <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-white/80">
+                    <x-icon name="calendar" class="w-4 h-4" />
+                    <span id="realtimeDate">Memuat tanggal...</span>
+                </div>
+                <div class="mt-1 flex items-baseline gap-1.5">
+                    <span id="realtimeClock" class="text-2xl sm:text-3xl font-bold tracking-tight num-tabular">00:00:00</span>
+                    <span class="text-xs font-semibold text-white/80">WIB</span>
+                </div>
             </div>
         </div>
     </div>
@@ -180,6 +188,30 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const formatRupiah = (val) => 'Rp ' + Number(val || 0).toLocaleString('id-ID');
+
+            // === Realtime Clock (Hari/Tanggal/Jam) ===
+            function updateRealtimeClock() {
+                const now = new Date();
+                const dateEl = document.getElementById('realtimeDate');
+                const clockEl = document.getElementById('realtimeClock');
+                if (!dateEl || !clockEl) return;
+
+                dateEl.textContent = now.toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+
+                clockEl.textContent = now.toLocaleTimeString('id-ID', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                }).replace(/\./g, ':');
+            }
+            updateRealtimeClock();
+            setInterval(updateRealtimeClock, 1000);
 
             // === 1. Line/Area Chart Tren Keuangan ===
             const ctxTren = document.getElementById('chartTrenAdmin').getContext('2d');
