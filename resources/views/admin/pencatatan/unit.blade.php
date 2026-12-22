@@ -1,15 +1,9 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div class="mb-6 flex justify-between items-start gap-4">
-        <div>
-            <h2 class="text-2xl font-bold text-primary">Data Keuangan Unit Usaha</h2>
-            <p class="text-slate-500 text-sm mt-1">Menampilkan daftar pencatatan keuangan Unit Usaha <span class="font-semibold text-slate-700">{{ $unit->nama_unit_usaha }}</span> yang telah diverifikasi.</p>
-        </div>
-        <a href="/admin/pencatatan"
-           class="btn btn-outline !border-coral !text-coral hover:!bg-coral-container !py-1.5 !px-3 !text-xs shrink-0">
-            <x-icon name="arrow-left" class="w-3.5 h-3.5" /> Kembali ke Daftar Unit
-        </a>
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-primary">Data Keuangan Unit Usaha</h2>
+        <p class="text-slate-500 text-sm mt-1">Menampilkan daftar pencatatan keuangan Unit Usaha <span class="font-semibold text-slate-700">{{ $unit->nama_unit_usaha }}</span> yang telah diverifikasi.</p>
     </div>
 
     <!-- Info Card Identitas Unit Usaha -->
@@ -74,9 +68,17 @@
             </table>
         </div>
 
-        <div class="mt-4 flex justify-between items-center text-xs text-slate-500">
-            <span id="infoPeriode"></span>
-            <div id="paginationPeriode" class="flex items-center space-x-1"></div>
+        <!-- Footer Card: Tombol Kembali & Paginasi -->
+        <div class="mt-5 pt-4 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+            <a href="/admin/pencatatan"
+               class="btn btn-outline !border-coral !text-coral hover:!bg-coral-container !py-1.5 !px-3 !text-xs shrink-0">
+                <x-icon name="arrow-left" class="w-3.5 h-3.5" /> Kembali ke Daftar Unit
+            </a>
+
+            <div class="flex flex-col items-end gap-2 text-xs text-slate-500">
+                <span id="infoPeriode"></span>
+                <div id="paginationPeriode" class="flex items-center gap-2"></div>
+            </div>
         </div>
     </div>
 
@@ -98,6 +100,13 @@
 
             function getDataRows() {
                 return Array.from(tbody.querySelectorAll('tr')).filter(tr => !tr.querySelector('td[colspan]'));
+            }
+
+            function createArrowIcon(direction) {
+                const path = direction === 'prev'
+                    ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />'
+                    : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />';
+                return `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">${path}</svg>`;
             }
 
             function update() {
@@ -125,33 +134,45 @@
 
                 if (controlsEl) {
                     controlsEl.innerHTML = '';
-                    const base = 'px-2.5 py-1 rounded-md border text-xs font-semibold transition duration-150';
 
+                    // Prev Button
                     const prevBtn = document.createElement('button');
                     prevBtn.type = 'button';
-                    prevBtn.innerHTML = '&lt;';
-                    prevBtn.className = `${base} ${currentPage === 1 ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed' : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
-                    if (currentPage > 1) prevBtn.onclick = () => { currentPage--; update(); };
+                    prevBtn.innerHTML = createArrowIcon('prev');
+                    if (currentPage === 1) {
+                        prevBtn.className = 'w-9 h-9 rounded-full border border-outline-variant bg-white text-outline-variant/70 inline-flex items-center justify-center cursor-not-allowed select-none';
+                        prevBtn.disabled = true;
+                    } else {
+                        prevBtn.className = 'w-9 h-9 rounded-full border border-outline-variant bg-white text-outline hover:text-primary hover:border-secondary hover:bg-surface-container inline-flex items-center justify-center transition duration-150 cursor-pointer';
+                        prevBtn.onclick = () => { currentPage--; update(); };
+                    }
                     controlsEl.appendChild(prevBtn);
 
+                    // Page Numbers
                     for (let p = 1; p <= totalPages; p++) {
                         const pageBtn = document.createElement('button');
                         pageBtn.type = 'button';
                         pageBtn.textContent = p;
                         if (p === currentPage) {
-                            pageBtn.className = 'px-2.5 py-1 rounded-md bg-secondary-container text-secondary text-xs font-bold border border-transparent';
+                            pageBtn.className = 'w-9 h-9 rounded-full bg-secondary-container text-primary font-bold text-sm inline-flex items-center justify-center select-none';
                         } else {
-                            pageBtn.className = `${base} border-outline-variant text-slate-600 hover:bg-surface-container cursor-pointer`;
+                            pageBtn.className = 'w-9 h-9 rounded-full border border-transparent text-slate-500 hover:border-outline-variant hover:bg-surface-container hover:text-primary font-semibold text-sm inline-flex items-center justify-center transition duration-150 cursor-pointer';
                             pageBtn.onclick = () => { currentPage = p; update(); };
                         }
                         controlsEl.appendChild(pageBtn);
                     }
 
+                    // Next Button
                     const nextBtn = document.createElement('button');
                     nextBtn.type = 'button';
-                    nextBtn.innerHTML = '&gt;';
-                    nextBtn.className = `${base} ${currentPage === totalPages ? 'border-outline-variant text-outline opacity-40 cursor-not-allowed' : 'border-outline-variant text-secondary hover:bg-surface-container cursor-pointer'}`;
-                    if (currentPage < totalPages) nextBtn.onclick = () => { currentPage++; update(); };
+                    nextBtn.innerHTML = createArrowIcon('next');
+                    if (currentPage === totalPages) {
+                        nextBtn.className = 'w-9 h-9 rounded-full border border-outline-variant bg-white text-outline-variant/70 inline-flex items-center justify-center cursor-not-allowed select-none';
+                        nextBtn.disabled = true;
+                    } else {
+                        nextBtn.className = 'w-9 h-9 rounded-full border border-outline-variant bg-white text-outline hover:text-primary hover:border-secondary hover:bg-surface-container inline-flex items-center justify-center transition duration-150 cursor-pointer';
+                        nextBtn.onclick = () => { currentPage++; update(); };
+                    }
                     controlsEl.appendChild(nextBtn);
                 }
             }
