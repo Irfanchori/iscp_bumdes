@@ -1,15 +1,9 @@
 @extends('layouts.unit')
 
 @section('content')
-    <div class="mb-6 flex justify-between items-start gap-4">
-        <div>
-            <h2 class="text-2xl font-bold text-primary">Data Catatan Keuangan</h2>
-            <p class="text-slate-500 text-sm mt-1">Periode: <span class="font-bold text-secondary">{{ $periode->bulan }} {{ $periode->tahun }}</span></p>
-        </div>
-        <a href="/unit/pencatatan"
-           class="btn btn-outline !border-coral !text-coral hover:!bg-coral-container !py-1.5 !px-3 !text-xs shrink-0">
-            <x-icon name="arrow-left" class="w-3.5 h-3.5" /> Kembali ke Daftar Periode
-        </a>
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-primary">Data Catatan Keuangan</h2>
+        <p class="text-slate-500 text-sm mt-1">Periode: <span class="font-bold text-secondary">{{ $periode->bulan }} {{ $periode->tahun }}</span></p>
     </div>
 
     @if(session('success'))
@@ -47,9 +41,9 @@
                         <p class="mt-1"><strong>Catatan Admin:</strong> {{ $catatanAdmin }}</p>
                     @endif
                     @if($jumlahPerluRevisi > 0)
-                        <p class="mt-1">Admin menandai <strong>{{ $jumlahPerluRevisi }} transaksi</strong> (ditandai ikon <strong>!</strong> merah di kolom Tanggal) untuk direvisi. Silakan perbaiki lalu klik <strong>Kirim</strong> ulang.</p>
+                        <p class="mt-1">Admin menandai <strong>{{ $jumlahPerluRevisi }} transaksi</strong> (ditandai ikon <strong>!</strong> merah di kolom Tanggal) untuk direvisi. Silakan perbaiki lalu klik <strong>KIRIM</strong> ulang.</p>
                     @else
-                        <p class="mt-1">Silakan perbaiki data sesuai catatan Admin, lalu klik <strong>Kirim</strong> ulang.</p>
+                        <p class="mt-1">Silakan perbaiki data sesuai catatan Admin, lalu klik <strong>KIRIM</strong> ulang.</p>
                     @endif
                 </div>
             </div>
@@ -192,17 +186,31 @@
         @endif
     </div>
 
-    @if(!$isLocked)
-        <div class="card p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div class="flex items-start gap-2.5 text-xs text-slate-600">
-                <x-icon name="information-circle" class="w-4 h-4 text-secondary shrink-0 mt-0.5" />
-                <p>Data catatan keuangan yang telah lengkap dapat dikirim untuk proses verifikasi admin. Pastikan rincian saldo akhir sesuai sebelum mengirimkan data. Transaksi berlabel <strong>DRAFT</strong> belum akan tampil ke Admin sampai Anda menekan <strong>Kirim</strong>.</p>
+    <!-- Card Bawah: Info Pengiriman & Tombol Aksi -->
+    <div class="card p-5">
+        <div class="flex flex-col gap-4">
+            @if(!$isLocked)
+                <div class="flex items-start gap-2.5 text-xs text-slate-600">
+                    <x-icon name="information-circle" class="w-4 h-4 text-secondary shrink-0 mt-0.5" />
+                    <p>Data catatan keuangan yang telah lengkap dapat dikirim untuk proses verifikasi admin. Pastikan rincian saldo akhir sesuai sebelum mengirimkan data. Transaksi berlabel <strong>DRAFT</strong> belum akan tampil ke Admin sampai Anda menekan <strong>KIRIM</strong>.</p>
+                </div>
+            @endif
+
+            <div class="flex flex-wrap items-center justify-between gap-3 {{ !$isLocked ? 'pt-4 border-t border-outline-variant' : '' }}">
+                <a href="/unit/pencatatan"
+                   class="btn bg-coral hover:bg-coral-hover active:bg-red-800 text-white !h-10 !py-0 !px-5 !text-sm !leading-none font-bold uppercase tracking-wide shadow-sm">
+                    <x-icon name="arrow-left" class="w-4 h-4" /> BATAL
+                </a>
+
+                @if(!$isLocked)
+                    <button type="button" onclick="kirimKeAdmin()" id="btnKirim"
+                            class="btn bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white !h-10 !py-0 !px-5 !text-sm !leading-none font-bold uppercase tracking-wide shadow-sm">
+                        <x-icon name="paper-airplane" class="w-4 h-4" /> KIRIM
+                    </button>
+                @endif
             </div>
-            <button type="button" onclick="kirimKeAdmin()" id="btnKirim" class="btn btn-outline !border-emerald !text-emerald-text hover:!bg-emerald-container shrink-0 !text-xs whitespace-nowrap">
-                <x-icon name="paper-airplane" class="w-4 h-4" /> Kirim
-            </button>
         </div>
-    @endif
+    </div>
 
     <!-- MODAL KONFIRMASI HAPUS -->
     <div id="deleteModal" class="hidden fixed inset-0 bg-gray-900/30 backdrop-blur-md flex items-center justify-center z-50 transition-opacity duration-200">
@@ -217,8 +225,8 @@
             <form id="deleteForm" method="POST" class="flex justify-center space-x-3">
                 @csrf
                 @method('DELETE')
-                <button type="button" onclick="closeDeleteModal()" class="btn btn-outline w-full">Batal</button>
-                <button type="submit" class="btn btn-destructive w-full">Ya, Hapus</button>
+                <button type="button" onclick="closeDeleteModal()" class="btn bg-slate-600 hover:bg-slate-700 active:bg-slate-800 text-white w-full font-bold uppercase tracking-wide shadow-sm">BATAL</button>
+                <button type="submit" class="btn btn-destructive w-full font-bold uppercase tracking-wide shadow-sm">YA, HAPUS</button>
             </form>
         </div>
     </div>
@@ -231,8 +239,8 @@
             </div>
             <h3 id="kirimModalTitle" class="text-lg font-bold text-primary mb-2">Notifikasi Verifikasi Telah Terkirim</h3>
             <p id="kirimModalMessage" class="text-sm text-slate-500 mb-6">Data pencatatan keuangan periode ini telah dikirim ke Admin untuk dilakukan verifikasi.</p>
-            <button type="button" onclick="closeKirimModal()" class="btn btn-primary w-full">
-                Tutup
+            <button type="button" onclick="closeKirimModal()" class="btn btn-primary w-full font-bold uppercase tracking-wide">
+                TUTUP
             </button>
         </div>
     </div>
@@ -251,8 +259,10 @@
 
         async function kirimKeAdmin() {
             const btn = document.getElementById('btnKirim');
+            const originalHTML = btn.innerHTML;
+
             btn.disabled = true;
-            btn.innerHTML = 'Mengirim...';
+            btn.innerHTML = 'MENGIRIM...';
 
             try {
                 const response = await fetch('/unit/pencatatan/{{ $periode->id_periode }}/kirim', {
@@ -279,7 +289,7 @@
                 document.getElementById('kirimModal').classList.remove('hidden');
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" /></svg> Kirim';
+                btn.innerHTML = originalHTML;
             }
         }
     </script>
